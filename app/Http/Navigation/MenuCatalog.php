@@ -23,6 +23,7 @@ final class MenuCatalog
         'grades' => ['route' => 'grades.index', 'label' => 'Notas', 'description' => 'Planes de evaluación y notas de cada lapso.', 'current' => ['grades.*']],
         'students' => ['route' => 'students.index', 'label' => 'Estudiantes', 'description' => 'Fichas de los estudiantes y sus representantes.', 'current' => ['students.*', 'guardians.*']],
         'enrollments' => ['route' => 'enrollments.index', 'label' => 'Inscripciones', 'description' => 'Secciones, inscritos, prosecución y el año siguiente.', 'current' => ['enrollments.*', 'promotion.*', 'next-year.*']],
+        'documents' => ['route' => 'documents.index', 'label' => 'Documentos', 'description' => 'Boletas, constancias e historial con verificación QR.', 'current' => ['documents.*']],
         'transfers' => ['route' => 'transfers.index', 'label' => 'Traslados', 'description' => 'Solicitudes de traslado entre planteles.', 'current' => ['transfers.*']],
         'corrections' => ['route' => 'corrections.index', 'label' => 'Correcciones', 'description' => 'Correcciones que piden los representantes.', 'current' => ['corrections.*']],
         'my_students' => ['route' => 'my-students.index', 'label' => 'Mis representados', 'description' => 'Los datos de tus representados en el plantel.', 'current' => ['my-students.*']],

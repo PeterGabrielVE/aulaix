@@ -6,6 +6,8 @@ use App\Http\Requests\StudentRequest;
 use App\Http\Requests\WithdrawalRequest;
 use AulaX\Catalogs\Application\Countries;
 use AulaX\Catalogs\Application\Geography\GeographyDirectory;
+use AulaX\Documents\Application\DocumentNotFound;
+use AulaX\Documents\Application\ListDocuments\ListStudentDocumentsQuery;
 use AulaX\Enrollment\Application\Roster\HistoryEntry;
 use AulaX\Enrollment\Application\Roster\StudentHistoryQuery;
 use AulaX\Evaluation\Application\StudentPendings\StudentPendingsQuery;
@@ -58,14 +60,38 @@ class StudentController extends Controller
         ]);
     }
 
-    public function show(Request $request, int $student, ShowStudentQuery $showStudent, StudentHistoryQuery $history, StudentPendingsQuery $pendings): Response
-    {
+    public function show(
+        Request $request,
+        int $student,
+        ShowStudentQuery $showStudent,
+        StudentHistoryQuery $history,
+        StudentPendingsQuery $pendings,
+        ListStudentDocumentsQuery $studentDocuments,
+    ): Response {
         // Seeing the record is checked here first: the pending subjects come after it (RVP-R06.2).
         $record = self::present($showStudent($student, includeHealth: true));
+        $canIssueDocuments = (bool) $request->user()?->can('emitir-documentos');
+        $documentsPanel = null;
+
+        if ($canIssueDocuments) {
+            try {
+                $docView = $studentDocuments($student);
+                $documentsPanel = [
+                    'documents' => array_map(DocumentController::presentDocument(...), $docView->documents),
+                    'missingNotices' => $docView->missingNotices,
+                    'enrollments' => $docView->enrollments,
+                    'hasWithdrawal' => $docView->hasWithdrawal,
+                ];
+            } catch (DocumentNotFound) {
+                $documentsPanel = null;
+            }
+        }
 
         return Inertia::render('Students/Show', [
             'student' => $record,
             'canManage' => $this->canManage($request),
+            'canIssueDocuments' => $canIssueDocuments && $documentsPanel !== null,
+            'documentsPanel' => $documentsPanel,
             // SPEC-010 MAT-R04.6, R14.6.
             'enrollments' => array_map(fn (HistoryEntry $entry) => [
                 'enrollmentId' => $entry->enrollmentId,

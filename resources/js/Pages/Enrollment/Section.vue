@@ -13,7 +13,11 @@ const props = defineProps({
     annulmentReasons: { type: Array, required: true },
     canManage: { type: Boolean, required: true },
     canApprove: { type: Boolean, required: true },
+    canIssueDocuments: { type: Boolean, default: false },
 });
+
+const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') ?? '';
+const batchTerm = ref('1');
 
 const flash = computed(() => usePage().props.flash?.success);
 const today = new Date().toISOString().slice(0, 10);
@@ -65,6 +69,26 @@ const submitAnnulment = (enrollmentId) => annulment.post(route('enrollments.annu
                     {{ roster.section.enrolled }} inscritos · cupo {{ roster.section.capacity }}
                     <span v-if="roster.section.overCapacity" class="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800">Sobrecupo</span>
                 </p>
+
+                <form
+                    v-if="canIssueDocuments"
+                    :action="route('documents.section-batch', roster.section.id)"
+                    method="POST"
+                    class="flex flex-wrap items-end gap-3 rounded-lg bg-white p-4 shadow-sm"
+                >
+                    <input type="hidden" name="_token" :value="csrfToken">
+                    <input type="hidden" name="school_year_id" :value="roster.schoolYearId">
+                    <div>
+                        <InputLabel for="section-batch-term" value="Emitir boletas de la sección" />
+                        <select id="section-batch-term" v-model="batchTerm" name="term" class="mt-1 block rounded-md border-gray-300 text-sm">
+                            <option value="1">1.er lapso</option>
+                            <option value="2">2.º lapso</option>
+                            <option value="3">3.er lapso</option>
+                            <option value="">Boleta final</option>
+                        </select>
+                    </div>
+                    <PrimaryButton type="submit">Descargar lote PDF</PrimaryButton>
+                </form>
 
                 <ul class="divide-y divide-gray-100 bg-white shadow-sm sm:rounded-lg">
                     <li v-for="student in roster.students" :key="student.enrollmentId" class="px-4 py-3">

@@ -16,7 +16,15 @@ const props = defineProps({
     // SPEC-010 MAT-R04.6, R14.6: where it was enrolled, oldest first.
     enrollments: { type: Array, default: () => [] },
     pendings: { type: Array, default: () => [] },
+    canIssueDocuments: { type: Boolean, default: false },
+    documentsPanel: { type: Object, default: null },
 });
+
+const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') ?? '';
+const certKind = ref('study_certificate');
+const certValidityDays = ref(90);
+const certObservation = ref('');
+const reportTerm = ref('1');
 
 // SPEC-016 RVP-R06.1: how each pending subject stands.
 const standingLabels = { studying: 'Cursando', approved: 'Aprobada', failed: 'Reprobada' };
@@ -165,6 +173,79 @@ const selectClass = 'mt-1 block w-full rounded-md border-gray-300 shadow-sm focu
                             {{ pending.subject }} de {{ pending.originGrade }} ({{ pending.originSchoolYear }}):
                             <span :class="['ml-1 rounded-full px-2 py-0.5 text-xs font-medium', standingClasses[pending.standing]]">{{ standingLabels[pending.standing] }}</span>
                             <span v-if="pending.score !== null"> · definitiva {{ pending.score }}<span v-if="pending.decidedIn"> en {{ pending.decidedIn }}</span></span>
+                        </li>
+                    </ul>
+                </section>
+
+                <section v-if="canIssueDocuments && documentsPanel" class="bg-white p-4 shadow-sm sm:rounded-lg sm:p-6">
+                    <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-lg font-medium text-gray-900">Documentos del plantel</h3>
+                        <Link :href="route('documents.index')" class="text-sm font-medium text-indigo-700 hover:underline">Ver historial completo</Link>
+                    </div>
+
+                    <div v-if="documentsPanel.missingNotices.length" class="mb-4 rounded-md border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
+                        <ul class="list-disc pl-4">
+                            <li v-for="notice in documentsPanel.missingNotices" :key="notice">{{ notice }}</li>
+                        </ul>
+                    </div>
+
+                    <div class="grid gap-4 sm:grid-cols-2">
+                        <form :action="route('documents.certificate', student.id)" method="POST" class="space-y-2 rounded-md border border-gray-200 p-3">
+                            <input type="hidden" name="_token" :value="csrfToken">
+                            <p class="text-sm font-medium text-gray-900">Emitir constancia</p>
+                            <div>
+                                <InputLabel for="student-cert-kind" value="Tipo" />
+                                <select id="student-cert-kind" v-model="certKind" name="kind" :class="selectClass" class="text-sm">
+                                    <option value="study_certificate">Constancia de estudio</option>
+                                    <option value="enrollment_certificate">Constancia de inscripción</option>
+                                    <option v-if="documentsPanel.hasWithdrawal" value="withdrawal_certificate">Constancia de retiro</option>
+                                    <option value="good_conduct_certificate">Constancia de buena conducta</option>
+                                    <option value="progression_certificate">Constancia de prosecución / egreso</option>
+                                </select>
+                            </div>
+                            <div v-if="['study_certificate', 'enrollment_certificate', 'good_conduct_certificate'].includes(certKind)">
+                                <InputLabel for="student-cert-days" value="Vigencia (días)" />
+                                <TextInput id="student-cert-days" v-model="certValidityDays" name="validity_days" type="number" min="1" max="365" class="mt-1 block w-full text-sm" />
+                            </div>
+                            <div v-if="certKind === 'good_conduct_certificate'">
+                                <InputLabel for="student-cert-obs" value="Observación opcional (máx. 300)" />
+                                <TextInput id="student-cert-obs" v-model="certObservation" name="observation" maxlength="300" class="mt-1 block w-full text-sm" />
+                            </div>
+                            <PrimaryButton type="submit">Descargar constancia PDF</PrimaryButton>
+                        </form>
+
+                        <div v-if="documentsPanel.enrollments.length" class="space-y-3 rounded-md border border-gray-200 p-3">
+                            <p class="text-sm font-medium text-gray-900">Emitir boleta</p>
+                            <form :action="route('documents.term-report', student.id)" method="POST" class="space-y-2">
+                                <input type="hidden" name="_token" :value="csrfToken">
+                                <input type="hidden" name="school_year_id" :value="documentsPanel.enrollments[documentsPanel.enrollments.length - 1].schoolYearId">
+                                <input type="hidden" name="section_id" :value="documentsPanel.enrollments[documentsPanel.enrollments.length - 1].sectionId">
+                                <div>
+                                    <InputLabel for="student-report-term" value="Lapso cerrado" />
+                                    <select id="student-report-term" v-model="reportTerm" name="term" :class="selectClass" class="text-sm">
+                                        <option value="1">1.er lapso</option>
+                                        <option value="2">2.º lapso</option>
+                                        <option value="3">3.er lapso</option>
+                                    </select>
+                                </div>
+                                <PrimaryButton type="submit">Boleta de lapso PDF</PrimaryButton>
+                            </form>
+                            <form :action="route('documents.final-report', student.id)" method="POST">
+                                <input type="hidden" name="_token" :value="csrfToken">
+                                <input type="hidden" name="school_year_id" :value="documentsPanel.enrollments[documentsPanel.enrollments.length - 1].schoolYearId">
+                                <input type="hidden" name="section_id" :value="documentsPanel.enrollments[documentsPanel.enrollments.length - 1].sectionId">
+                                <SecondaryButton type="submit">Boleta final PDF</SecondaryButton>
+                            </form>
+                        </div>
+                    </div>
+
+                    <ul v-if="documentsPanel.documents.length" class="mt-4 divide-y divide-gray-100 text-sm">
+                        <li v-for="doc in documentsPanel.documents" :key="doc.id" class="flex flex-wrap items-center justify-between gap-2 py-2">
+                            <span>
+                                <strong class="font-medium text-gray-900">{{ doc.kindLabel }}</strong> · {{ doc.periodLabel }}
+                                <span class="ml-1 text-xs text-gray-500">({{ doc.statusLabel }} · {{ doc.issuedAt }})</span>
+                            </span>
+                            <a v-if="doc.downloadable" :href="route('documents.download', doc.id)" class="font-medium text-indigo-700 hover:underline">Descargar</a>
                         </li>
                     </ul>
                 </section>

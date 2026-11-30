@@ -13,6 +13,8 @@ use App\Http\Controllers\Central\ConsolidationController;
 use App\Http\Controllers\Central\InstitutionsController;
 use App\Http\Controllers\Central\LoginController as CentralLoginController;
 use App\Http\Controllers\CorrectionController;
+use App\Http\Controllers\DocumentController;
+use App\Http\Controllers\DocumentVerificationController;
 use App\Http\Controllers\EnrollmentChangeController;
 use App\Http\Controllers\EnrollmentController;
 use App\Http\Controllers\GeographyController;
@@ -198,6 +200,20 @@ Route::domain('www.'.config('app.domain'))->group(function () {
         $request->getScheme().'://'.config('app.domain').$request->getRequestUri(), 301
     ))->where('path', '.*');
 });
+
+/*
+|--------------------------------------------------------------------------
+| Public QR verification (SPEC-012 DOC-R07, ADR 0015)
+|--------------------------------------------------------------------------
+|
+| Runs under ResolveTenantForVerification (read-only PostgreSQL transaction
+| with RLS, also on inactive institutions) and dedicated rate limiting.
+*/
+Route::domain('{tenant}.'.config('app.domain'))
+    ->middleware(['throttle:document-verification', 'tenant.verify'])
+    ->get('/verificar/{code}', [DocumentVerificationController::class, 'show'])
+    ->where('code', '[A-Za-z0-9\-\s]{1,64}')
+    ->name('documents.verify');
 
 /*
 |--------------------------------------------------------------------------
@@ -387,6 +403,20 @@ Route::domain('{tenant}.'.config('app.domain'))->middleware('tenant')->group(fun
             Route::middleware('permission:ver-estudiantes')->group(function () {
                 Route::get('/estudiantes', [StudentController::class, 'index'])->name('students.index');
                 Route::get('/estudiantes/{student}', [StudentController::class, 'show'])->name('students.show');
+            });
+        });
+
+        // SPEC-012: institution documents (report cards, batch and certificates).
+        Route::middleware('permission:emitir-documentos')->whereNumber(['student', 'section', 'document'])->group(function () {
+            Route::get('/documentos', [DocumentController::class, 'index'])->name('documents.index');
+            Route::get('/documentos/{document}/descargar', [DocumentController::class, 'download'])->name('documents.download');
+
+            Route::middleware('throttle:30,1')->group(function () {
+                Route::post('/estudiantes/{student}/documentos/boleta-lapso', [DocumentController::class, 'issueTermReport'])->name('documents.term-report');
+                Route::post('/estudiantes/{student}/documentos/boleta-final', [DocumentController::class, 'issueFinalReport'])->name('documents.final-report');
+                Route::post('/estudiantes/{student}/documentos/constancia', [DocumentController::class, 'issueCertificate'])->name('documents.certificate');
+                Route::post('/secciones/{section}/documentos/boletas', [DocumentController::class, 'issueSectionBatch'])->name('documents.section-batch');
+                Route::post('/documentos/{document}/anular', [DocumentController::class, 'void'])->name('documents.void');
             });
         });
 

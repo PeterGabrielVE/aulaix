@@ -218,9 +218,9 @@ administración ni escalar privilegios.
 
   | Rol | Permisos |
   |-----|----------|
-  | Administrador | todos salvo `editar-notas-lapso-cerrado` (`gestionar-usuarios`, `gestionar-roles`, `ver-estudiantes`, `gestionar-calificaciones`, `ver-calificaciones`, `ver-bitacora`, `gestionar-calendario`, `gestionar-plantel`, `ver-plantel`, `gestionar-estudiantes`, `gestionar-estructura`, `ver-estructura`, `gestionar-inscripciones`, `aprobar-excepciones-inscripcion`) |
-  | Director | `gestionar-usuarios`, `ver-estudiantes`, `ver-calificaciones`, `ver-bitacora`, `gestionar-calendario`, `ver-plantel`, `gestionar-estudiantes`, `gestionar-estructura`, `ver-estructura`, `gestionar-inscripciones`, `aprobar-excepciones-inscripcion` |
-  | Coordinador | `ver-estudiantes`, `gestionar-calificaciones`, `ver-calificaciones`, `ver-estructura` |
+  | Administrador | todos salvo `editar-notas-lapso-cerrado` (`gestionar-usuarios`, `gestionar-roles`, `ver-estudiantes`, `gestionar-calificaciones`, `ver-calificaciones`, `ver-bitacora`, `gestionar-calendario`, `gestionar-plantel`, `ver-plantel`, `gestionar-estudiantes`, `gestionar-estructura`, `ver-estructura`, `gestionar-inscripciones`, `aprobar-excepciones-inscripcion`, `emitir-documentos`) |
+  | Director | `gestionar-usuarios`, `ver-estudiantes`, `ver-calificaciones`, `ver-bitacora`, `gestionar-calendario`, `ver-plantel`, `gestionar-estudiantes`, `gestionar-estructura`, `ver-estructura`, `gestionar-inscripciones`, `aprobar-excepciones-inscripcion`, `emitir-documentos` |
+  | Coordinador | `ver-estudiantes`, `gestionar-calificaciones`, `ver-calificaciones`, `ver-estructura`, `emitir-documentos` |
   | Docente | `ver-estudiantes`, `gestionar-calificaciones`, `ver-calificaciones`, `ver-estructura` |
   | Representante | `ver-calificaciones` |
   | Estudiante | `ver-calificaciones` |
@@ -235,7 +235,9 @@ administración ni escalar privilegios.
   (SPEC-008, EAC-R10.2, R10.3). `gestionar-inscripciones` y
   `aprobar-excepciones-inscripcion` se añadieron el 2026-10-28 (SPEC-010,
   MAT-R11.2, R11.5). El Administrador concede el primero a otros miembros,
-  persona por persona (MAT-R11.3).
+  persona por persona (MAT-R11.3). `emitir-documentos` se añadió el
+  2026-11-30 (SPEC-012, DOC-R08.1), acotado a los grados coordinados para
+  Coordinador y asignable persona a persona a otros miembros activos.
 - **IAM-R11.2** — El sistema deberá tratar un rol con el mismo nombre en dos
   instituciones como dos roles independientes.
 - **IAM-R11.3** — El sistema deberá conceder a un usuario solo los permisos de

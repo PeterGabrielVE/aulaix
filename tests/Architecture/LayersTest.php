@@ -13,6 +13,8 @@ use App\Http\Controllers\Central\ConsolidationController;
 use App\Http\Controllers\Central\InstitutionsController;
 use App\Http\Controllers\Central\LoginController as CentralLoginController;
 use App\Http\Controllers\CorrectionController;
+use App\Http\Controllers\DocumentController;
+use App\Http\Controllers\DocumentVerificationController;
 use App\Http\Controllers\EnrollmentChangeController;
 use App\Http\Controllers\EnrollmentController;
 use App\Http\Controllers\GeographyController;
@@ -47,6 +49,7 @@ use App\Http\Middleware\EnsurePlatformOperator;
 use App\Http\Middleware\RequireRecentTotp;
 use App\Http\Middleware\RequireSuperAdmin;
 use App\Http\Middleware\ResolveTenant;
+use App\Http\Middleware\ResolveTenantForVerification;
 
 /**
  * SPEC-000 (FND-R02): the dependency rules of specs/constitution.md
@@ -126,6 +129,10 @@ const MIGRATED_CONTROLLERS = [
     PlatformTotpController::class,
     RequireRecentTotp::class,
     RequireSuperAdmin::class,
+    // SPEC-012
+    DocumentController::class,
+    DocumentVerificationController::class,
+    ResolveTenantForVerification::class,
 ];
 
 /**
@@ -424,6 +431,13 @@ arch('only the provider of Enrollment puts its reactions under the extension poi
     // ADR 0012: the provider of the module that implements an extension
     // point is the only place that tags it.
     expect('AulaX\Enrollment\Application\Hooks')->toOnlyBeUsedIn('AulaX\Enrollment\Infrastructure\EnrollmentServiceProvider');
+});
+
+arch('only the verification middleware resolves inactive institutions for public QR checks', function () {
+    // SPEC-012 DOC-R07.5, ADR 0015: inactive institutions stay 404 everywhere
+    // else (TEN-R03.3).
+    expect('AulaX\Tenancy\Application\ResolveTenant\ResolveTenantForVerificationHandler')
+        ->toOnlyBeUsedIn('App\Http\Middleware\ResolveTenantForVerification');
 });
 
 arch('every file in src declares strict types')

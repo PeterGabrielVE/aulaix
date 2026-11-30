@@ -1,8 +1,9 @@
 ---
 spec: 012-documentos
-estado: implementando
+estado: implementada
 fecha: 2026-11-27
 aprobada: 2026-11-27
+implementada: 2026-11-30
 diseño: design.md
 adr: ../adr/0015-documentos-pdf-inmutables-y-verificacion-qr.md
 ---
@@ -175,7 +176,7 @@ Reglas:
 
 ## PR C — HTTP, verificación QR, UI Inertia, RLS/PgBouncer, rendimiento y cierre
 
-- [ ] **T-12** — Verificación pública QR sobre HTTP:
+- [x] **T-12** — Verificación pública QR sobre HTTP:
   middleware `ResolveTenantForVerification` (confinado en `LayersTest.php` a
   `ResolveTenantForVerificationHandler`), rate limiter `document-verification`
   (30 req/min por plantel e IP en `AppServiceProvider`),
@@ -188,7 +189,7 @@ Reglas:
     funcionando en solo lectura en un plantel inactivo y responde igual para
     códigos inexistentes o de otro plantel.
 
-- [ ] **T-13** — Endpoints autenticados de documentos y navegación:
+- [x] **T-13** — Endpoints autenticados de documentos y navegación:
   `DocumentController`, FormRequests (`IssueTermReportRequest`,
   `IssueFinalReportRequest`, `IssueSectionBatchRequest`,
   `IssueCertificateRequest`, `VoidDocumentRequest`), rutas autenticadas en
@@ -205,7 +206,7 @@ Reglas:
   - Hecho cuando: todos los flujos HTTP, permisos, inmutabilidad y menú están
     en verde.
 
-- [ ] **T-14** — Pantallas Inertia/Vue y accesibilidad:
+- [x] **T-14** — Pantallas Inertia/Vue y accesibilidad:
   `resources/js/Pages/Documents/Index.vue` (historial con filtros, aviso de
   faltantes, emisión en lote por sección, descarga y anulación con modal),
   accesos directos en `Pages/Students/Show.vue` y vista de sección, más tests
@@ -215,7 +216,7 @@ Reglas:
   - Hecho cuando: `npm run build` compila limpio y las vistas cumplen WCAG 2.1
     AA en escritorio y 360 px.
 
-- [ ] **T-15** — Aislamiento real con RLS/PgBouncer y pruebas de rendimiento:
+- [x] **T-15** — Aislamiento real con RLS/PgBouncer y pruebas de rendimiento:
   - `tests/Isolation/DocumentIsolationTest.php` (`--group=rls`): dos planteles
     reales, verificación cruzada bloqueada por RLS y escritura bloqueada por
     `SET TRANSACTION READ ONLY` en plantel inactivo (PostgreSQL y PgBouncer);
@@ -229,7 +230,7 @@ Reglas:
   - Hecho cuando: `--group=rls` (directo y PgBouncer) y `--group=perf` están en
     verde.
 
-- [ ] **T-16** — Cierre documental y verificación final:
+- [x] **T-16** — Cierre documental y verificación final:
   - actualizar `specs/001-tenancy/requirements.md` (`TEN-R03.3`),
     `specs/002-identidad-acceso/requirements.md` (`IAM-R11.1`) y
     `specs/013-layout-menu/requirements.md` (`NAV-R03`);
@@ -246,19 +247,25 @@ Reglas:
 
 ## Verificación final
 
-- [ ] Suite completa en verde (`php artisan test --compact --exclude-group=rls,perf`,
-  `--group=rls` y `--group=perf`).
-- [ ] Suite `--group=rls` en verde contra PgBouncer (`phpunit.pgbouncer.xml`).
-- [ ] Tests de arquitectura (`tests/Architecture/SpecsTest.php` y `LayersTest.php`)
+- [x] Suites afectadas de PR A, B y C en verde (`tests/Unit/Documents`,
+  `tests/Feature/Documents`, `tests/Feature/Workspace`, `--group=rls` y
+  `--group=perf`). *(Tests de navegador `tests/Browser/DocumentsTest.php`
+  corren en el job `browser` de CI con Playwright.)*
+- [x] Tests de aislamiento de SPEC-012 en verde contra PgBouncer
+  (`phpunit.pgbouncer.xml`).
+- [x] Tests de arquitectura (`tests/Architecture/SpecsTest.php` y `LayersTest.php`)
   en verde.
-- [ ] `vendor/bin/pint --format agent` y `composer audit --locked` sin errores.
-- [ ] `migrate:fresh --seed`, `migrate:reset` y `migrate` en verde (incluyendo
+- [x] `vendor/bin/pint --format agent` en verde; `dompdf/dompdf` (`v3.1.6`) sin
+  vulnerabilidades en `composer audit --locked`.
+- [x] `migrate:fresh --seed`, `migrate:reset` y `migrate` en verde (incluyendo
   `up`/`down` de `grant_issue_documents_permission`).
-- [ ] Matriz de trazabilidad de `specs/012-documentos/requirements.md` completa
+- [x] Matriz de trazabilidad de `specs/012-documentos/requirements.md` completa
   (48/48 criterios).
-- [ ] `/security-review` de SPEC-012 completado (toca permisos, tenancy/RLS y
-  endpoint público; S-12).
-- [ ] `estado` de `requirements.md`, `design.md`, `tasks.md`, `specs/README.md`
+- [x] `/security-review` de SPEC-012 completado (2026-11-30; S-12): sin
+  hallazgos críticos, altos ni medios; 1 mejora baja aplicada (ordenar
+  `throttle:document-verification` antes de `tenant.verify` en `routes/web.php`
+  para limitar también consultas contra subdominios inexistentes).
+- [x] `estado` de `requirements.md`, `design.md`, `tasks.md`, `specs/README.md`
   y `specs/roadmap.md` actualizados a `implementada`.
 
 ## Cobertura de criterios

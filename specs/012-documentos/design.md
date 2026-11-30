@@ -1,8 +1,9 @@
 ---
 spec: 012-documentos
-estado: aprobada
+estado: implementada
 fecha: 2026-11-27
 aprobada: 2026-11-27
+implementada: 2026-11-30
 requisitos: requirements.md
 adr: ../adr/0015-documentos-pdf-inmutables-y-verificacion-qr.md
 ---

@@ -158,6 +158,8 @@ El menú tiene estas entradas, en este orden:
 | Académico | Estructura | tiene `ver-estructura` |
 | Académico | Mis asignaciones | tiene el rol Docente |
 | Estudiantes | Estudiantes | tiene `ver-estudiantes` |
+| Estudiantes | Inscripciones | tiene `ver-estudiantes` *(SPEC-010)* |
+| Estudiantes | Documentos | tiene `emitir-documentos` *(SPEC-012 DOC-R08.4)* |
 | Estudiantes | Traslados | tiene `gestionar-estudiantes` |
 | Estudiantes | Correcciones | tiene `gestionar-estudiantes` |
 | Estudiantes | Mis representados | es representante vinculado de un estudiante del plantel (EST-R08.2) |

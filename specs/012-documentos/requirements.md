@@ -1,9 +1,10 @@
 ---
 spec: 012-documentos
 prefijo: DOC
-estado: aprobada
+estado: implementada
 fecha: 2026-11-27
 aprobada: 2026-11-27
+implementada: 2026-11-30
 backlog: F1-32, F1-33, F1-34, F1-35, F1-36 (alcance de documentos del plantel y QR; formatos oficiales MPPE/CDCE diferidos a F0-02)
 módulo: Documents (nuevo)
 depende-de: 005-auditoria, 006-institucion (datos, logo y firmas), 007-anio-escolar (lapsos cerrados), 008-estructura-academica (pensum, grados coordinados), 009-estudiantes (ficha, retiros), 010-inscripcion (inscripciones, prosecución, egreso), 011-evaluacion (notas, literales, informes), 013-layout-menu (menú), 016-revision-pendientes (definitiva tras revisión, pendientes, egreso)
@@ -425,51 +426,51 @@ Fuera de alcance en SPEC-012:
 
 | Criterio | Test(s) |
 |----------|---------|
-| DOC-R01.1 | |
-| DOC-R01.2 | |
-| DOC-R01.3 | |
-| DOC-R01.4 | |
-| DOC-R01.5 | |
-| DOC-R01.6 | |
-| DOC-R02.1 | |
-| DOC-R02.2 | |
-| DOC-R02.3 | |
-| DOC-R02.4 | |
-| DOC-R03.1 | |
-| DOC-R03.2 | |
-| DOC-R03.3 | |
-| DOC-R03.4 | |
-| DOC-R04.1 | |
-| DOC-R04.2 | |
-| DOC-R04.3 | |
-| DOC-R04.4 | |
-| DOC-R04.5 | |
-| DOC-R04.6 | |
-| DOC-R05.1 | |
-| DOC-R05.2 | |
-| DOC-R05.3 | |
-| DOC-R05.4 | |
-| DOC-R05.5 | |
-| DOC-R06.1 | |
-| DOC-R06.2 | |
-| DOC-R06.3 | |
-| DOC-R07.1 | |
-| DOC-R07.2 | |
-| DOC-R07.3 | |
-| DOC-R07.4 | |
-| DOC-R07.5 | |
-| DOC-R08.1 | |
-| DOC-R08.2 | |
-| DOC-R08.3 | |
-| DOC-R08.4 | |
-| DOC-R09.1 | |
-| DOC-R09.2 | |
-| DOC-R10.1 | |
-| DOC-R10.2 | |
-| DOC-R10.3 | |
-| DOC-NF01 | |
-| DOC-NF02 | |
-| DOC-NF03 | |
-| DOC-NF04 | |
-| DOC-NF05 | |
-| DOC-NF06 | |
+| DOC-R01.1 | `tests/Feature/Documents/Infrastructure/EvaluationReportCardQueryTest.php` › «builds term and final report card data for Inicial, Primaria and Media General including revisions and pendings»; `tests/Unit/Documents/Application/IssueReportCardTest.php` › «issues term and final reports only for closed terms, handles withdrawn students, enforces scope and audits without secrets»; `tests/Feature/Documents/ReportCardsHttpTest.php` › «issues term, final and batch report cards over HTTP with immutability after grade edits» |
+| DOC-R01.2 | `tests/Feature/Documents/Infrastructure/EvaluationReportCardQueryTest.php` › «builds term and final report card data for Inicial, Primaria and Media General including revisions and pendings» |
+| DOC-R01.3 | `tests/Feature/Documents/Infrastructure/EvaluationReportCardQueryTest.php` › «builds term and final report card data for Inicial, Primaria and Media General including revisions and pendings» |
+| DOC-R01.4 | `tests/Unit/Documents/Application/IssueReportCardTest.php` › «issues term and final reports only for closed terms, handles withdrawn students, enforces scope and audits without secrets»; `tests/Feature/Documents/ReportCardsHttpTest.php` › «issues term, final and batch report cards over HTTP with immutability after grade edits» |
+| DOC-R01.5 | `tests/Unit/Documents/Application/IssueReportCardTest.php` › «issues term and final reports only for closed terms, handles withdrawn students, enforces scope and audits without secrets» |
+| DOC-R01.6 | `tests/Unit/Documents/Application/IssueReportCardTest.php` › «issues term and final reports only for closed terms, handles withdrawn students, enforces scope and audits without secrets» |
+| DOC-R02.1 | `tests/Feature/Documents/Infrastructure/EvaluationReportCardQueryTest.php` › «builds term and final report card data for Inicial, Primaria and Media General including revisions and pendings»; `tests/Unit/Documents/Application/IssueReportCardTest.php` › «issues term and final reports only for closed terms, handles withdrawn students, enforces scope and audits without secrets»; `tests/Feature/Documents/ReportCardsHttpTest.php` › «issues term, final and batch report cards over HTTP with immutability after grade edits» |
+| DOC-R02.2 | `tests/Feature/Documents/Infrastructure/EvaluationReportCardQueryTest.php` › «builds term and final report card data for Inicial, Primaria and Media General including revisions and pendings» |
+| DOC-R02.3 | `tests/Feature/Documents/Infrastructure/EvaluationReportCardQueryTest.php` › «builds term and final report card data for Inicial, Primaria and Media General including revisions and pendings» |
+| DOC-R02.4 | `tests/Unit/Documents/Application/IssueReportCardTest.php` › «issues term and final reports only for closed terms, handles withdrawn students, enforces scope and audits without secrets» |
+| DOC-R03.1 | `tests/Unit/Documents/Application/IssueSectionBatchTest.php` › «issues a consolidated PDF ordered alphabetically with one immutable record and unique QR per eligible student»; `tests/Feature/Documents/ReportCardsHttpTest.php` › «issues term, final and batch report cards over HTTP with immutability after grade edits» |
+| DOC-R03.2 | `tests/Unit/Documents/Application/IssueSectionBatchTest.php` › «issues a consolidated PDF ordered alphabetically with one immutable record and unique QR per eligible student»; `tests/Feature/Documents/ReportCardsHttpTest.php` › «issues term, final and batch report cards over HTTP with immutability after grade edits» |
+| DOC-R03.3 | `tests/Unit/Documents/Application/IssueSectionBatchTest.php` › «issues a consolidated PDF ordered alphabetically with one immutable record and unique QR per eligible student» |
+| DOC-R03.4 | `tests/Unit/Documents/Application/IssueSectionBatchTest.php` › «issues a consolidated PDF ordered alphabetically with one immutable record and unique QR per eligible student» |
+| DOC-R04.1 | `tests/Unit/Documents/Application/IssueCertificateTest.php` › «issues each certificate kind under its eligibility and expiration rules and rejects invalid requests»; `tests/Feature/Documents/CertificatesHttpTest.php` › «issues all five certificates, handles missing assets notice, re-downloads and voids over HTTP» |
+| DOC-R04.2 | `tests/Unit/Documents/Application/IssueCertificateTest.php` › «issues each certificate kind under its eligibility and expiration rules and rejects invalid requests»; `tests/Feature/Documents/CertificatesHttpTest.php` › «issues all five certificates, handles missing assets notice, re-downloads and voids over HTTP» |
+| DOC-R04.3 | `tests/Unit/Documents/Application/IssueCertificateTest.php` › «issues each certificate kind under its eligibility and expiration rules and rejects invalid requests»; `tests/Feature/Documents/CertificatesHttpTest.php` › «issues all five certificates, handles missing assets notice, re-downloads and voids over HTTP» |
+| DOC-R04.4 | `tests/Unit/Documents/Application/IssueCertificateTest.php` › «issues each certificate kind under its eligibility and expiration rules and rejects invalid requests»; `tests/Feature/Documents/CertificatesHttpTest.php` › «issues all five certificates, handles missing assets notice, re-downloads and voids over HTTP» |
+| DOC-R04.5 | `tests/Unit/Documents/Application/IssueCertificateTest.php` › «issues each certificate kind under its eligibility and expiration rules and rejects invalid requests»; `tests/Feature/Documents/CertificatesHttpTest.php` › «issues all five certificates, handles missing assets notice, re-downloads and voids over HTTP» |
+| DOC-R04.6 | `tests/Unit/Documents/Domain/IssuedDocumentTest.php` › «validates validity days, good conduct note length and void reason bounds»; `tests/Unit/Documents/Application/IssueCertificateTest.php` › «issues each certificate kind under its eligibility and expiration rules and rejects invalid requests» |
+| DOC-R05.1 | `tests/Feature/Documents/Infrastructure/DompdfRendererTest.php` › «renders valid PDFs with inline logo, signatures and QR while escaping HTML and blocking remote resources» |
+| DOC-R05.2 | `tests/Feature/Documents/Infrastructure/DompdfRendererTest.php` › «renders valid PDFs with inline logo, signatures and QR while escaping HTML and blocking remote resources» |
+| DOC-R05.3 | `tests/Unit/Documents/Application/ManageIssuedDocumentsTest.php` › «lists, re-downloads valid documents, voids with reason, blocks re-download when voided and scopes by Coordinator grades»; `tests/Feature/Documents/CertificatesHttpTest.php` › «issues all five certificates, handles missing assets notice, re-downloads and voids over HTTP» |
+| DOC-R05.4 | `tests/Unit/Documents/Domain/IssuedDocumentTest.php` › «tracks validity, expiration, immutability and irreversible voiding»; `tests/Feature/Documents/ReportCardsHttpTest.php` › «issues term, final and batch report cards over HTTP with immutability after grade edits» |
+| DOC-R05.5 | `tests/Feature/Documents/Infrastructure/IssuedDocumentRepositoryTest.php` › «persists, finds by verification hash, enforces constraints and isolates by RLS»; `tests/Unit/Documents/Application/ManageIssuedDocumentsTest.php` › «lists, re-downloads valid documents, voids with reason, blocks re-download when voided and scopes by Coordinator grades»; `tests/Feature/Documents/CertificatesHttpTest.php` › «issues all five certificates, handles missing assets notice, re-downloads and voids over HTTP» |
+| DOC-R06.1 | `tests/Unit/Documents/Domain/IssuedDocumentTest.php` › «tracks validity, expiration, immutability and irreversible voiding»; `tests/Unit/Documents/Application/ManageIssuedDocumentsTest.php` › «lists, re-downloads valid documents, voids with reason, blocks re-download when voided and scopes by Coordinator grades»; `tests/Feature/Documents/CertificatesHttpTest.php` › «issues all five certificates, handles missing assets notice, re-downloads and voids over HTTP» |
+| DOC-R06.2 | `tests/Unit/Documents/Domain/IssuedDocumentTest.php` › «validates validity days, good conduct note length and void reason bounds»; `tests/Unit/Documents/Application/ManageIssuedDocumentsTest.php` › «lists, re-downloads valid documents, voids with reason, blocks re-download when voided and scopes by Coordinator grades» |
+| DOC-R06.3 | `tests/Unit/Documents/Application/ManageIssuedDocumentsTest.php` › «lists, re-downloads valid documents, voids with reason, blocks re-download when voided and scopes by Coordinator grades»; `tests/Feature/Documents/DocumentVerificationTest.php` › «verifies valid, expired and voided codes without PII, throttles brute force and stays read-only on inactive institutions»; `tests/Feature/Documents/CertificatesHttpTest.php` › «issues all five certificates, handles missing assets notice, re-downloads and voids over HTTP» |
+| DOC-R07.1 | `tests/Unit/Documents/Domain/VerificationCodeTest.php` › «generates non-sequential 128-bit opaque codes and normalizes input for hashing»; `tests/Feature/Documents/Infrastructure/DompdfRendererTest.php` › «renders valid PDFs with inline logo, signatures and QR while escaping HTML and blocking remote resources» |
+| DOC-R07.2 | `tests/Unit/Documents/Domain/StudentPublicSummaryTest.php` › «derives student initials and last four digits without exposing full name or ID»; `tests/Unit/Documents/Application/VerifyDocumentTest.php` › «returns minimal public verification data for valid, expired and voided documents and null for unknown codes»; `tests/Feature/Documents/DocumentVerificationTest.php` › «verifies valid, expired and voided codes without PII, throttles brute force and stays read-only on inactive institutions» |
+| DOC-R07.3 | `tests/Unit/Documents/Domain/StudentPublicSummaryTest.php` › «derives student initials and last four digits without exposing full name or ID»; `tests/Unit/Documents/Application/VerifyDocumentTest.php` › «returns minimal public verification data for valid, expired and voided documents and null for unknown codes»; `tests/Feature/Documents/DocumentVerificationTest.php` › «verifies valid, expired and voided codes without PII, throttles brute force and stays read-only on inactive institutions» |
+| DOC-R07.4 | `tests/Unit/Documents/Application/VerifyDocumentTest.php` › «returns minimal public verification data for valid, expired and voided documents and null for unknown codes»; `tests/Feature/Documents/DocumentVerificationTest.php` › «verifies valid, expired and voided codes without PII, throttles brute force and stays read-only on inactive institutions»; `tests/Isolation/DocumentIsolationTest.php` › «isolates documents across institutions and enforces read-only verification on inactive institutions» |
+| DOC-R07.5 | `tests/Feature/Tenancy/ReadOnlyVerificationTransactionTest.php` › «resolves active and inactive institutions in a PostgreSQL read-only transaction»; `tests/Isolation/DocumentReadOnlyTest.php` › «forReadOnlyRequest enforces PostgreSQL SET TRANSACTION READ ONLY on inactive institutions»; `tests/Feature/Documents/DocumentVerificationTest.php` › «verifies valid, expired and voided codes without PII, throttles brute force and stays read-only on inactive institutions»; `tests/Isolation/DocumentIsolationTest.php` › «isolates documents across institutions and enforces read-only verification on inactive institutions» |
+| DOC-R08.1 | `tests/Feature/Documents/Infrastructure/GrantIssueDocumentsPermissionMigrationTest.php` › «grants emitir-documentos to Administrador, Director and Coordinador in existing institutions and rolls back cleanly»; `tests/Feature/Documents/DocumentPermissionsHttpTest.php` › «enforces emitir-documentos, Coordinator grade scope and menu visibility» |
+| DOC-R08.2 | `tests/Unit/Documents/Application/IssueReportCardTest.php` › «issues term and final reports only for closed terms, handles withdrawn students, enforces scope and audits without secrets»; `tests/Feature/Documents/DocumentPermissionsHttpTest.php` › «enforces emitir-documentos, Coordinator grade scope and menu visibility» |
+| DOC-R08.3 | `tests/Unit/Documents/Domain/DocumentScopePolicyTest.php` › «restricts Coordinator to coordinated grades while allowing full-scope issuers»; `tests/Unit/Documents/Application/ManageIssuedDocumentsTest.php` › «lists, re-downloads valid documents, voids with reason, blocks re-download when voided and scopes by Coordinator grades»; `tests/Feature/Documents/DocumentPermissionsHttpTest.php` › «enforces emitir-documentos, Coordinator grade scope and menu visibility» |
+| DOC-R08.4 | `tests/Feature/Documents/DocumentPermissionsHttpTest.php` › «enforces emitir-documentos, Coordinator grade scope and menu visibility»; `tests/Feature/Workspace/NavigationRouteParityTest.php` › «every entry has its presentation, and only those» |
+| DOC-R09.1 | `tests/Unit/Documents/Application/IssueReportCardTest.php` › «issues term and final reports only for closed terms, handles withdrawn students, enforces scope and audits without secrets»; `tests/Unit/Documents/Application/IssueSectionBatchTest.php` › «issues a consolidated PDF ordered alphabetically with one immutable record and unique QR per eligible student»; `tests/Unit/Documents/Application/ManageIssuedDocumentsTest.php` › «lists, re-downloads valid documents, voids with reason, blocks re-download when voided and scopes by Coordinator grades»; `tests/Feature/Documents/ReportCardsHttpTest.php` › «issues term, final and batch report cards over HTTP with immutability after grade edits»; `tests/Feature/Documents/CertificatesHttpTest.php` › «issues all five certificates, handles missing assets notice, re-downloads and voids over HTTP» |
+| DOC-R09.2 | `tests/Unit/Documents/Application/IssueReportCardTest.php` › «issues term and final reports only for closed terms, handles withdrawn students, enforces scope and audits without secrets» |
+| DOC-R10.1 | `tests/Feature/Documents/Infrastructure/IssuedDocumentRepositoryTest.php` › «persists, finds by verification hash, enforces constraints and isolates by RLS»; `tests/Feature/Documents/Infrastructure/LaravelDocumentStorageTest.php` › «stores PDFs under the active institution folder and refuses reading paths of another institution»; `tests/Feature/TenantTableTest.php` › «every table with an institution_id column enforces Row Level Security»; `tests/Isolation/DocumentIsolationTest.php` › «isolates documents across institutions and enforces read-only verification on inactive institutions» |
+| DOC-R10.2 | `tests/Feature/Documents/DocumentVerificationTest.php` › «verifies valid, expired and voided codes without PII, throttles brute force and stays read-only on inactive institutions»; `tests/Isolation/DocumentIsolationTest.php` › «isolates documents across institutions and enforces read-only verification on inactive institutions» |
+| DOC-R10.3 | `tests/Feature/Documents/Infrastructure/IssuedDocumentRepositoryTest.php` › «persists, finds by verification hash, enforces constraints and isolates by RLS»; `tests/Isolation/DocumentIsolationTest.php` › «isolates documents across institutions and enforces read-only verification on inactive institutions» |
+| DOC-NF01 | `tests/Feature/Documents/DocumentPermissionsHttpTest.php` › «enforces emitir-documentos, Coordinator grade scope and menu visibility»; `tests/Architecture/LayersTest.php` › «only the verification middleware resolves inactive institutions for public QR checks» |
+| DOC-NF02 | `tests/Unit/Documents/Domain/VerificationCodeTest.php` › «generates non-sequential 128-bit opaque codes and normalizes input for hashing» |
+| DOC-NF03 | `tests/Feature/Documents/DocumentVerificationTest.php` › «verifies valid, expired and voided codes without PII, throttles brute force and stays read-only on inactive institutions» |
+| DOC-NF04 | `tests/Feature/Documents/Infrastructure/LaravelDocumentStorageTest.php` › «stores PDFs under the active institution folder and refuses reading paths of another institution»; `tests/Feature/Documents/Infrastructure/DompdfRendererTest.php` › «renders valid PDFs with inline logo, signatures and QR while escaping HTML and blocking remote resources»; `tests/Feature/Documents/ReportCardsHttpTest.php` › «issues term, final and batch report cards over HTTP with immutability after grade edits» |
+| DOC-NF05 | `tests/Feature/Documents/DocumentPerformanceTest.php` › «meets latency budgets for single issuance, public QR verification and 40-student batch» |
+| DOC-NF06 | `tests/Browser/DocumentsTest.php` › «documents index and public QR verification pass axe accessibility checks at desktop and 360px» |

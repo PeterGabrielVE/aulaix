@@ -74,7 +74,11 @@ de mi colegio, para ver solo lo que le pertenece.
 - **TEN-R03.2** — El sistema deberá resolver el subdominio sin distinguir
   mayúsculas de minúsculas.
 - **TEN-R03.3** — Si la institución del subdominio está inactiva, entonces el
-  sistema deberá responder 404.
+  sistema deberá responder 404, salvo en la ruta pública de solo lectura
+  `GET /verificar/{code}` de verificación por QR (SPEC-012 DOC-R07.5,
+  ADR 0015), que responde en transacción de solo lectura sin revelar el estado
+  del plantel ni permitir escrituras ni inicio de sesión. *(Enmendado por
+  SPEC-012 el 2026-11-30.)*
 - **TEN-R03.4** — Si ninguna institución tiene ese subdominio, entonces el
   sistema deberá responder 404.
 - **TEN-R03.5** — Si el host tiene más de un nivel de subdominio

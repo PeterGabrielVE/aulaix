@@ -43,5 +43,10 @@ class AppServiceProvider extends ServiceProvider
             'platform-confirm:'.$this->app->make(OperatorSession::class)->current()?->value.'|'.$request->ip(),
         ));
         RateLimiter::for('platform-links', fn (Request $request) => Limit::perMinute(10)->by('platform-links:'.$request->ip()));
+
+        // SPEC-012 DOC-NF03 (S-06): public QR verification rate limit per institution and IP.
+        RateLimiter::for('document-verification', fn (Request $request) => Limit::perMinute(30)->by(
+            'document-verification:'.mb_strtolower((string) $request->route('tenant')).'|'.$request->ip(),
+        ));
     }
 }

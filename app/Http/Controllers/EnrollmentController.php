@@ -98,13 +98,14 @@ class EnrollmentController extends Controller
     }
 
     /**
-     * @return array{canManage: bool, canApprove: bool}
+     * @return array{canManage: bool, canApprove: bool, canIssueDocuments: bool}
      */
     private static function abilities(Request $request): array
     {
         return [
             'canManage' => (bool) $request->user()?->can('gestionar-inscripciones'),
             'canApprove' => (bool) $request->user()?->can('aprobar-excepciones-inscripcion'),
+            'canIssueDocuments' => (bool) $request->user()?->can('emitir-documentos'),
         ];
     }
 }

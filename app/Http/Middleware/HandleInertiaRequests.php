@@ -53,6 +53,8 @@ class HandleInertiaRequests extends Middleware
                     'viewStudents' => (bool) $request->user()?->can('ver-estudiantes'),
                     'manageStudents' => (bool) $request->user()?->can('gestionar-estudiantes'),
                     'issueDocuments' => (bool) $request->user()?->can('emitir-documentos'),
+                    'recordAttendance' => (bool) $request->user()?->can('registrar-asistencia'),
+                    'manageAttendance' => (bool) $request->user()?->can('gestionar-asistencia'),
                 ],
             ],
             'flash' => [

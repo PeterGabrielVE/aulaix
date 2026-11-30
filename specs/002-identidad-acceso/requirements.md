@@ -218,10 +218,10 @@ administración ni escalar privilegios.
 
   | Rol | Permisos |
   |-----|----------|
-  | Administrador | todos salvo `editar-notas-lapso-cerrado` (`gestionar-usuarios`, `gestionar-roles`, `ver-estudiantes`, `gestionar-calificaciones`, `ver-calificaciones`, `ver-bitacora`, `gestionar-calendario`, `gestionar-plantel`, `ver-plantel`, `gestionar-estudiantes`, `gestionar-estructura`, `ver-estructura`, `gestionar-inscripciones`, `aprobar-excepciones-inscripcion`, `emitir-documentos`) |
-  | Director | `gestionar-usuarios`, `ver-estudiantes`, `ver-calificaciones`, `ver-bitacora`, `gestionar-calendario`, `ver-plantel`, `gestionar-estudiantes`, `gestionar-estructura`, `ver-estructura`, `gestionar-inscripciones`, `aprobar-excepciones-inscripcion`, `emitir-documentos` |
-  | Coordinador | `ver-estudiantes`, `gestionar-calificaciones`, `ver-calificaciones`, `ver-estructura`, `emitir-documentos` |
-  | Docente | `ver-estudiantes`, `gestionar-calificaciones`, `ver-calificaciones`, `ver-estructura` |
+  | Administrador | todos salvo `editar-notas-lapso-cerrado` (`gestionar-usuarios`, `gestionar-roles`, `ver-estudiantes`, `gestionar-calificaciones`, `ver-calificaciones`, `ver-bitacora`, `gestionar-calendario`, `gestionar-plantel`, `ver-plantel`, `gestionar-estudiantes`, `gestionar-estructura`, `ver-estructura`, `gestionar-inscripciones`, `aprobar-excepciones-inscripcion`, `emitir-documentos`, `registrar-asistencia`, `gestionar-asistencia`) |
+  | Director | `gestionar-usuarios`, `ver-estudiantes`, `ver-calificaciones`, `ver-bitacora`, `gestionar-calendario`, `ver-plantel`, `gestionar-estudiantes`, `gestionar-estructura`, `ver-estructura`, `gestionar-inscripciones`, `aprobar-excepciones-inscripcion`, `emitir-documentos`, `registrar-asistencia`, `gestionar-asistencia` |
+  | Coordinador | `ver-estudiantes`, `gestionar-calificaciones`, `ver-calificaciones`, `ver-estructura`, `emitir-documentos`, `registrar-asistencia`, `gestionar-asistencia` |
+  | Docente | `ver-estudiantes`, `gestionar-calificaciones`, `ver-calificaciones`, `ver-estructura`, `registrar-asistencia` |
   | Representante | `ver-calificaciones` |
   | Estudiante | `ver-calificaciones` |
 

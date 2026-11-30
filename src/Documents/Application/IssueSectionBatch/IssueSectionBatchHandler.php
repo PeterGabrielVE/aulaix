@@ -10,6 +10,7 @@ use AulaX\Documents\Application\DocumentAudit;
 use AulaX\Documents\Application\DocumentNotFound;
 use AulaX\Documents\Application\DTO\DownloadablePdf;
 use AulaX\Documents\Application\Port\AcademicFacts;
+use AulaX\Documents\Application\Port\AttendanceFacts;
 use AulaX\Documents\Application\Port\DocumentPermissions;
 use AulaX\Documents\Application\Port\DocumentStorage;
 use AulaX\Documents\Application\Port\EvaluationFacts;
@@ -52,6 +53,7 @@ final readonly class IssueSectionBatchHandler
         private AuditTrail $audit,
         private TransactionManager $transactions,
         private Clock $clock,
+        private ?AttendanceFacts $attendance = null,
     ) {
         $this->access = new DocumentAccess($permissions, $academic);
     }
@@ -95,6 +97,7 @@ final readonly class IssueSectionBatchHandler
 
         $studentIds = array_map(fn (array $row) => $row['studentId'], $eligible);
         $snapshots = $this->evaluation->reportCards($command->schoolYearId, $command->sectionId, $studentIds, $command->term);
+        $attendanceSummaries = $this->attendance?->summariesForStudents($command->schoolYearId, $studentIds) ?? [];
 
         // Reuse the header (inline logo + signatures) once across the whole batch (design Risk 1).
         $header = $this->institution->header();
@@ -132,6 +135,7 @@ final readonly class IssueSectionBatchHandler
                     code: $code,
                     verificationUrl: $verificationUrl,
                     qrDataUri: $qrDataUri,
+                    attendanceSummary: $attendanceSummaries[$student['studentId']] ?? null,
                 );
 
                 $individualBytes = $this->renderer->renderReportCard($card);

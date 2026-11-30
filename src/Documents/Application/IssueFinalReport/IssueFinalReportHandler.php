@@ -10,6 +10,7 @@ use AulaX\Documents\Application\DocumentAudit;
 use AulaX\Documents\Application\DocumentNotFound;
 use AulaX\Documents\Application\DTO\DownloadablePdf;
 use AulaX\Documents\Application\Port\AcademicFacts;
+use AulaX\Documents\Application\Port\AttendanceFacts;
 use AulaX\Documents\Application\Port\DocumentPermissions;
 use AulaX\Documents\Application\Port\DocumentStorage;
 use AulaX\Documents\Application\Port\EvaluationFacts;
@@ -50,6 +51,7 @@ final readonly class IssueFinalReportHandler
         private AuditTrail $audit,
         private TransactionManager $transactions,
         private Clock $clock,
+        private ?AttendanceFacts $attendance = null,
     ) {
         $this->access = new DocumentAccess($permissions, $academic);
     }
@@ -103,6 +105,8 @@ final readonly class IssueFinalReportHandler
         $verificationUrl = $this->institution->verificationUrlFor($code->normalized);
         $qrDataUri = $this->qr->toDataUri($verificationUrl);
 
+        $attendanceSummary = $this->attendance?->summariesForStudents($command->schoolYearId, [$command->studentId])[$command->studentId] ?? null;
+
         $card = ReportCardBuilder::build(
             header: $header,
             schoolYearName: $yearName,
@@ -115,6 +119,7 @@ final readonly class IssueFinalReportHandler
             code: $code,
             verificationUrl: $verificationUrl,
             qrDataUri: $qrDataUri,
+            attendanceSummary: $attendanceSummary,
         );
 
         $pdfBytes = $this->renderer->renderReportCard($card);

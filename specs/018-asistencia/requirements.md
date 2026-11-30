@@ -1,9 +1,10 @@
 ---
 spec: 018-asistencia
 prefijo: ASI
-estado: aprobada
+estado: implementada
 fecha: 2026-11-30
 aprobada: 2026-11-30
+implementada: 2026-11-30
 backlog: F2-03, F2-04
 módulo: Attendance (nuevo)
 depende-de: 005-auditoria, 007-anio-escolar (año activo y lapsos abiertos/cerrados), 008-estructura-academica (secciones, pensum, docente guía, docente por materia, grados coordinados), 009-estudiantes (ficha y retiros), 010-inscripcion (nómina inscrita por sección), 012-documentos (integración en boletas), 013-layout-menu (menú)
@@ -367,47 +368,47 @@ bloqueantes.
 
 | Criterio | Test(s) |
 |----------|---------|
-| ASI-R01.1 | |
-| ASI-R01.2 | |
-| ASI-R01.3 | |
-| ASI-R01.4 | |
-| ASI-R02.1 | |
-| ASI-R02.2 | |
-| ASI-R02.3 | |
-| ASI-R02.4 | |
-| ASI-R02.5 | |
-| ASI-R02.6 | |
-| ASI-R03.1 | |
-| ASI-R03.2 | |
-| ASI-R03.3 | |
-| ASI-R03.4 | |
-| ASI-R04.1 | |
-| ASI-R04.2 | |
-| ASI-R04.3 | |
-| ASI-R04.4 | |
-| ASI-R05.1 | |
-| ASI-R05.2 | |
-| ASI-R05.3 | |
-| ASI-R05.4 | |
-| ASI-R05.5 | |
-| ASI-R05.6 | |
-| ASI-R06.1 | |
-| ASI-R06.2 | |
-| ASI-R06.3 | |
-| ASI-R07.1 | |
-| ASI-R07.2 | |
-| ASI-R07.3 | |
-| ASI-R08.1 | |
-| ASI-R08.2 | |
-| ASI-R08.3 | |
-| ASI-R08.4 | |
-| ASI-R08.5 | |
-| ASI-R08.6 | |
-| ASI-R09.1 | |
-| ASI-R09.2 | |
-| ASI-R09.3 | |
-| ASI-R09.4 | |
-| ASI-NF01 | |
-| ASI-NF02 | |
-| ASI-NF03 | |
-| ASI-NF04 | |
+| ASI-R01.1 | `tests/Unit/Attendance/Domain/AttendanceSessionTest.php` › «enforces level mode, justification notes, closed-term reasons and idempotent entry updates»; `tests/Feature/Attendance/Infrastructure/AttendanceSessionRepositoryTest.php` › «persists sessions, enforces partial uniqueness and check constraints, and isolates by RLS» |
+| ASI-R01.2 | `tests/Unit/Attendance/Domain/AttendanceSessionTest.php` › «enforces level mode, justification notes, closed-term reasons and idempotent entry updates»; `tests/Feature/Attendance/Infrastructure/AttendanceSessionRepositoryTest.php` › «persists sessions, enforces partial uniqueness and check constraints, and isolates by RLS» |
+| ASI-R01.3 | `tests/Unit/Attendance/Domain/AttendanceSessionTest.php` › «enforces level mode, justification notes, closed-term reasons and idempotent entry updates»; `tests/Unit/Attendance/Application/LoadAttendanceSheetTest.php` › «loads eligible roster for date with present defaults or saved entries» |
+| ASI-R01.4 | `tests/Unit/Attendance/Application/LoadAttendanceSheetTest.php` › «loads eligible roster for date with present defaults or saved entries»; `tests/Feature/Enrollment/Infrastructure/SectionEnrollmentsOnDateQueryTest.php` › «returns students actively enrolled in a section on a given date excluding annulments and prior withdrawals» |
+| ASI-R02.1 | `tests/Unit/Attendance/Application/RecordAttendanceSessionTest.php` › «records and updates sessions in open terms, protects closed terms with audited reasons, and enforces calendar and roster rules»; `tests/Feature/Attendance/AttendanceHttpTest.php` › «runs end-to-end roll call, closed-term correction, justifications, student history and audit trail» |
+| ASI-R02.2 | `tests/Unit/Attendance/Domain/AttendanceSessionTest.php` › «enforces level mode, justification notes, closed-term reasons and idempotent entry updates»; `tests/Unit/Attendance/Application/RecordAttendanceSessionTest.php` › «records and updates sessions in open terms, protects closed terms with audited reasons, and enforces calendar and roster rules» |
+| ASI-R02.3 | `tests/Unit/Attendance/Application/RecordAttendanceSessionTest.php` › «records and updates sessions in open terms, protects closed terms with audited reasons, and enforces calendar and roster rules» |
+| ASI-R02.4 | `tests/Unit/Attendance/Application/RecordAttendanceSessionTest.php` › «records and updates sessions in open terms, protects closed terms with audited reasons, and enforces calendar and roster rules»; `tests/Feature/Enrollment/Infrastructure/SectionEnrollmentsOnDateQueryTest.php` › «returns students actively enrolled in a section on a given date excluding annulments and prior withdrawals» |
+| ASI-R02.5 | `tests/Unit/Attendance/Application/RecordAttendanceSessionTest.php` › «records and updates sessions in open terms, protects closed terms with audited reasons, and enforces calendar and roster rules»; `tests/Feature/Attendance/AttendanceHttpTest.php` › «runs end-to-end roll call, closed-term correction, justifications, student history and audit trail» |
+| ASI-R02.6 | `tests/Unit/Attendance/Domain/AttendanceSessionTest.php` › «enforces level mode, justification notes, closed-term reasons and idempotent entry updates»; `tests/Feature/Attendance/Infrastructure/AttendanceSummaryDirectoryTest.php` › «aggregates attendance summaries by term, year, subject and section across section moves» |
+| ASI-R03.1 | `tests/Unit/Attendance/Application/JustifyAbsenceTest.php` › «justifies individual and date-range absences within scope and audits closed-term interventions»; `tests/Feature/Attendance/AttendanceHttpTest.php` › «runs end-to-end roll call, closed-term correction, justifications, student history and audit trail» |
+| ASI-R03.2 | `tests/Unit/Attendance/Domain/AttendanceSessionTest.php` › «enforces level mode, justification notes, closed-term reasons and idempotent entry updates»; `tests/Unit/Attendance/Application/JustifyAbsenceTest.php` › «justifies individual and date-range absences within scope and audits closed-term interventions» |
+| ASI-R03.3 | `tests/Unit/Attendance/Domain/DateRangeTest.php` › «validates chronological order and enforces the 31-day maximum range»; `tests/Unit/Attendance/Application/JustifyAbsenceTest.php` › «justifies individual and date-range absences within scope and audits closed-term interventions» |
+| ASI-R03.4 | `tests/Unit/Attendance/Application/JustifyAbsenceTest.php` › «justifies individual and date-range absences within scope and audits closed-term interventions»; `tests/Feature/Attendance/AttendanceHttpTest.php` › «runs end-to-end roll call, closed-term correction, justifications, student history and audit trail» |
+| ASI-R04.1 | `tests/Unit/Attendance/Application/RecordAttendanceSessionTest.php` › «records and updates sessions in open terms, protects closed terms with audited reasons, and enforces calendar and roster rules»; `tests/Feature/Attendance/AttendancePermissionsHttpTest.php` › «enforces role and scope permissions across routes, menu visibility and inactive institutions» |
+| ASI-R04.2 | `tests/Unit/Attendance/Application/RecordAttendanceSessionTest.php` › «records and updates sessions in open terms, protects closed terms with audited reasons, and enforces calendar and roster rules»; `tests/Feature/Attendance/AttendanceHttpTest.php` › «runs end-to-end roll call, closed-term correction, justifications, student history and audit trail» |
+| ASI-R04.3 | `tests/Unit/Attendance/Domain/AttendanceSessionTest.php` › «enforces level mode, justification notes, closed-term reasons and idempotent entry updates»; `tests/Feature/Attendance/AttendanceHttpTest.php` › «runs end-to-end roll call, closed-term correction, justifications, student history and audit trail» |
+| ASI-R04.4 | `tests/Unit/Attendance/Application/RecordAttendanceSessionTest.php` › «records and updates sessions in open terms, protects closed terms with audited reasons, and enforces calendar and roster rules»; `tests/Unit/Attendance/Application/AttendanceSummaryAndAlertsTest.php` › «builds risk alerts ordered by percentage, student history for active and closed years, and public summary DTOs» |
+| ASI-R05.1 | `tests/Unit/Attendance/Domain/AttendanceSummaryTest.php` › «computes effective attendance percentage and flags risk strictly below 75 percent»; `tests/Feature/Attendance/Infrastructure/AttendanceSummaryDirectoryTest.php` › «aggregates attendance summaries by term, year, subject and section across section moves» |
+| ASI-R05.2 | `tests/Unit/Attendance/Domain/AttendanceSummaryTest.php` › «computes effective attendance percentage and flags risk strictly below 75 percent» |
+| ASI-R05.3 | `tests/Unit/Attendance/Domain/AttendanceSummaryTest.php` › «computes effective attendance percentage and flags risk strictly below 75 percent»; `tests/Unit/Attendance/Application/AttendanceSummaryAndAlertsTest.php` › «builds risk alerts ordered by percentage, student history for active and closed years, and public summary DTOs» |
+| ASI-R05.4 | `tests/Feature/Attendance/Infrastructure/AttendanceSummaryDirectoryTest.php` › «aggregates attendance summaries by term, year, subject and section across section moves»; `tests/Unit/Attendance/Application/AttendanceSummaryAndAlertsTest.php` › «builds risk alerts ordered by percentage, student history for active and closed years, and public summary DTOs» |
+| ASI-R05.5 | `tests/Unit/Attendance/Application/AttendanceSummaryAndAlertsTest.php` › «builds risk alerts ordered by percentage, student history for active and closed years, and public summary DTOs»; `tests/Architecture/LayersTest.php` › «the modules Attendance builds on never depend on it» |
+| ASI-R05.6 | `tests/Unit/Attendance/Application/AttendanceSummaryAndAlertsTest.php` › «builds risk alerts ordered by percentage, student history for active and closed years, and public summary DTOs»; `tests/Feature/Attendance/AttendanceHttpTest.php` › «runs end-to-end roll call, closed-term correction, justifications, student history and audit trail» |
+| ASI-R06.1 | `tests/Feature/Attendance/AttendanceHttpTest.php` › «shows attendance summary card on student profile without exposing medical data»; `tests/Feature/Attendance/AttendanceHttpTest.php` › «runs end-to-end roll call, closed-term correction, justifications, student history and audit trail» |
+| ASI-R06.2 | `tests/Unit/Attendance/Application/AttendanceSummaryAndAlertsTest.php` › «builds risk alerts ordered by percentage, student history for active and closed years, and public summary DTOs» |
+| ASI-R06.3 | `tests/Unit/Attendance/Application/AttendanceSummaryAndAlertsTest.php` › «builds risk alerts ordered by percentage, student history for active and closed years, and public summary DTOs»; `tests/Architecture/LayersTest.php` › «the modules Attendance builds on never depend on it» |
+| ASI-R07.1 | `tests/Feature/Attendance/AttendanceReportCardIntegrationTest.php` › «includes attendance summary in term, final and batch report cards without breaking empty periods or altering prior PDFs» |
+| ASI-R07.2 | `tests/Feature/Attendance/AttendanceReportCardIntegrationTest.php` › «includes attendance summary in term, final and batch report cards without breaking empty periods or altering prior PDFs» |
+| ASI-R07.3 | `tests/Feature/Attendance/AttendanceReportCardIntegrationTest.php` › «includes attendance summary in term, final and batch report cards without breaking empty periods or altering prior PDFs» |
+| ASI-R08.1 | `tests/Feature/Attendance/Infrastructure/GrantAttendancePermissionsMigrationTest.php` › «grants registrar-asistencia and gestionar-asistencia to existing institutions and rolls back cleanly» |
+| ASI-R08.2 | `tests/Unit/Attendance/Domain/AttendanceScopePolicyTest.php` › «enforces role and grade scope including read-only homeroom view for Media General guides»; `tests/Feature/Attendance/AttendancePermissionsHttpTest.php` › «enforces role and scope permissions across routes, menu visibility and inactive institutions» |
+| ASI-R08.3 | `tests/Unit/Attendance/Domain/AttendanceScopePolicyTest.php` › «enforces role and grade scope including read-only homeroom view for Media General guides»; `tests/Feature/Attendance/AttendancePermissionsHttpTest.php` › «enforces role and scope permissions across routes, menu visibility and inactive institutions» |
+| ASI-R08.4 | `tests/Unit/Attendance/Domain/AttendanceScopePolicyTest.php` › «enforces role and grade scope including read-only homeroom view for Media General guides»; `tests/Feature/Attendance/AttendanceHttpTest.php` › «runs end-to-end roll call, closed-term correction, justifications, student history and audit trail» |
+| ASI-R08.5 | `tests/Feature/Attendance/AttendancePermissionsHttpTest.php` › «enforces role and scope permissions across routes, menu visibility and inactive institutions» |
+| ASI-R08.6 | `tests/Feature/Attendance/AttendancePermissionsHttpTest.php` › «enforces role and scope permissions across routes, menu visibility and inactive institutions»; `tests/Feature/Workspace/LayoutPropsTest.php` › «groups the menu, with links and the current screen marked» |
+| ASI-R09.1 | `tests/Unit/Attendance/Application/RecordAttendanceSessionTest.php` › «records and updates sessions in open terms, protects closed terms with audited reasons, and enforces calendar and roster rules»; `tests/Feature/Attendance/AttendanceHttpTest.php` › «runs end-to-end roll call, closed-term correction, justifications, student history and audit trail» |
+| ASI-R09.2 | `tests/Feature/Attendance/Infrastructure/AttendanceSessionRepositoryTest.php` › «persists sessions, enforces partial uniqueness and check constraints, and isolates by RLS»; `tests/Isolation/AttendanceIsolationTest.php` › «isolates attendance sessions and records across institutions under PostgreSQL and PgBouncer» |
+| ASI-R09.3 | `tests/Isolation/AttendanceIsolationTest.php` › «isolates attendance sessions and records across institutions under PostgreSQL and PgBouncer» |
+| ASI-R09.4 | `tests/Feature/Attendance/AttendancePermissionsHttpTest.php` › «enforces role and scope permissions across routes, menu visibility and inactive institutions» |
+| ASI-NF01 | `tests/Feature/Attendance/AttendancePerformanceTest.php` › «meets roll-call and risk-alerts latency and query-count budgets» |
+| ASI-NF02 | `tests/Feature/Attendance/AttendancePerformanceTest.php` › «meets roll-call and risk-alerts latency and query-count budgets» |
+| ASI-NF03 | `tests/Feature/Attendance/AttendanceHttpTest.php` › «runs end-to-end roll call, closed-term correction, justifications, student history and audit trail»; `tests/Feature/Attendance/AttendanceHttpTest.php` › «shows attendance summary card on student profile without exposing medical data» |
+| ASI-NF04 | `tests/Browser/AttendanceTest.php` › «records roll call quickly, reviews risk alerts and passes axe accessibility checks» |

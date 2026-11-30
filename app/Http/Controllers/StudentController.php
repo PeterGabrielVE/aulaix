@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StudentRequest;
 use App\Http\Requests\WithdrawalRequest;
+use AulaX\Attendance\Application\Summary\ShowStudentAttendanceQuery;
+use AulaX\Attendance\Domain\AttendanceNotFound;
 use AulaX\Catalogs\Application\Countries;
 use AulaX\Catalogs\Application\Geography\GeographyDirectory;
 use AulaX\Documents\Application\DocumentNotFound;
@@ -12,6 +14,7 @@ use AulaX\Enrollment\Application\Roster\HistoryEntry;
 use AulaX\Enrollment\Application\Roster\StudentHistoryQuery;
 use AulaX\Evaluation\Application\StudentPendings\StudentPendingsQuery;
 use AulaX\Evaluation\Application\StudentPendings\StudentPendingView;
+use AulaX\Shared\Domain\AuthorizationDenied;
 use AulaX\Students\Application\ChangeHealth\ChangeHealthCommand;
 use AulaX\Students\Application\ChangeHealth\ChangeHealthHandler;
 use AulaX\Students\Application\ListStudents\ListStudentsQuery;
@@ -67,6 +70,7 @@ class StudentController extends Controller
         StudentHistoryQuery $history,
         StudentPendingsQuery $pendings,
         ListStudentDocumentsQuery $studentDocuments,
+        ShowStudentAttendanceQuery $studentAttendance,
     ): Response {
         // Seeing the record is checked here first: the pending subjects come after it (RVP-R06.2).
         $record = self::present($showStudent($student, includeHealth: true));
@@ -87,11 +91,30 @@ class StudentController extends Controller
             }
         }
 
+        $canViewAttendance = (bool) $request->user()?->can('registrar-asistencia')
+            || (bool) $request->user()?->can('gestionar-asistencia');
+        $attendancePanel = null;
+
+        if ($canViewAttendance) {
+            try {
+                $attView = $studentAttendance($student);
+                $attendancePanel = [
+                    'schoolYearId' => $attView->schoolYearId,
+                    'schoolYearName' => $attView->schoolYearName,
+                    'annual' => AttendanceController::presentTerm($attView->annual),
+                    'terms' => array_map(AttendanceController::presentTerm(...), $attView->terms),
+                ];
+            } catch (AuthorizationDenied|AttendanceNotFound) {
+                $attendancePanel = null;
+            }
+        }
+
         return Inertia::render('Students/Show', [
             'student' => $record,
             'canManage' => $this->canManage($request),
             'canIssueDocuments' => $canIssueDocuments && $documentsPanel !== null,
             'documentsPanel' => $documentsPanel,
+            'attendancePanel' => $attendancePanel,
             // SPEC-010 MAT-R04.6, R14.6.
             'enrollments' => array_map(fn (HistoryEntry $entry) => [
                 'enrollmentId' => $entry->enrollmentId,

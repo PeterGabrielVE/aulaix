@@ -144,6 +144,77 @@
     </div>
 @endif
 
+@if ($card->attendance !== null)
+    <div class="section-heading">Resumen de asistencia</div>
+    @if ($card->isFinal)
+        <table class="grades-table">
+            <thead>
+                <tr>
+                    <th>Período</th>
+                    <th class="num">Sesiones</th>
+                    <th class="num">Asist.</th>
+                    <th class="num">Tard.</th>
+                    <th class="num">Injust.</th>
+                    <th class="num">Justif.</th>
+                    <th class="num">% Asist.</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach ([1 => '1.er lapso', 2 => '2.º lapso', 3 => '3.er lapso'] as $num => $label)
+                    @php($row = $card->attendance['terms'][$num] ?? null)
+                    @if ($row !== null && $row['total'] > 0)
+                        <tr>
+                            <td>{{ $label }}</td>
+                            <td class="num">{{ $row['total'] }}</td>
+                            <td class="num">{{ $row['present'] }}</td>
+                            <td class="num">{{ $row['late'] }}</td>
+                            <td class="num">{{ $row['unjustified'] }}</td>
+                            <td class="num">{{ $row['justified'] }}</td>
+                            <td class="num">{{ $row['percentage'] !== null ? number_format($row['percentage'], 1, ',', '.') . '%' : '—' }}</td>
+                        </tr>
+                    @endif
+                @endforeach
+                @php($annual = $card->attendance['annual'])
+                @if ($annual !== null && $annual['total'] > 0)
+                    <tr>
+                        <td><strong>Acumulado anual</strong></td>
+                        <td class="num"><strong>{{ $annual['total'] }}</strong></td>
+                        <td class="num"><strong>{{ $annual['present'] }}</strong></td>
+                        <td class="num"><strong>{{ $annual['late'] }}</strong></td>
+                        <td class="num"><strong>{{ $annual['unjustified'] }}</strong></td>
+                        <td class="num"><strong>{{ $annual['justified'] }}</strong></td>
+                        <td class="num"><strong>{{ $annual['percentage'] !== null ? number_format($annual['percentage'], 1, ',', '.') . '%' : '—' }}</strong></td>
+                    </tr>
+                @endif
+            </tbody>
+        </table>
+    @elseif ($card->attendance['term'] !== null)
+        @php($termRow = $card->attendance['term'])
+        <table class="grades-table">
+            <thead>
+                <tr>
+                    <th class="num">Sesiones</th>
+                    <th class="num">Asistencias</th>
+                    <th class="num">Tardanzas</th>
+                    <th class="num">Injustificadas</th>
+                    <th class="num">Justificadas</th>
+                    <th class="num">% Asistencia</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="num">{{ $termRow['total'] }}</td>
+                    <td class="num">{{ $termRow['present'] }}</td>
+                    <td class="num">{{ $termRow['late'] }}</td>
+                    <td class="num">{{ $termRow['unjustified'] }}</td>
+                    <td class="num">{{ $termRow['justified'] }}</td>
+                    <td class="num">{{ $termRow['percentage'] !== null ? number_format($termRow['percentage'], 1, ',', '.') . '%' : '—' }}</td>
+                </tr>
+            </tbody>
+        </table>
+    @endif
+@endif
+
 @include('documents._footer', [
     'header' => $card->header,
     'qrDataUri' => $card->qrDataUri,

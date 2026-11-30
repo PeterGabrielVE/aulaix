@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace AulaX\Documents\Infrastructure;
 
 use AulaX\Documents\Application\Port\AcademicFacts;
+use AulaX\Documents\Application\Port\AttendanceFacts;
 use AulaX\Documents\Application\Port\DocumentHistoryDirectory;
 use AulaX\Documents\Application\Port\DocumentPermissions;
 use AulaX\Documents\Application\Port\DocumentStorage;
@@ -15,6 +16,7 @@ use AulaX\Documents\Application\Port\QrCodeGenerator;
 use AulaX\Documents\Application\Port\StudentRecordFacts;
 use AulaX\Documents\Domain\IssuedDocumentRepository;
 use AulaX\Documents\Infrastructure\Facts\SchoolAcademicFacts;
+use AulaX\Documents\Infrastructure\Facts\SchoolAttendanceFacts;
 use AulaX\Documents\Infrastructure\Facts\SchoolEvaluationFacts;
 use AulaX\Documents\Infrastructure\Facts\SchoolStudentRecordFacts;
 use AulaX\Documents\Infrastructure\Facts\TenancyInstitutionFacts;
@@ -45,6 +47,7 @@ final class DocumentsServiceProvider extends ServiceProvider
         DocumentPermissions::class => GateDocumentPermissions::class,
         QrCodeGenerator::class => BaconQrCodeGenerator::class,
         AcademicFacts::class => SchoolAcademicFacts::class,
+        AttendanceFacts::class => SchoolAttendanceFacts::class,
         StudentRecordFacts::class => SchoolStudentRecordFacts::class,
         EvaluationFacts::class => SchoolEvaluationFacts::class,
     ];

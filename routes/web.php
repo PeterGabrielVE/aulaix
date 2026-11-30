@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\AssignmentController;
+use App\Http\Controllers\AttendanceController;
+use App\Http\Controllers\AttendanceJustificationController;
 use App\Http\Controllers\AuditLogController;
 use App\Http\Controllers\Auth\AcceptInvitationController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
@@ -367,6 +369,24 @@ Route::domain('{tenant}.'.config('app.domain'))->middleware('tenant')->group(fun
 
         // SPEC-008 EAC-R08.2, for the teachers; SPEC-013 NAV-R03.3: as its menu entry.
         Route::get('/mis-asignaciones', MyAssignmentsController::class)->middleware('role:Docente')->name('my-assignments');
+
+        // SPEC-018: student attendance roll call, alerts and justifications.
+        Route::middleware('permission:registrar-asistencia|gestionar-asistencia')->whereNumber(['student', 'record'])->group(function () {
+            Route::get('/asistencia', [AttendanceController::class, 'index'])->name('attendance.index');
+            Route::get('/asistencia/pase-lista', [AttendanceController::class, 'sheet'])->name('attendance.sheet');
+            Route::get('/asistencia/estudiantes/{student}', [AttendanceController::class, 'student'])->name('attendance.student');
+
+            Route::post('/asistencia/pase-lista', [AttendanceController::class, 'record'])
+                ->middleware('throttle:60,1')
+                ->name('attendance.record');
+        });
+
+        Route::middleware(['permission:gestionar-asistencia', 'throttle:30,1'])->whereNumber(['student', 'record'])->group(function () {
+            Route::post('/asistencia/asientos/{record}/justificar', [AttendanceJustificationController::class, 'justifyRecord'])
+                ->name('attendance.records.justify');
+            Route::post('/asistencia/estudiantes/{student}/justificar-rango', [AttendanceJustificationController::class, 'justifyRange'])
+                ->name('attendance.students.justify-range');
+        });
 
         // SPEC-009: the students and their guardians.
         Route::whereNumber(['student', 'guardian'])->group(function () {

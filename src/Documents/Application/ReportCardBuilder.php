@@ -54,6 +54,10 @@ final class ReportCardBuilder
      *     primaryMarks: array<string, array{literal: ?string, description: ?string, incomplete: bool}>,
      *     initialReports: array<string, array{description: ?string, incomplete: bool}>
      * }  $snapshot
+     * @param  ?array{
+     *     terms: array<int, array{total: int, present: int, late: int, unjustified: int, justified: int, percentage: ?float}>,
+     *     annual: array{total: int, present: int, late: int, unjustified: int, justified: int, percentage: ?float}
+     * }  $attendanceSummary
      */
     public static function build(
         InstitutionHeaderData $header,
@@ -67,7 +71,10 @@ final class ReportCardBuilder
         VerificationCode $code,
         string $verificationUrl,
         string $qrDataUri,
+        ?array $attendanceSummary = null,
     ): ReportCardData {
+        $attendance = self::formatAttendance($attendanceSummary, $term);
+
         return new ReportCardData(
             header: $header,
             title: self::title($section['level'], $term),
@@ -89,7 +96,53 @@ final class ReportCardBuilder
             primaryMarks: $snapshot['primaryMarks'],
             initialReports: $snapshot['initialReports'],
             progressionLabel: $term === null ? $progressionLabel : null,
+            attendance: $attendance,
         );
+    }
+
+    /**
+     * Shapes optional attendance summaries for term or final report cards,
+     * returning null when no records exist for the issued period (ASI-R07.3).
+     *
+     * @param  ?array{
+     *     terms: array<int, array{total: int, present: int, late: int, unjustified: int, justified: int, percentage: ?float}>,
+     *     annual: array{total: int, present: int, late: int, unjustified: int, justified: int, percentage: ?float}
+     * }  $attendanceSummary
+     * @return ?array{
+     *     term: ?array{total: int, present: int, late: int, unjustified: int, justified: int, percentage: ?float},
+     *     terms: array<int, array{total: int, present: int, late: int, unjustified: int, justified: int, percentage: ?float}>,
+     *     annual: ?array{total: int, present: int, late: int, unjustified: int, justified: int, percentage: ?float}
+     * }
+     */
+    private static function formatAttendance(?array $attendanceSummary, ?int $term): ?array
+    {
+        if ($attendanceSummary === null) {
+            return null;
+        }
+
+        if ($term !== null) {
+            $termCounts = $attendanceSummary['terms'][$term] ?? null;
+
+            if ($termCounts === null || $termCounts['total'] <= 0) {
+                return null;
+            }
+
+            return [
+                'term' => $termCounts,
+                'terms' => [],
+                'annual' => null,
+            ];
+        }
+
+        if ($attendanceSummary['annual']['total'] <= 0) {
+            return null;
+        }
+
+        return [
+            'term' => null,
+            'terms' => $attendanceSummary['terms'],
+            'annual' => $attendanceSummary['annual'],
+        ];
     }
 
     /**

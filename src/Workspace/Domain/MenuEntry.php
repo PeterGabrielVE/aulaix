@@ -16,6 +16,7 @@ enum MenuEntry: string
     case Structure = 'structure';
     case MyAssignments = 'my_assignments';
     case Grades = 'grades';
+    case Attendance = 'attendance';
     case Students = 'students';
     case Enrollments = 'enrollments';
     case Documents = 'documents';
@@ -32,7 +33,7 @@ enum MenuEntry: string
     {
         return match ($this) {
             self::Home => null,
-            self::Calendar, self::Structure, self::MyAssignments, self::Grades => MenuGroup::Academic,
+            self::Calendar, self::Structure, self::MyAssignments, self::Grades, self::Attendance => MenuGroup::Academic,
             self::Students, self::Enrollments, self::Documents, self::Transfers, self::Corrections, self::MyStudents => MenuGroup::Students,
             self::Institution, self::Users, self::Audit => MenuGroup::Institution,
         };
@@ -47,6 +48,7 @@ enum MenuEntry: string
             self::MyAssignments => $capabilities->hasRole(self::TEACHER),
             // SPEC-011: whoever grades or manages students; a Representante sees grades in its portal.
             self::Grades => $capabilities->has('gestionar-calificaciones') || $capabilities->has('gestionar-estudiantes'),
+            self::Attendance => $capabilities->has('registrar-asistencia') || $capabilities->has('gestionar-asistencia'),
             self::Students, self::Enrollments => $capabilities->has('ver-estudiantes'),
             self::Documents => $capabilities->has('emitir-documentos'),
             self::Transfers, self::Corrections => $capabilities->has('gestionar-estudiantes'),

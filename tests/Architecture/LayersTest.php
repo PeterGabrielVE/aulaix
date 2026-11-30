@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\AssignmentController;
+use App\Http\Controllers\AttendanceController;
+use App\Http\Controllers\AttendanceJustificationController;
 use App\Http\Controllers\AuditLogController;
 use App\Http\Controllers\Auth\AcceptInvitationController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
@@ -133,6 +135,9 @@ const MIGRATED_CONTROLLERS = [
     DocumentController::class,
     DocumentVerificationController::class,
     ResolveTenantForVerification::class,
+    // SPEC-018
+    AttendanceController::class,
+    AttendanceJustificationController::class,
 ];
 
 /**

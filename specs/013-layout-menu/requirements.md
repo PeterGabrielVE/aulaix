@@ -157,6 +157,7 @@ El menú tiene estas entradas, en este orden:
 | Académico | Año escolar | tiene `gestionar-calendario` |
 | Académico | Estructura | tiene `ver-estructura` |
 | Académico | Mis asignaciones | tiene el rol Docente |
+| Académico | Asistencia | tiene `registrar-asistencia` o `gestionar-asistencia` (SPEC-018, ASI-R08.6) |
 | Estudiantes | Estudiantes | tiene `ver-estudiantes` |
 | Estudiantes | Inscripciones | tiene `ver-estudiantes` *(SPEC-010)* |
 | Estudiantes | Documentos | tiene `emitir-documentos` *(SPEC-012 DOC-R08.4)* |

@@ -18,6 +18,7 @@ const props = defineProps({
     pendings: { type: Array, default: () => [] },
     canIssueDocuments: { type: Boolean, default: false },
     documentsPanel: { type: Object, default: null },
+    attendancePanel: { type: Object, default: null },
 });
 
 const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') ?? '';
@@ -248,6 +249,39 @@ const selectClass = 'mt-1 block w-full rounded-md border-gray-300 shadow-sm focu
                             <a v-if="doc.downloadable" :href="route('documents.download', doc.id)" class="font-medium text-indigo-700 hover:underline">Descargar</a>
                         </li>
                     </ul>
+                </section>
+
+                <section v-if="attendancePanel" class="bg-white p-4 shadow-sm sm:rounded-lg sm:p-6">
+                    <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-900">Asistencia</h3>
+                            <p v-if="attendancePanel.schoolYearName" class="text-xs text-gray-600">
+                                Año escolar {{ attendancePanel.schoolYearName }}
+                            </p>
+                        </div>
+                        <Link
+                            :href="route('attendance.student', { student: student.id, school_year_id: attendancePanel.schoolYearId || undefined })"
+                            class="text-sm font-medium text-indigo-700 hover:underline"
+                        >
+                            Ver detalle cronológico
+                        </Link>
+                    </div>
+                    <div v-if="attendancePanel.annual.totalSessions > 0" class="flex flex-wrap items-center gap-4 text-sm text-gray-700">
+                        <span>
+                            <strong>Asistencia anual:</strong>
+                            {{ attendancePanel.annual.effectivePercentage !== null ? `${Number(attendancePanel.annual.effectivePercentage).toFixed(1).replace('.', ',')}%` : '—' }}
+                        </span>
+                        <span>{{ attendancePanel.annual.totalSessions }} sesiones</span>
+                        <span>{{ attendancePanel.annual.unjustifiedAbsences }} injustificadas</span>
+                        <span>{{ attendancePanel.annual.justifiedAbsences }} justificadas</span>
+                        <span
+                            v-if="attendancePanel.annual.atRisk"
+                            class="rounded-full bg-red-100 px-2.5 py-0.5 text-xs font-medium text-red-800"
+                        >
+                            Alerta de riesgo (&lt; 75 %)
+                        </span>
+                    </div>
+                    <p v-else class="text-sm text-gray-600">Sin registros de asistencia en el año activo.</p>
                 </section>
 
                 <section v-if="canManage || student.withdrawals.length" class="bg-white p-4 shadow-sm sm:rounded-lg sm:p-6">

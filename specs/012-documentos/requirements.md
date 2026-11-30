@@ -67,7 +67,7 @@ plantel.
     del Representante, `F2-07`);
   - emisión por parte del Docente guía (salvo que reciba `emitir-documentos`
     persona a persona);
-  - asistencia en las boletas (aún no existe el módulo `Attendance`, `F2-03`);
+  - asistencia en las boletas *(integrada posteriormente mediante SPEC-018, ASI-R07, consumiendo `Attendance\Application`)*;
   - editor visual de plantillas PDF por plantel;
   - envío automático de boletas por correo o WhatsApp (`Notifications`,
     `F2-05` / `F6-06`).

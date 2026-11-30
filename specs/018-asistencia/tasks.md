@@ -1,8 +1,9 @@
 ---
 spec: 018-asistencia
-estado: implementando
+estado: implementada
 fecha: 2026-11-30
 aprobada: 2026-11-30
+implementada: 2026-11-30
 diseño: design.md
 adr: ../adr/0016-sesiones-de-asistencia-y-resumenes-cqrs.md
 ---
@@ -98,7 +99,7 @@ Reglas:
 
 ## PR B — Casos de uso de aplicación e integración con boletas
 
-- [ ] **T-06** — Planilla y registro de sesión: `AttendanceAccess`,
+- [x] **T-06** — Planilla y registro de sesión: `AttendanceAccess`,
   `AttendanceAudit`, `LoadAttendanceSheetQuery` y
   `RecordAttendanceSessionHandler` (con fixtures en memoria en
   `tests/Fixtures/Attendance/`). Cubre modalidad Inicial/Primaria vs Media,
@@ -116,7 +117,7 @@ Reglas:
   - Hecho cuando: todos los casos límite de pase de lista y lapso cerrado
     están cubiertos por tests unitarios en memoria.
 
-- [ ] **T-07** — Justificaciones a posteriori: `JustifyAbsenceHandler`
+- [x] **T-07** — Justificaciones a posteriori: `JustifyAbsenceHandler`
   (asiento individual) y `JustifyAbsenceRangeHandler` (rango de fechas de
   hasta 31 días para un estudiante, alterando solo `Ausente` dentro del
   alcance del gestor, sin tocar `Presente`/`Tardanza` ni crear asientos,
@@ -127,7 +128,7 @@ Reglas:
   - Hecho cuando: justificaciones individuales y por rango respetan alcance,
     estados y auditoría.
 
-- [ ] **T-08** — Alertas de riesgo, historial del estudiante y consulta
+- [x] **T-08** — Alertas de riesgo, historial del estudiante y consulta
   pública: `ListAttendanceAlertsQuery` (filtros por año/lapso/grado/sección,
   desglose por materia en Media General, orden ascendente por porcentaje,
   informativo sin tocar `Enrollment`), `ShowStudentAttendanceQuery` (año
@@ -140,7 +141,7 @@ Reglas:
   - Hecho cuando: alertas, historial y API pública pasan en memoria con DTOs
     mínimos sin exponer datos médicos.
 
-- [ ] **T-09** — Integración con boletas (`Documents`, SPEC-012): puerto
+- [x] **T-09** — Integración con boletas (`Documents`, SPEC-012): puerto
   `Documents\Application\Port\AttendanceFacts`, adaptador
   `AttendanceSummaryAdapter` sobre `StudentAttendanceSummaryQuery`, bloque
   compacto en `ReportCardData`, `ReportCardBuilder`, `IssueTermReportHandler`,
@@ -160,7 +161,7 @@ Reglas:
 
 ## PR C — HTTP, menú, UI Inertia, aislamiento RLS, rendimiento y cierre
 
-- [ ] **T-10** — Adaptadores de entrada HTTP y menú lateral (`NAV-R03`):
+- [x] **T-10** — Adaptadores de entrada HTTP y menú lateral (`NAV-R03`):
   rutas en `routes/web.php`, `AttendanceController`,
   `AttendanceJustificationController`, FormRequests
   (`RecordAttendanceSessionRequest`, `JustifyAttendanceRecordRequest`,
@@ -180,7 +181,7 @@ Reglas:
   - Hecho cuando: las rutas HTTP, la matriz de permisos y la paridad del menú
     están en verde.
 
-- [ ] **T-11** — Pantallas Inertia, bloque en ficha del estudiante y prueba
+- [x] **T-11** — Pantallas Inertia, bloque en ficha del estudiante y prueba
   de navegador:
   - `resources/js/Pages/Attendance/Index.vue` (panel de alertas y acceso a
     planilla);
@@ -199,7 +200,7 @@ Reglas:
   - Hecho cuando: `npm run build` compila sin errores y los tests HTTP/browser
     cubren la UI y accesibilidad.
 
-- [ ] **T-12** — Aislamiento multi-tenant RLS (Postgres + PgBouncer) y
+- [x] **T-12** — Aislamiento multi-tenant RLS (Postgres + PgBouncer) y
   presupuestos de rendimiento:
   - añadir `'attendance_records'` y `'attendance_sessions'` a `TENANT_TABLES`
     en `tests/IsolationTestCase.php`;
@@ -216,7 +217,7 @@ Reglas:
   - Hecho cuando: aislamiento pasa en Postgres y PgBouncer y ambos
     presupuestos de rendimiento pasan holgadamente.
 
-- [ ] **T-13** — Cierre documental, trazabilidad 44/44 y `/security-review`
+- [x] **T-13** — Cierre documental, trazabilidad 44/44 y `/security-review`
   (`S-12`):
   - actualizar enmiendas cruzadas en `specs/002-identidad-acceso/requirements.md`
     (`IAM-R11.1`), `specs/013-layout-menu/requirements.md` (`NAV-R03`) y
@@ -236,12 +237,13 @@ Reglas:
 
 ## Verificación final
 
-- [ ] `php artisan test --compact` en verde (incluyendo `Attendance`, `Documents`, `Students`, `Enrollment`, `Workspace`).
-- [ ] Suite `--group=rls` en verde en PostgreSQL directo y bajo PgBouncer (`phpunit.pgbouncer.xml`).
-- [ ] Suite `--group=perf` en verde (`AttendancePerformanceTest`).
-- [ ] `tests/Architecture/SpecsTest.php` y `tests/Architecture/LayersTest.php` en verde.
-- [ ] `vendor/bin/pint --format agent` sin cambios pendientes y `npm run build` en verde.
-- [ ] `migrate:fresh --force --seed && migrate:reset --force && migrate --force --seed` en verde.
-- [ ] Matriz de trazabilidad completa (44/44 criterios).
-- [ ] `/security-review` ejecutado y sin hallazgos críticos/altos/medios abiertos (S-12).
-- [ ] `estado: implementada` actualizado en `requirements.md`, `design.md`, `tasks.md`, `specs/README.md` y `specs/roadmap.md`.
+- [x] `php artisan test --compact` en verde (incluyendo `Attendance`, `Documents`, `Students`, `Enrollment`, `Workspace`).
+- [x] Suite `--group=rls` en verde en PostgreSQL directo y bajo PgBouncer (`phpunit.pgbouncer.xml`).
+- [x] Suite `--group=perf` en verde (`AttendancePerformanceTest`).
+- [x] `tests/Architecture/SpecsTest.php` y `tests/Architecture/LayersTest.php` en verde.
+- [x] `vendor/bin/pint --format agent` sin cambios pendientes y `npm run build` en verde.
+- [x] `migrate:fresh --force --seed && migrate:reset --force && migrate --force --seed` en verde.
+- [x] Matriz de trazabilidad completa (44/44 criterios).
+- [x] `/security-review` ejecutado el 2026-11-30: 0 hallazgos críticos, altos, medios ni bajos (RLS en Postgres y PgBouncer, autorización en 2 capas, rate limiting en escrituras, DTOs sin datos médicos, escape Blade en boletas, bloqueo de planteles inactivos `RSP-R08`).
+- [x] `estado: implementada` actualizado en `requirements.md`, `design.md`, `tasks.md`, `specs/README.md` y `specs/roadmap.md`.
+- Nota: `tests/Browser/AttendanceTest.php` requiere el job `browser` de CI con Playwright (el contenedor Alpine local no incluye navegador).

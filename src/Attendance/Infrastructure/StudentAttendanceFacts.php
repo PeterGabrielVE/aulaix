@@ -28,7 +28,7 @@ final readonly class StudentAttendanceFacts implements StudentFacts
         foreach ($this->students->enrollable($ids) as $student) {
             $mapped[$student->id] = [
                 'id' => $student->id,
-                'fullName' => $student->name,
+                'fullName' => $student->fullName,
                 'identification' => $student->identification,
             ];
         }

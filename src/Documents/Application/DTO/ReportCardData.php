@@ -16,6 +16,11 @@ final readonly class ReportCardData
      * @param  list<array{subject: string, originGrade: string, originYear: string, standing: string, score: ?int}>  $pendings
      * @param  array<string, array{literal: ?string, description: ?string, incomplete: bool}>  $primaryMarks
      * @param  array<string, array{description: ?string, incomplete: bool}>  $initialReports
+     * @param  ?array{
+     *     term: ?array{total: int, present: int, late: int, unjustified: int, justified: int, percentage: ?float},
+     *     terms: array<int, array{total: int, present: int, late: int, unjustified: int, justified: int, percentage: ?float}>,
+     *     annual: ?array{total: int, present: int, late: int, unjustified: int, justified: int, percentage: ?float}
+     * }  $attendance
      */
     public function __construct(
         public InstitutionHeaderData $header,
@@ -38,5 +43,6 @@ final readonly class ReportCardData
         public array $primaryMarks = [],
         public array $initialReports = [],
         public ?string $progressionLabel = null,
+        public ?array $attendance = null,
     ) {}
 }

@@ -22,7 +22,7 @@ Reglas:
 
 ## PR A — Permisos, dominio, esquema con RLS y puertos/adaptadores
 
-- [ ] **T-01** — Permisos `registrar-asistencia` y `gestionar-asistencia`:
+- [x] **T-01** — Permisos `registrar-asistencia` y `gestionar-asistencia`:
   añadir `Permission::RecordAttendance` y `Permission::ManageAttendance` en
   `src/IdentityAccess/Domain/Role/Permission.php`, asignarlos en
   `BaseRole.php` (`registrar-asistencia` a Administrador, Director,
@@ -35,7 +35,7 @@ Reglas:
   - Hecho cuando: planteles nuevos (`RolePermissionSeeder`) y existentes
     (migración) reciben ambos permisos y `down()` revierte limpiamente.
 
-- [ ] **T-02** — Capa de dominio pura en `src/Attendance/Domain/`:
+- [x] **T-02** — Capa de dominio pura en `src/Attendance/Domain/`:
   `AttendanceSessionId`, `AttendanceRecordId`, `AttendanceStatus`,
   `AttendanceMode`, `AttendanceNote`, `JustificationReason`,
   `CorrectionReason`, `DateRange`, `AttendanceEntry`, agregado
@@ -54,7 +54,7 @@ Reglas:
   - Hecho cuando: todas las invariantes pasan sin Laravel y `LayersTest`
     confirma que `Attendance\Domain` es PHP puro.
 
-- [ ] **T-03** — Persistencia con RLS e índices parciales (ADR 0016):
+- [x] **T-03** — Persistencia con RLS e índices parciales (ADR 0016):
   migración `2026_11_30_000002_create_attendance_tables.php`
   (`attendance_sessions` y `attendance_records` con `belongsToInstitution()`,
   `RowLevelSecurity::enable()`, índices únicos parciales `WHERE subject_id IS
@@ -67,11 +67,11 @@ Reglas:
   - Tests:
     - `tests/Feature/Attendance/Infrastructure/AttendanceSessionRepositoryTest.php` › «persists sessions, enforces partial uniqueness and check constraints, and isolates by RLS»
     - `tests/Feature/Attendance/Infrastructure/AttendanceSummaryDirectoryTest.php` › «aggregates attendance summaries by term, year, subject and section across section moves»
-    - `tests/Feature/Tenancy/TenantTableTest.php` (incluye ambas tablas automáticamente)
+    - `tests/Feature/TenantTableTest.php` (incluye ambas tablas automáticamente)
   - Hecho cuando: ambas tablas tienen RLS activa, los índices parciales y
     `CHECK` funcionan en Postgres real y `TenantTableTest` está en verde.
 
-- [ ] **T-04** — Consulta pública `SectionEnrollmentsOnDateQuery` en
+- [x] **T-04** — Consulta pública `SectionEnrollmentsOnDateQuery` en
   `src/Enrollment/Application/Roster/`: devuelve la nómina elegible de una
   sección en una fecha concreta (`starts_on <= date AND (ends_on IS NULL OR
   ends_on >= date)`, sin anuladas) y las inscripciones no anuladas de un
@@ -81,7 +81,7 @@ Reglas:
   - Hecho cuando: la consulta devuelve exactamente los estudiantes elegibles
     en la fecha pedida y pasa contra PostgreSQL real.
 
-- [ ] **T-05** — Adaptadores de salida, `AttendanceServiceProvider` y blindaje
+- [x] **T-05** — Adaptadores de salida, `AttendanceServiceProvider` y blindaje
   arquitectónico: puertos en `src/Attendance/Application/Port/` y adaptadores
   en `src/Attendance/Infrastructure/` (`GateAttendancePermissions`,
   `CalendarAttendanceFacts`, `StructureAttendanceFacts`,

@@ -87,7 +87,7 @@ test('persists sessions, enforces partial uniqueness and check constraints, and 
         ->and($savedDaily->entries())->toHaveCount(2);
 
     // Partial unique index prevents duplicate daily session (subject_id IS NULL).
-    expect(fn () => DB::table('attendance_sessions')->insert([
+    expect(fn () => DB::transaction(fn () => DB::table('attendance_sessions')->insert([
         'school_year_id' => $yearId,
         'term' => 1,
         'section_id' => $primarySectionId,
@@ -95,7 +95,7 @@ test('persists sessions, enforces partial uniqueness and check constraints, and 
         'occurred_on' => '2026-10-15',
         'recorded_by' => $actor->id,
         'updated_by' => $actor->id,
-    ]))->toThrow(QueryException::class);
+    ])))->toThrow(QueryException::class);
 
     // Save Media General session (subject_id NOT NULL).
     $media = AttendanceSession::record(
@@ -114,7 +114,7 @@ test('persists sessions, enforces partial uniqueness and check constraints, and 
     $savedMedia = $repo->save($media);
 
     // Partial unique index prevents duplicate subject session (subject_id IS NOT NULL).
-    expect(fn () => DB::table('attendance_sessions')->insert([
+    expect(fn () => DB::transaction(fn () => DB::table('attendance_sessions')->insert([
         'school_year_id' => $yearId,
         'term' => 1,
         'section_id' => $mediaSectionId,
@@ -122,15 +122,15 @@ test('persists sessions, enforces partial uniqueness and check constraints, and 
         'occurred_on' => '2026-10-15',
         'recorded_by' => $actor->id,
         'updated_by' => $actor->id,
-    ]))->toThrow(QueryException::class);
+    ])))->toThrow(QueryException::class);
 
     // CHECK constraint rejects justified record without a non-empty note.
-    expect(fn () => DB::table('attendance_records')->insert([
+    expect(fn () => DB::transaction(fn () => DB::table('attendance_records')->insert([
         'attendance_session_id' => $savedMedia->id()->value,
         'student_id' => $studentB,
         'status' => 'justified',
         'note' => '   ',
-    ]))->toThrow(QueryException::class);
+    ])))->toThrow(QueryException::class);
 
     // Update existing session idempotently without duplicating rows.
     $loaded = $repo->findByKey($primarySectionId, null, $date, forUpdate: true);

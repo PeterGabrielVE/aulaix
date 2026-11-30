@@ -57,8 +57,8 @@ test('returns students actively enrolled in a section on a given date excluding 
     };
 
     $insertEnrollment($activeStudent, []);
-    $insertEnrollment($withdrawnAfter, ['ends_on' => '2026-10-20', 'end_reason' => 'withdrawn']);
-    $insertEnrollment($withdrawnBefore, ['ends_on' => '2026-10-10', 'end_reason' => 'withdrawn']);
+    $insertEnrollment($withdrawnAfter, ['ends_on' => '2026-10-20', 'end_reason' => 'withdrawal']);
+    $insertEnrollment($withdrawnBefore, ['ends_on' => '2026-10-10', 'end_reason' => 'withdrawal']);
     $insertEnrollment($enrolledAfter, ['starts_on' => '2026-10-25']);
     $insertEnrollment($annulled, ['annulled_at' => '2026-09-18 10:00:00', 'annulled_by' => $actor->id, 'annulment_reason' => 'Error']);
 

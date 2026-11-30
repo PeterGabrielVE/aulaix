@@ -116,7 +116,7 @@ Reglas:
 
 ## PR B — Casos de uso de emisión, historial, descarga, anulación y verificación QR
 
-- [ ] **T-07** — Guardia `DocumentAccess`, payloads `DocumentAudit` (sin
+- [x] **T-07** — Guardia `DocumentAccess`, payloads `DocumentAudit` (sin
   binarios ni código completo), `DocumentNotFound`, `IssueTermReportHandler` e
   `IssueFinalReportHandler` (Inicial, Primaria, Media General, solo lapsos
   cerrados, retirados tras cierre del lapso, rollback de PDF ante fallo).
@@ -128,7 +128,7 @@ Reglas:
   - Hecho cuando: todos los casos unitarios de boleta por lapso y boleta final
     pasan en memoria y limpian archivos si la transacción falla.
 
-- [ ] **T-08** — `IssueSectionBatchHandler`: emisión en lote de boletas por
+- [x] **T-08** — `IssueSectionBatchHandler`: emisión en lote de boletas por
   sección (lapso cerrado o boleta final), orden alfabético por apellidos y
   nombres, registro individual con código QR único por estudiante, evento único
   en bitácora y rollback atómico de filas y PDFs ante error.
@@ -139,7 +139,7 @@ Reglas:
   - Hecho cuando: secciones vacías o con lapso abierto se rechazan sin crear
     registros, y cada estudiante del lote queda registrado y verificable.
 
-- [ ] **T-09** — `IssueCertificateHandler`: las 5 constancias del plantel
+- [x] **T-09** — `IssueCertificateHandler`: las 5 constancias del plantel
   (estudio, inscripción, retiro, buena conducta con observación opcional
   0–300 caracteres, prosecución/egreso bloqueando «pendiente de egresar»),
   vigencia temporal 1–365 días (90 por defecto) vs sin vencimiento, y auditoría.
@@ -150,7 +150,7 @@ Reglas:
   - Hecho cuando: cada una de las 5 constancias valida sus precondiciones,
     vigencia, observación opcional y alcance de Coordinador.
 
-- [ ] **T-10** — `DownloadDocumentQuery`, `VoidDocumentHandler`,
+- [x] **T-10** — `DownloadDocumentQuery`, `VoidDocumentHandler`,
   `ListDocumentsQuery` y `ListStudentDocumentsQuery`: re-descarga inmutable
   bloqueada para documentos anulados, anulación con motivo obligatorio 5–500,
   filtros del historial, aviso de datos faltantes del plantel y alcance del
@@ -161,7 +161,7 @@ Reglas:
   - Hecho cuando: los cuatro casos de uso pasan en memoria respetando S-04 y
     auditoría.
 
-- [ ] **T-11** — `VerifyDocumentQuery`: verificación pública por hash del
+- [x] **T-11** — `VerifyDocumentQuery`: verificación pública por hash del
   código, cálculo de estado (`válido`, `vencido`, `anulado`), exposición
   exclusiva de campos públicos mínimos (sin nombre completo, cédula completa,
   notas, observación ni motivo interno) y respuesta nula unificada cuando no

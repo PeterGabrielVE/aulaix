@@ -1,0 +1,162 @@
+<?php
+
+declare(strict_types=1);
+
+namespace AulaX\Documents\Application\IssueFinalReport;
+
+use AulaX\Audit\Application\AuditTrail;
+use AulaX\Documents\Application\DocumentAccess;
+use AulaX\Documents\Application\DocumentAudit;
+use AulaX\Documents\Application\DocumentNotFound;
+use AulaX\Documents\Application\DTO\DownloadablePdf;
+use AulaX\Documents\Application\Port\AcademicFacts;
+use AulaX\Documents\Application\Port\DocumentPermissions;
+use AulaX\Documents\Application\Port\DocumentStorage;
+use AulaX\Documents\Application\Port\EvaluationFacts;
+use AulaX\Documents\Application\Port\InstitutionFacts;
+use AulaX\Documents\Application\Port\PdfRenderer;
+use AulaX\Documents\Application\Port\QrCodeGenerator;
+use AulaX\Documents\Application\Port\StudentRecordFacts;
+use AulaX\Documents\Application\ReportCardBuilder;
+use AulaX\Documents\Domain\DocumentKind;
+use AulaX\Documents\Domain\IssuedDocument;
+use AulaX\Documents\Domain\IssuedDocumentRepository;
+use AulaX\Documents\Domain\StudentPublicSummary;
+use AulaX\Documents\Domain\VerificationCode;
+use AulaX\Shared\Application\TransactionManager;
+use AulaX\Shared\Domain\AuthorizationDenied;
+use AulaX\Shared\Domain\BusinessRuleViolation;
+use AulaX\Shared\Domain\Clock;
+use Throwable;
+
+/**
+ * Issues an immutable final report card PDF once the third term is closed
+ * (SPEC-012 DOC-R02.1 – R02.4, R05, R07.1, R08.2, R08.3, R09, R10).
+ */
+final readonly class IssueFinalReportHandler
+{
+    private DocumentAccess $access;
+
+    public function __construct(
+        private IssuedDocumentRepository $documents,
+        private DocumentStorage $storage,
+        private PdfRenderer $renderer,
+        private QrCodeGenerator $qr,
+        private InstitutionFacts $institution,
+        private AcademicFacts $academic,
+        private StudentRecordFacts $students,
+        private EvaluationFacts $evaluation,
+        private DocumentPermissions $permissions,
+        private AuditTrail $audit,
+        private TransactionManager $transactions,
+        private Clock $clock,
+    ) {
+        $this->access = new DocumentAccess($permissions, $academic);
+    }
+
+    /**
+     * @throws AuthorizationDenied
+     * @throws BusinessRuleViolation
+     * @throws DocumentNotFound
+     */
+    public function __invoke(IssueFinalReportCommand $command): DownloadablePdf
+    {
+        $actorId = $this->access->ensureCanIssue();
+
+        $section = $this->academic->section($command->schoolYearId, $command->sectionId)
+            ?? throw DocumentNotFound::create('Esa sección no existe.');
+        $this->access->ensureCanAccessGrade($actorId, $section['gradeCode']);
+
+        $yearName = $this->academic->schoolYearName($command->schoolYearId)
+            ?? throw DocumentNotFound::create('Ese año escolar no existe.');
+
+        if ($this->academic->termStatus($command->schoolYearId, 3) !== 'closed') {
+            throw BusinessRuleViolation::onField('term', 'La boleta final solo se emite cuando el tercer lapso está cerrado.');
+        }
+
+        $student = $this->students->student($command->studentId)
+            ?? throw DocumentNotFound::create('Ese estudiante no existe.');
+        $thirdTermEndDate = $this->academic->termEndDate($command->schoolYearId, 3);
+        $enrollment = null;
+
+        foreach ($this->students->enrollmentsOf($command->studentId) as $candidate) {
+            if (ReportCardBuilder::isEnrollmentEligibleForTerm($candidate, $command->schoolYearId, $command->sectionId, $thirdTermEndDate)) {
+                $enrollment = $candidate;
+            }
+        }
+
+        if ($enrollment === null) {
+            throw BusinessRuleViolation::onField('student', 'El estudiante no tiene una inscripción válida en esa sección para la boleta final.');
+        }
+
+        $snapshot = $this->evaluation->reportCards($command->schoolYearId, $command->sectionId, [$command->studentId], null)[$command->studentId] ?? [
+            'level' => $section['level'],
+            'subjects' => [],
+            'pendings' => [],
+            'primaryMarks' => [],
+            'initialReports' => [],
+        ];
+
+        $now = $this->clock->now();
+        $header = $this->institution->header();
+        $code = VerificationCode::generate();
+        $verificationUrl = $this->institution->verificationUrlFor($code->normalized);
+        $qrDataUri = $this->qr->toDataUri($verificationUrl);
+
+        $card = ReportCardBuilder::build(
+            header: $header,
+            schoolYearName: $yearName,
+            section: $section,
+            student: $student,
+            snapshot: $snapshot,
+            term: null,
+            progressionLabel: $enrollment['outcomeLabel'],
+            issuedAt: $now,
+            code: $code,
+            verificationUrl: $verificationUrl,
+            qrDataUri: $qrDataUri,
+        );
+
+        $pdfBytes = $this->renderer->renderReportCard($card);
+        $storedPath = $this->storage->store($pdfBytes);
+
+        try {
+            $documentId = $this->transactions->run(function () use ($command, $section, $code, $storedPath, $pdfBytes, $student, $header, $card, $actorId, $now) {
+                $document = IssuedDocument::issue(
+                    studentId: $command->studentId,
+                    schoolYearId: $command->schoolYearId,
+                    sectionId: $command->sectionId,
+                    gradeCode: $section['gradeCode'],
+                    kind: DocumentKind::FinalReport,
+                    term: null,
+                    verificationCode: $code,
+                    pdfPath: $storedPath,
+                    pdfSha256: hash('sha256', $pdfBytes),
+                    pdfBytes: strlen($pdfBytes),
+                    studentFullNameSnapshot: $student['fullName'],
+                    publicSummary: StudentPublicSummary::fromStudent($student['givenNames'], $student['familyNames'], $student['identification']),
+                    institutionNameSnapshot: $header->name,
+                    institutionDeaSnapshot: $header->deaCode,
+                    periodLabel: $card->periodLabel,
+                    issuedBy: $actorId,
+                    issuedAt: $now,
+                );
+
+                $id = $this->documents->save($document);
+                $this->audit->record(DocumentAudit::issued($id, DocumentKind::FinalReport, $command->studentId, $card->periodLabel, $code->hint()));
+
+                return $id;
+            });
+        } catch (Throwable $failure) {
+            $this->storage->delete($storedPath);
+
+            throw $failure;
+        }
+
+        return new DownloadablePdf(
+            bytes: $pdfBytes,
+            filename: ReportCardBuilder::slugFilename(DocumentKind::FinalReport->filePrefix(), $student['identification'], $yearName),
+            documentId: $documentId->value,
+        );
+    }
+}

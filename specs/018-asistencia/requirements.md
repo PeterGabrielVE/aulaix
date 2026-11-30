@@ -1,8 +1,9 @@
 ---
 spec: 018-asistencia
 prefijo: ASI
-estado: borrador
+estado: aprobada
 fecha: 2026-11-30
+aprobada: 2026-11-30
 backlog: F2-03, F2-04
 módulo: Attendance (nuevo)
 depende-de: 005-auditoria, 007-anio-escolar (año activo y lapsos abiertos/cerrados), 008-estructura-academica (secciones, pensum, docente guía, docente por materia, grados coordinados), 009-estudiantes (ficha y retiros), 010-inscripcion (nómina inscrita por sección), 012-documentos (integración en boletas), 013-layout-menu (menú)
@@ -79,6 +80,8 @@ calificaciones.
 | Regla del 75 % y alertas | Porcentaje de asistencia efectiva = `(Presente + Tardanza + Justificada) / Total × 100`. Únicamente las ausencias injustificadas restan hacia el umbral del 75 %, mostrando siempre ambos conteos (injustificadas y justificadas) por separado. Las alertas son informativas y no cambian automáticamente la prosecución en SPEC-010. |
 | Ventana de edición y lapsos cerrados | Solo fechas dentro del lapso abierto y no futuras (`<= hoy`). En lapsos cerrados solo puede corregir quien tenga `gestionar-asistencia` (dentro de su alcance), con motivo obligatorio auditado. En años cerrados es solo lectura. |
 | Integración con boletas (SPEC-012) | Las boletas por lapso y finales emitidas en lo sucesivo incluyen el resumen de asistencia del período cuando existan registros, sin alterar boletas ya emitidas (inmutabilidad DOC-R05). |
+| Fines de semana dentro del lapso (Q5) | Se permite registrar asistencia en cualquier fecha dentro del rango del lapso abierto y `<= hoy` (incluidos sábados en actividades especiales). |
+| Docente guía en Media General (Q6) | El profesor guía de una sección de Media General puede consultar en solo lectura el resumen consolidado de su sección guiada (sin editar materias que no dicta). |
 
 ## Glosario
 
@@ -356,19 +359,9 @@ pueda ver ni tocar la asistencia de otro.
 
 ## Fuera de alcance y preguntas abiertas
 
-Ninguna pregunta bloqueante permanece abierta tras las decisiones de producto
-del 2026-11-30. Se documentan dos consideraciones menores para confirmar en
-la revisión de requisitos antes de pasar a diseño:
-
-- [ ] **Q5 (menor) — Fines de semana dentro del lapso:** este borrador
-  permite registrar sesiones en cualquier fecha dentro del rango del lapso
-  abierto y `<= hoy` (incluyendo sábados si el plantel tiene actividades
-  especiales). Confirmar si se mantiene así o se prefieren solo días de
-  lunes a viernes.
-- [ ] **Q6 (menor) — Visibilidad del Docente guía en Media General:** en
-  `ASI-R08.2` se incluye lectura del resumen consolidado de su sección guiada
-  para el profesor guía de Media General (sin permiso de editar materias que
-  no dicta). Confirmar si se mantiene en esta spec.
+Todas las decisiones de producto (incluidas Q5 y Q6) fueron confirmadas el
+2026-11-30 antes de pasar a fase de diseño. No quedan preguntas abiertas
+bloqueantes.
 
 ## Matriz de trazabilidad
 

@@ -58,6 +58,12 @@ reglas de composición viven en su dominio; no tienen tablas ni escrituras.
 | 017 Cierre de la revisión de seguridad de SPEC-014 | (previa a producción) | `Platform`, `IdentityAccess`, `Students`, `Tenancy` | 004, 009, 014, 015 | **implementada** (PR A, B y C; ADR 0014 aceptada): carreras en el acceso de operadores y en las consolidaciones, bloqueo por operador, huellas HMAC de códigos de recuperación, vista previa y TOTP en la consola, y ninguna escritura en un plantel inactivo. Ver [revisión de SPEC-014](#revisión-de-seguridad-de-spec-014) |
 | — Infraestructura | F1-37, F1-38 | DevOps | — | CD listo (`.github/workflows/cd.yml`); faltan el servidor y los respaldos (F1-38) |
 
+## Specs de la Fase 2, en orden de dependencias
+
+| Spec | Backlog | Módulo | Depende de | Estado |
+|------|---------|--------|------------|--------|
+| 018 Asistencia de estudiantes | F2-03, F2-04 | `Attendance` (nuevo) | 005, 007, 008, 009, 010, 012, 013 | **borrador** (requisitos) |
+
 ## 014 — Superadministración de plataforma
 
 **Tarea:** escribir la spec del superadministrador. El backlog la sitúa en

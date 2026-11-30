@@ -63,6 +63,7 @@ reglas de composición viven en su dominio; no tienen tablas ni escrituras.
 | Spec | Backlog | Módulo | Depende de | Estado |
 |------|---------|--------|------------|--------|
 | 018 Asistencia de estudiantes | F2-03, F2-04 | `Attendance` (nuevo) | 005, 007, 008, 009, 010, 012, 013 | **implementada** (PR A, B y C; ADR 0016 aceptada): pase de lista diario (Inicial/Primaria) y por materia (Media General), 4 estados, justificaciones individuales y por rango, protección auditada de lapsos cerrados, alertas de riesgo < 75 % (LOE), historial en ficha, bloque en boletas (SPEC-012), RLS en Postgres + PgBouncer y `/security-review` cerrado |
+| 019 Notificaciones internas, correo y citaciones | F2-05, F2-06 | `Notifications` (nuevo) | 005, 007, 008, 009, 010, 012, 013, 015, 018 | **borrador** (requisitos) |
 
 ## 014 — Superadministración de plataforma
 

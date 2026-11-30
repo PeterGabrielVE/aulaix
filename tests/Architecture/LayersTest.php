@@ -421,6 +421,25 @@ arch('the modules Evaluation builds on never depend on it', function () {
     ])->not->toUse('AulaX\Evaluation');
 });
 
+arch('the modules Attendance builds on never depend on it', function () {
+    // SPEC-018, ADR 0016: Attendance builds on upstream modules via their
+    // public Application APIs; none of them may depend back on Attendance.
+    // Downstream consumers (Documents, Workspace) read Attendance\Application only (A-06).
+    expect([
+        'AulaX\Shared',
+        'AulaX\Catalogs',
+        'AulaX\Tenancy',
+        'AulaX\Audit',
+        'AulaX\IdentityAccess',
+        'AulaX\AcademicCalendar',
+        'AulaX\Students',
+        'AulaX\AcademicStructure',
+        'AulaX\Enrollment',
+        'AulaX\Evaluation',
+        'AulaX\Platform',
+    ])->not->toUse('AulaX\Attendance');
+});
+
 arch('only the provider of Evaluation puts its reactions under the extension points', function () {
     // ADR 0012, SPEC-011: the provider of the module that implements an
     // extension point is the only place that tags it.

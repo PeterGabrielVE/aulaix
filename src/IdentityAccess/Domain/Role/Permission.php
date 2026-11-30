@@ -42,4 +42,10 @@ enum Permission: string
 
     /** SPEC-012 DOC-R08.1: issuing, listing, re-downloading and voiding institution documents. */
     case IssueDocuments = 'emitir-documentos';
+
+    /** SPEC-018 ASI-R08.1: recording and viewing attendance in open terms within scope. */
+    case RecordAttendance = 'registrar-asistencia';
+
+    /** SPEC-018 ASI-R08.1: justifying absences, correcting closed terms and reviewing alerts within scope. */
+    case ManageAttendance = 'gestionar-asistencia';
 }

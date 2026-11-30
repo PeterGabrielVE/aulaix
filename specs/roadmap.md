@@ -62,7 +62,7 @@ reglas de composición viven en su dominio; no tienen tablas ni escrituras.
 
 | Spec | Backlog | Módulo | Depende de | Estado |
 |------|---------|--------|------------|--------|
-| 018 Asistencia de estudiantes | F2-03, F2-04 | `Attendance` (nuevo) | 005, 007, 008, 009, 010, 012, 013 | **borrador** (diseño + ADR 0016) |
+| 018 Asistencia de estudiantes | F2-03, F2-04 | `Attendance` (nuevo) | 005, 007, 008, 009, 010, 012, 013 | **borrador** (tareas; diseño + ADR 0016 aprobados) |
 
 ## 014 — Superadministración de plataforma
 

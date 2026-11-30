@@ -1,7 +1,8 @@
 ---
 spec: 018-asistencia
-estado: borrador
+estado: aprobada
 fecha: 2026-11-30
+aprobada: 2026-11-30
 requisitos: requirements.md
 adr: ../adr/0016-sesiones-de-asistencia-y-resumenes-cqrs.md
 ---

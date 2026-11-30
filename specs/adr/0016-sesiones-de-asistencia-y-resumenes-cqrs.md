@@ -1,7 +1,7 @@
 ---
 adr: 0016
 título: Sesiones de asistencia como agregado, unicidad parcial por nivel y resúmenes CQRS ligeros
-estado: propuesta
+estado: aceptada
 fecha: 2026-11-30
 spec: 018-asistencia
 ---

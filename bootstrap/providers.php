@@ -4,6 +4,7 @@ use App\Providers\AppServiceProvider;
 use AulaX\AcademicCalendar\Infrastructure\AcademicCalendarServiceProvider;
 use AulaX\AcademicStructure\Infrastructure\AcademicStructureServiceProvider;
 use AulaX\Ai\Infrastructure\AiServiceProvider;
+use AulaX\Attendance\Infrastructure\AttendanceServiceProvider;
 use AulaX\Audit\Infrastructure\AuditServiceProvider;
 use AulaX\Catalogs\Infrastructure\CatalogsServiceProvider;
 use AulaX\Documents\Infrastructure\DocumentsServiceProvider;
@@ -29,6 +30,7 @@ return [
     AcademicStructureServiceProvider::class,
     EnrollmentServiceProvider::class,
     EvaluationServiceProvider::class,
+    AttendanceServiceProvider::class,
     DocumentsServiceProvider::class,
     WorkspaceServiceProvider::class,
     PlatformServiceProvider::class,

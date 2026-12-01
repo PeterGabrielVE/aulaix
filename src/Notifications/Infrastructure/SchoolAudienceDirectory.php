@@ -106,8 +106,8 @@ final readonly class SchoolAudienceDirectory implements AudienceDirectory
             }
 
             foreach ($structureView->coordinators as $coord) {
-                $matchesGrade = $coord['grade'] === $gradeCode;
-                $matchesLevel = $coord['grade'] === null && $gradeLevel !== null && $coord['level'] === $gradeLevel;
+                $matchesGrade = in_array($gradeCode, $coord['grades'], true);
+                $matchesLevel = $coord['grades'] === [] && $gradeLevel !== null && $coord['level'] === $gradeLevel;
 
                 if ($matchesGrade || $matchesLevel) {
                     $coordinatorIds[] = (int) $coord['accountId'];
@@ -218,10 +218,8 @@ final readonly class SchoolAudienceDirectory implements AudienceDirectory
                         $teacherAccountIds[] = $sectionView->guideAccountId;
                     }
 
-                    foreach ($sectionView->teachers as $teacher) {
-                        if (isset($teacher['accountId'])) {
-                            $teacherAccountIds[] = (int) $teacher['accountId'];
-                        }
+                    foreach ($sectionView->teachers as $teacherAccountId) {
+                        $teacherAccountIds[] = (int) $teacherAccountId;
                     }
                 }
             } catch (AuthorizationDenied) {

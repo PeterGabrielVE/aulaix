@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace AulaX\Notifications\Domain;
 
-use AulaX\Shared\Domain\ResourceNotFound;
+use AulaX\Shared\Domain\NotFound;
 
-final class NotificationNotFound extends ResourceNotFound
+final class NotificationNotFound extends NotFound
 {
     public static function notification(): self
     {

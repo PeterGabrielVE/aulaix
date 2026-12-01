@@ -114,7 +114,7 @@ Reglas:
 
 ## PR B — Casos de uso de aplicación y disparadores automáticos
 
-- [ ] **T-07** — Servicio de despacho, bandeja y preferencias:
+- [x] **T-07** — Servicio de despacho, bandeja y preferencias:
   `NotificationAccess`, `NotificationAudit`, `DispatchNotificationService`
   (deduplicación por cuenta/correo, inserción en bloque para cuentas activas y
   encolado de correos según preferencias), `UnreadNotificationCountQuery`,
@@ -128,7 +128,7 @@ Reglas:
   - Hecho cuando: bandeja, propiedad, deduplicación y preferencias pasan en
     memoria.
 
-- [ ] **T-08** — Casos de uso de citaciones (`F2-06`):
+- [x] **T-08** — Casos de uso de citaciones (`F2-06`):
   `CreateSummonsHandler`, `RescheduleSummonsHandler`, `ConfirmSummonsHandler`,
   `RequestSummonsRescheduleHandler`, `CloseSummonsHandler`,
   `CancelSummonsHandler` y `ListSummonsQuery`.
@@ -138,7 +138,7 @@ Reglas:
   - Hecho cuando: todo el ciclo de citaciones, validaciones y auditoría pasan
     en memoria.
 
-- [ ] **T-09** — Casos de uso de comunicados (`F2-05`):
+- [x] **T-09** — Casos de uso de comunicados (`F2-05`):
   `SendAnnouncementHandler` (audiencias, alcance de Coordinador, inmutabilidad,
   deduplicación y auditoría a nivel de comunicado) y `ListAnnouncementsQuery`
   (con conteo de destinatarios y lecturas).
@@ -148,7 +148,7 @@ Reglas:
   - Hecho cuando: envío, alcance, deduplicación y métricas de lectura pasan en
     memoria.
 
-- [ ] **T-10** — Disparadores automáticos (ADR 0012 / ADR 0017):
+- [x] **T-10** — Disparadores automáticos (ADR 0012 / ADR 0017):
   `NotifyOnTermTransition`, `NotifyOnAttendanceRisk` (enfriamiento de 7 días
   por estudiante y lapso, fallback a Dirección cuando no hay Coordinador) y
   `NotifyOnReportCardIssued` (sin adjunto PDF ni notas), con tests unitarios y

@@ -4,6 +4,12 @@ declare(strict_types=1);
 
 namespace AulaX\Notifications\Infrastructure;
 
+use AulaX\AcademicCalendar\Application\Port\TermTransitionHook;
+use AulaX\Attendance\Application\Port\AttendanceRecordedHook;
+use AulaX\Documents\Application\Port\ReportCardIssuedHook;
+use AulaX\Notifications\Application\Hooks\NotifyOnAttendanceRisk;
+use AulaX\Notifications\Application\Hooks\NotifyOnReportCardIssued;
+use AulaX\Notifications\Application\Hooks\NotifyOnTermTransition;
 use AulaX\Notifications\Application\Port\AcademicScopeFacts;
 use AulaX\Notifications\Application\Port\AttendanceRiskFacts;
 use AulaX\Notifications\Application\Port\AudienceDirectory;
@@ -59,5 +65,9 @@ final class NotificationsServiceProvider extends ServiceProvider
                 $scheme,
             );
         });
+
+        $this->app->tag([NotifyOnTermTransition::class], TermTransitionHook::TAG);
+        $this->app->tag([NotifyOnAttendanceRisk::class], AttendanceRecordedHook::TAG);
+        $this->app->tag([NotifyOnReportCardIssued::class], ReportCardIssuedHook::TAG);
     }
 }

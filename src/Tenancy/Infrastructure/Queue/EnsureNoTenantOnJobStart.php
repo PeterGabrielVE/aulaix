@@ -25,6 +25,14 @@ final readonly class EnsureNoTenantOnJobStart
 
     public function handle(JobProcessing $event): void
     {
+        // SyncQueue executes afterCommit jobs in-process; when wrapped by an
+        // outer transaction (e.g. RefreshDatabase at level 1), rolling back to
+        // level 0 would destroy the enclosing transaction rather than a leaked
+        // worker transaction. Real queue workers never use the 'sync' driver.
+        if ($event->connectionName === 'sync' && $this->connection->transactionLevel() > 0) {
+            return;
+        }
+
         if ($this->connection->transactionLevel() > 0) {
             report(new TenantLeak("A job started with {$this->connection->transactionLevel()} transaction(s) left open; rolled back."));
             $this->connection->rollBack(0);

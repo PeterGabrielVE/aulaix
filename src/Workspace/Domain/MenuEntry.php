@@ -20,10 +20,12 @@ enum MenuEntry: string
     case Students = 'students';
     case Enrollments = 'enrollments';
     case Documents = 'documents';
+    case Summons = 'summons';
     case Transfers = 'transfers';
     case Corrections = 'corrections';
     case MyStudents = 'my_students';
     case Institution = 'institution';
+    case Announcements = 'announcements';
     case Users = 'users';
     case Audit = 'audit';
 
@@ -34,8 +36,8 @@ enum MenuEntry: string
         return match ($this) {
             self::Home => null,
             self::Calendar, self::Structure, self::MyAssignments, self::Grades, self::Attendance => MenuGroup::Academic,
-            self::Students, self::Enrollments, self::Documents, self::Transfers, self::Corrections, self::MyStudents => MenuGroup::Students,
-            self::Institution, self::Users, self::Audit => MenuGroup::Institution,
+            self::Students, self::Enrollments, self::Documents, self::Summons, self::Transfers, self::Corrections, self::MyStudents => MenuGroup::Students,
+            self::Institution, self::Announcements, self::Users, self::Audit => MenuGroup::Institution,
         };
     }
 
@@ -51,9 +53,11 @@ enum MenuEntry: string
             self::Attendance => $capabilities->has('registrar-asistencia') || $capabilities->has('gestionar-asistencia'),
             self::Students, self::Enrollments => $capabilities->has('ver-estudiantes'),
             self::Documents => $capabilities->has('emitir-documentos'),
+            self::Summons => $capabilities->has('crear-citaciones') || $capabilities->isGuardian,
             self::Transfers, self::Corrections => $capabilities->has('gestionar-estudiantes'),
             self::MyStudents => $capabilities->isGuardian,
             self::Institution => $capabilities->has('ver-plantel'),
+            self::Announcements => $capabilities->has('enviar-comunicados'),
             self::Users => $capabilities->has('gestionar-usuarios'),
             self::Audit => $capabilities->has('ver-bitacora'),
         };

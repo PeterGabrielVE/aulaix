@@ -32,7 +32,7 @@ it('adds the entries of every role and link a person has', function () {
     expect(menuOf($directorWhoTeachesAndIsAGuardian))->toBe([
         ['' => ['home']],
         ['academic' => ['calendar', 'structure', 'my_assignments', 'grades']],
-        ['students' => ['students', 'enrollments', 'transfers', 'corrections', 'my_students']],
+        ['students' => ['students', 'enrollments', 'summons', 'transfers', 'corrections', 'my_students']],
         ['institution' => ['institution', 'users', 'audit']],
     ]);
 });
@@ -48,7 +48,7 @@ it('shows a teacher its classes and what it may consult', function () {
 it('hides the groups without entries for a guardian', function () {
     expect(menuOf(new Capabilities([], ['Representante'], 'Representante', isGuardian: true)))->toBe([
         ['' => ['home']],
-        ['students' => ['my_students']],
+        ['students' => ['summons', 'my_students']],
     ]);
 });
 

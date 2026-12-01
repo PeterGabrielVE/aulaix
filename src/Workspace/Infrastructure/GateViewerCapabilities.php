@@ -32,6 +32,8 @@ final class GateViewerCapabilities implements ViewerCapabilities
         'registrar-asistencia',
         'gestionar-asistencia',
         'emitir-documentos',
+        'crear-citaciones',
+        'enviar-comunicados',
         'ver-plantel',
         'gestionar-plantel',
         'gestionar-usuarios',

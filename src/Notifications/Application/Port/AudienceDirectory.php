@@ -50,6 +50,11 @@ interface AudienceDirectory
     public function recipientsForAnnouncement(AnnouncementAudience $audience): array;
 
     /**
+     * Whether $accountId is linked as a guardian in the active institution.
+     */
+    public function isGuardian(int $accountId): bool;
+
+    /**
      * @return list<int> Student IDs represented by $accountId as a linked guardian.
      */
     public function representedStudentIds(int $accountId): array;

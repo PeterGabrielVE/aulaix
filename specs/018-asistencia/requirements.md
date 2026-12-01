@@ -364,6 +364,8 @@ Todas las decisiones de producto (incluidas Q5 y Q6) fueron confirmadas el
 2026-11-30 antes de pasar a fase de diseño. No quedan preguntas abiertas
 bloqueantes.
 
+*Enmienda 2026-12-01 (SPEC-019, `NOT-R03.2`, `NOT-R03.3`, `NOT-R03.5`, ADR 0012 / ADR 0017): `RecordAttendanceSessionHandler` expone el punto de extensión opcional `AttendanceRecordedHook` para disparar alertas automáticas de riesgo `< 75 %` con enfriamiento de 7 días sin que `Attendance` dependa de `Notifications`.*
+
 ## Matriz de trazabilidad
 
 | Criterio | Test(s) |

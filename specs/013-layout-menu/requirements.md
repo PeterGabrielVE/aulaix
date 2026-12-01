@@ -161,12 +161,16 @@ El menú tiene estas entradas, en este orden:
 | Estudiantes | Estudiantes | tiene `ver-estudiantes` |
 | Estudiantes | Inscripciones | tiene `ver-estudiantes` *(SPEC-010)* |
 | Estudiantes | Documentos | tiene `emitir-documentos` *(SPEC-012 DOC-R08.4)* |
+| Estudiantes | Citaciones | tiene `crear-citaciones` o es representante vinculado *(SPEC-019 NOT-R07.2)* |
 | Estudiantes | Traslados | tiene `gestionar-estudiantes` |
 | Estudiantes | Correcciones | tiene `gestionar-estudiantes` |
 | Estudiantes | Mis representados | es representante vinculado de un estudiante del plantel (EST-R08.2) |
 | Plantel | Plantel | tiene `ver-plantel` |
+| Plantel | Comunicados | tiene `enviar-comunicados` *(SPEC-019 NOT-R07.2)* |
 | Plantel | Usuarios | tiene `gestionar-usuarios` |
 | Plantel | Bitácora | tiene `ver-bitacora` |
+
+*Enmienda 2026-12-01 (SPEC-019, `NOT-R01.1`, `NOT-R07.2`): la barra superior incorpora el acceso a `/notificaciones` con contador de notificaciones no leídas para todo miembro activo del plantel.*
 
 **Criterios de aceptación (EARS):**
 
@@ -445,7 +449,7 @@ incorporadas](#decisiones-de-producto-incorporadas-2026-10-23).
 | NAV-R02.7 | `tests/Browser/LayoutTest.php` › «the top bar names the institution, the person and their role, with the account menu» |
 | NAV-R02.8 | `tests/Feature/AcademicCalendar/Infrastructure/CalendarContextQueryTest.php` › «sees a year activated a moment ago, with one query»; `tests/Feature/Workspace/LayoutPropsTest.php` › «says there is no active year, or no open term» |
 | NAV-R03.1 | `tests/Unit/Workspace/Domain/CapabilitiesTest.php` › «shows each entry to whoever meets its condition»; `tests/Unit/Workspace/Domain/CapabilitiesTest.php` › «shows the home entry to every member»; `tests/Unit/Workspace/Domain/NavigationTest.php` › «adds the entries of every role and link a person has»; `tests/Unit/Workspace/Domain/NavigationTest.php` › «shows a teacher its classes and what it may consult» |
-| NAV-R03.2 | `tests/Unit/Workspace/Domain/CapabilitiesTest.php` › «knows the thirteen entries of the menu, in order and by group»; `tests/Unit/Workspace/Domain/NavigationTest.php` › «groups the entries of a Director, without the ones of other roles»; `tests/Unit/Workspace/Domain/NavigationTest.php` › «hides the groups without entries for a guardian»; `tests/Unit/Workspace/Domain/NavigationTest.php` › «leaves only the home entry to a member without roles»; `tests/Feature/Workspace/LayoutPropsTest.php` › «groups the menu, with links and the current screen marked» |
+| NAV-R03.2 | `tests/Unit/Workspace/Domain/CapabilitiesTest.php` › «knows the entries of the menu, in order and by group»; `tests/Unit/Workspace/Domain/NavigationTest.php` › «groups the entries of a Director, without the ones of other roles»; `tests/Unit/Workspace/Domain/NavigationTest.php` › «hides the groups without entries for a guardian»; `tests/Unit/Workspace/Domain/NavigationTest.php` › «leaves only the home entry to a member without roles»; `tests/Feature/Workspace/LayoutPropsTest.php` › «groups the menu, with links and the current screen marked» |
 | NAV-R03.3 | `tests/Feature/Workspace/NavigationRouteParityTest.php` › «an entry shows exactly when its screen opens»; `tests/Feature/Workspace/NavigationRouteParityTest.php` › «every entry has its presentation, and only those» |
 | NAV-R03.4 | `tests/Feature/Workspace/LayoutPropsTest.php` › «says there is no active year, or no open term»; `tests/Feature/Workspace/LayoutPropsTest.php` › «no longer shares the menu flags it replaces» |
 | NAV-R03.5 | `tests/Feature/Workspace/NavigationRouteParityTest.php` › «an entry shows exactly when its screen opens» |

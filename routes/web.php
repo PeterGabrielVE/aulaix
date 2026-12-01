@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\AssignmentController;
 use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\AttendanceJustificationController;
@@ -31,6 +32,7 @@ use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\MarksController;
 use App\Http\Controllers\MyAssignmentsController;
 use App\Http\Controllers\NextYearController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PendingGroupController;
 use App\Http\Controllers\Platform\ActivityController as PlatformActivityController;
 use App\Http\Controllers\Platform\ConsolidationController as PlatformConsolidationController;
@@ -47,6 +49,7 @@ use App\Http\Controllers\SchoolYearController;
 use App\Http\Controllers\SectionController;
 use App\Http\Controllers\StructureController;
 use App\Http\Controllers\StudentController;
+use App\Http\Controllers\SummonsController;
 use App\Http\Controllers\TermController;
 use App\Http\Controllers\TransferController;
 use App\Http\Controllers\UserController;
@@ -438,6 +441,38 @@ Route::domain('{tenant}.'.config('app.domain'))->middleware('tenant')->group(fun
                 Route::post('/secciones/{section}/documentos/boletas', [DocumentController::class, 'issueSectionBatch'])->name('documents.section-batch');
                 Route::post('/documentos/{document}/anular', [DocumentController::class, 'void'])->name('documents.void');
             });
+        });
+
+        // SPEC-019: internal inbox, email preferences, guardian summons (F2-06) and announcements (F2-05).
+        Route::prefix('notificaciones')->whereNumber('notification')->group(function () {
+            Route::get('/', [NotificationController::class, 'index'])->name('notifications.index');
+            Route::post('/{notification}/leer', [NotificationController::class, 'markRead'])
+                ->middleware('throttle:60,1')->name('notifications.read');
+            Route::post('/leer-todas', [NotificationController::class, 'markAllRead'])
+                ->middleware('throttle:30,1')->name('notifications.read-all');
+            Route::put('/preferencias', [NotificationController::class, 'updatePreferences'])
+                ->middleware('throttle:30,1')->name('notifications.preferences');
+        });
+
+        Route::prefix('citaciones')->whereNumber('summons')->group(function () {
+            Route::get('/', [SummonsController::class, 'index'])->name('summons.index');
+            Route::post('/{summons}/confirmar', [SummonsController::class, 'confirm'])
+                ->middleware('throttle:30,1')->name('summons.confirm');
+            Route::post('/{summons}/solicitar-reprogramacion', [SummonsController::class, 'requestReschedule'])
+                ->middleware('throttle:30,1')->name('summons.request-reschedule');
+
+            Route::middleware(['permission:crear-citaciones', 'throttle:30,1'])->group(function () {
+                Route::post('/', [SummonsController::class, 'store'])->name('summons.store');
+                Route::post('/{summons}/reprogramar', [SummonsController::class, 'reschedule'])->name('summons.reschedule');
+                Route::post('/{summons}/cerrar', [SummonsController::class, 'close'])->name('summons.close');
+                Route::post('/{summons}/cancelar', [SummonsController::class, 'cancel'])->name('summons.cancel');
+            });
+        });
+
+        Route::middleware('permission:enviar-comunicados')->prefix('comunicados')->group(function () {
+            Route::get('/', [AnnouncementController::class, 'index'])->name('announcements.index');
+            Route::post('/', [AnnouncementController::class, 'store'])
+                ->middleware('throttle:announcements-send')->name('announcements.store');
         });
 
         Route::middleware('permission:ver-bitacora')->group(function () {

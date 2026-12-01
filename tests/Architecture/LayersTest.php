@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\AssignmentController;
 use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\AttendanceJustificationController;
@@ -30,6 +31,7 @@ use App\Http\Controllers\InstitutionSettingsController;
 use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\MyAssignmentsController;
 use App\Http\Controllers\NextYearController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PendingGroupController;
 use App\Http\Controllers\Platform\HomeController as PlatformHomeController;
 use App\Http\Controllers\Platform\InvitationController as PlatformInvitationController;
@@ -43,6 +45,7 @@ use App\Http\Controllers\SchoolYearController;
 use App\Http\Controllers\SectionController;
 use App\Http\Controllers\StructureController;
 use App\Http\Controllers\StudentController;
+use App\Http\Controllers\SummonsController;
 use App\Http\Controllers\TermController;
 use App\Http\Controllers\TransferController;
 use App\Http\Controllers\UserController;
@@ -138,6 +141,10 @@ const MIGRATED_CONTROLLERS = [
     // SPEC-018
     AttendanceController::class,
     AttendanceJustificationController::class,
+    // SPEC-019
+    NotificationController::class,
+    SummonsController::class,
+    AnnouncementController::class,
 ];
 
 /**

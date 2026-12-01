@@ -16,6 +16,7 @@ use AulaX\Notifications\Domain\AnnouncementAudience;
 use AulaX\Shared\Domain\AuthorizationDenied;
 use AulaX\Students\Application\GuardianContacts\StudentGuardianContactsQuery;
 use AulaX\Students\Application\GuardianPortal\GuardianStudentsQuery;
+use AulaX\Students\Application\GuardianPortal\IsGuardianQuery;
 use AulaX\Students\Application\StudentDirectory;
 
 /**
@@ -27,6 +28,7 @@ final readonly class SchoolAudienceDirectory implements AudienceDirectory
     public function __construct(
         private ActiveMembersByRoleQuery $membersByRole,
         private StudentGuardianContactsQuery $guardianContacts,
+        private IsGuardianQuery $isGuardian,
         private GuardianStudentsQuery $guardianStudents,
         private StudentDirectory $students,
         private SectionEnrollmentsOnDateQuery $enrollments,
@@ -69,7 +71,7 @@ final readonly class SchoolAudienceDirectory implements AudienceDirectory
             foreach ($contacts as $contact) {
                 $raw[] = $contact;
 
-                if ($contact['accountId'] !== null) {
+                if ($contact['email'] === null && $contact['accountId'] !== null) {
                     $accountIds[] = $contact['accountId'];
                 }
             }
@@ -165,30 +167,33 @@ final readonly class SchoolAudienceDirectory implements AudienceDirectory
             return [];
         }
 
-        $gradesByCode = array_column(
-            array_map(fn (GradeView $grade) => [$grade->code, $grade], ($this->grades)()),
-            1,
-            0,
-        );
+        if ($audience->type === AnnouncementAudience::TYPE_SECTION && $audience->sectionId !== null) {
+            $targetSectionIds = [$audience->sectionId];
+        } else {
+            $gradesByCode = array_column(
+                array_map(fn (GradeView $grade) => [$grade->code, $grade], ($this->grades)()),
+                1,
+                0,
+            );
 
-        $targetSectionIds = [];
+            $targetSectionIds = [];
 
-        foreach (($this->sections)($yearId) as $section) {
-            $grade = $gradesByCode[$section->grade] ?? null;
+            foreach (($this->sections)($yearId) as $section) {
+                $grade = $gradesByCode[$section->grade] ?? null;
 
-            if ($grade === null) {
-                continue;
-            }
+                if ($grade === null) {
+                    continue;
+                }
 
-            $matches = match ($audience->type) {
-                AnnouncementAudience::TYPE_LEVEL => $grade->level === $audience->level,
-                AnnouncementAudience::TYPE_GRADE => $grade->code === $audience->grade,
-                AnnouncementAudience::TYPE_SECTION => $section->id === $audience->sectionId,
-                default => false,
-            };
+                $matches = match ($audience->type) {
+                    AnnouncementAudience::TYPE_LEVEL => $grade->level === $audience->level,
+                    AnnouncementAudience::TYPE_GRADE => $grade->code === $audience->grade,
+                    default => false,
+                };
 
-            if ($matches) {
-                $targetSectionIds[] = $section->id;
+                if ($matches) {
+                    $targetSectionIds[] = $section->id;
+                }
             }
         }
 
@@ -232,12 +237,25 @@ final readonly class SchoolAudienceDirectory implements AudienceDirectory
         return $recipients;
     }
 
+    public function isGuardian(int $accountId): bool
+    {
+        return ($this->isGuardian)($accountId);
+    }
+
     public function representedStudentIds(int $accountId): array
     {
-        return array_values(array_map(
-            fn ($item) => $item->id,
-            ($this->guardianStudents)($accountId),
-        ));
+        if (! $this->isGuardian($accountId)) {
+            return [];
+        }
+
+        try {
+            return array_values(array_map(
+                fn ($item) => $item->id,
+                ($this->guardianStudents)($accountId),
+            ));
+        } catch (AuthorizationDenied) {
+            return [];
+        }
     }
 
     public function studentIdentities(array $studentIds): array

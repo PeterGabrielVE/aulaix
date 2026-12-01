@@ -42,6 +42,7 @@ onBeforeUnmount(stopListening);
             <TopBar
                 :institution="page.props.institution"
                 :layout="layout"
+                :notifications="page.props.notifications"
                 :user-name="page.props.auth.user.name"
                 :switch-institution-url="page.props.switchInstitutionUrl"
                 :menu-open="menuOpen"

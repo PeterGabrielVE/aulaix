@@ -1,6 +1,6 @@
 ---
 spec: 019-notificaciones
-estado: aprobada
+estado: implementada
 fecha: 2026-11-30
 aprobada: 2026-12-01
 requisitos: requirements.md

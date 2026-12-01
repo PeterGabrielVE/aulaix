@@ -50,13 +50,13 @@ final readonly class SectionEnrollmentsOnDateQuery
      */
     public function studentIdsInSection(int $schoolYearId, int $sectionId, bool $includeEnded = false): array
     {
-        $source = $includeEnded
-            ? $this->enrollments->inSection($sectionId)
-            : $this->enrollments->currentIn($sectionId);
+        if (! $includeEnded) {
+            return $this->enrollments->currentStudentsIn($schoolYearId, [$sectionId], []);
+        }
 
         $ids = [];
 
-        foreach ($source as $enrollment) {
+        foreach ($this->enrollments->inSection($sectionId) as $enrollment) {
             if ($enrollment->schoolYearId() !== $schoolYearId || $enrollment->annulment() !== null) {
                 continue;
             }

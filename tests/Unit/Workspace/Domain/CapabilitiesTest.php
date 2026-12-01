@@ -19,14 +19,16 @@ it('tells the permissions, roles and guardian link of a person', function () {
         ->and($capabilities->isGuardian)->toBeTrue();
 });
 
-it('knows the thirteen entries of the menu, in order and by group', function () {
+it('knows the entries of the menu, in order and by group', function () {
     expect(array_map(fn (MenuEntry $entry) => $entry->value, MenuEntry::cases()))->toBe([
-        'home', 'calendar', 'structure', 'my_assignments', 'grades', 'students', 'enrollments', 'transfers', 'corrections', 'my_students',
-        'institution', 'users', 'audit',
+        'home', 'calendar', 'structure', 'my_assignments', 'grades', 'attendance', 'students', 'enrollments', 'documents', 'summons', 'transfers', 'corrections', 'my_students',
+        'institution', 'announcements', 'users', 'audit',
     ])
         ->and(MenuEntry::Home->group())->toBeNull()
         ->and(MenuEntry::Structure->group())->toBe(MenuGroup::Academic)
         ->and(MenuEntry::MyStudents->group())->toBe(MenuGroup::Students)
+        ->and(MenuEntry::Summons->group())->toBe(MenuGroup::Students)
+        ->and(MenuEntry::Announcements->group())->toBe(MenuGroup::Institution)
         ->and(MenuEntry::Audit->group())->toBe(MenuGroup::Institution)
         ->and(array_map(fn (MenuGroup $group) => $group->value, MenuGroup::cases()))->toBe(['academic', 'students', 'institution']);
 });
@@ -45,7 +47,10 @@ it('shows each entry to whoever meets its condition', function (MenuEntry $entry
     'transfers' => [MenuEntry::Transfers, new Capabilities(['gestionar-estudiantes'], [], null), new Capabilities(['ver-estudiantes'], [], null)],
     'corrections' => [MenuEntry::Corrections, new Capabilities(['gestionar-estudiantes'], [], null), new Capabilities(['ver-estudiantes'], [], null)],
     'my students' => [MenuEntry::MyStudents, new Capabilities([], [], null, isGuardian: true), new Capabilities([], ['Representante'], 'Representante')],
+    'summons for staff' => [MenuEntry::Summons, new Capabilities(['crear-citaciones'], [], null), new Capabilities([], [], null)],
+    'summons for guardian' => [MenuEntry::Summons, new Capabilities([], [], null, isGuardian: true), new Capabilities([], ['Representante'], 'Representante')],
     'institution' => [MenuEntry::Institution, new Capabilities(['ver-plantel'], [], null), new Capabilities([], [], null)],
+    'announcements' => [MenuEntry::Announcements, new Capabilities(['enviar-comunicados'], [], null), new Capabilities([], [], null)],
     'users' => [MenuEntry::Users, new Capabilities(['gestionar-usuarios'], [], null), new Capabilities([], [], null)],
     'audit' => [MenuEntry::Audit, new Capabilities(['ver-bitacora'], [], null), new Capabilities([], [], null)],
 ]);

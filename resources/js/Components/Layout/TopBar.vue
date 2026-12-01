@@ -1,17 +1,25 @@
 <script setup>
 import Dropdown from '@/Components/Dropdown.vue';
 import DropdownLink from '@/Components/DropdownLink.vue';
+import { Link } from '@inertiajs/vue3';
 import { computed } from 'vue';
 
-// Where and as whom the person is working (SPEC-013 NAV-R02): institution,
-// school year and term, name and primary role, and the account menu.
+// Where and as whom the person is working (SPEC-013 NAV-R02, SPEC-019 NOT-R01.1):
+// institution, school year and term, unread notifications badge, name and primary role.
 const props = defineProps({
     institution: { type: Object, default: null },
     layout: { type: Object, default: null },
+    notifications: { type: Object, default: null },
     userName: { type: String, required: true },
     switchInstitutionUrl: { type: String, default: null },
     menuOpen: { type: Boolean, default: false },
 });
+
+const unreadCount = computed(() => props.notifications?.unreadCount ?? 0);
+const unreadLabel = computed(() => (unreadCount.value > 99 ? '99+' : String(unreadCount.value)));
+const notificationsAriaLabel = computed(() =>
+    unreadCount.value > 0 ? `Notificaciones (${unreadCount.value} sin leer)` : 'Notificaciones',
+);
 
 defineEmits(['open-menu']);
 
@@ -51,7 +59,29 @@ const calendarText = computed(() => {
             {{ calendarText }}
         </p>
 
-        <div class="ms-auto">
+        <div class="ms-auto flex items-center gap-2">
+            <Link
+                v-if="notifications?.indexUrl"
+                :href="notifications.indexUrl"
+                :aria-label="notificationsAriaLabel"
+                class="relative inline-flex items-center justify-center rounded-md p-2 text-gray-600 hover:bg-gray-100 hover:text-gray-900 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-600"
+            >
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
+                    />
+                </svg>
+                <span
+                    v-if="unreadCount > 0"
+                    class="absolute -end-0.5 -top-0.5 inline-flex min-w-[1.25rem] items-center justify-center rounded-full bg-indigo-700 px-1.5 py-0.5 text-[11px] font-semibold leading-none text-white"
+                >
+                    {{ unreadLabel }}
+                </span>
+            </Link>
+
             <Dropdown align="right" width="48">
                 <template #trigger>
                     <button

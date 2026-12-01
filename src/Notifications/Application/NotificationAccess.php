@@ -53,7 +53,7 @@ final readonly class NotificationAccess
         $isCoordinator = $this->permissions->isCoordinator();
 
         $representedStudentIds = $this->audience->representedStudentIds($accountId);
-        $isGuardian = $representedStudentIds !== [];
+        $isGuardian = $representedStudentIds !== [] || $this->audience->isGuardian($accountId);
 
         $coordinatedGrades = $isCoordinator ? $this->academic->coordinatedGrades($accountId) : [];
         $teacherSectionIds = ($canCreateSummons && ! $isInstitutionWide && ! $isCoordinator)

@@ -48,5 +48,10 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('document-verification', fn (Request $request) => Limit::perMinute(30)->by(
             'document-verification:'.mb_strtolower((string) $request->route('tenant')).'|'.$request->ip(),
         ));
+
+        // SPEC-019 NOT-NF01 (S-06): institutional announcement sending rate limit per institution and user.
+        RateLimiter::for('announcements-send', fn (Request $request) => Limit::perMinute(10)->by(
+            'announcements-send:'.$this->app->make(CurrentTenant::class)->institutionId()?->value.'|'.$request->user()?->id,
+        ));
     }
 }

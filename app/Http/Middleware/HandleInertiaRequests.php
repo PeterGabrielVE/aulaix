@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Http\Navigation\MenuCatalog;
+use AulaX\Notifications\Application\Inbox\UnreadNotificationCountQuery;
 use AulaX\Platform\Application\Access\CurrentOperator;
 use AulaX\Tenancy\Application\CurrentTenant;
 use AulaX\Workspace\Application\ShowLayout\LayoutView;
@@ -55,8 +56,14 @@ class HandleInertiaRequests extends Middleware
                     'issueDocuments' => (bool) $request->user()?->can('emitir-documentos'),
                     'recordAttendance' => (bool) $request->user()?->can('registrar-asistencia'),
                     'manageAttendance' => (bool) $request->user()?->can('gestionar-asistencia'),
+                    'createSummons' => (bool) $request->user()?->can('crear-citaciones'),
+                    'sendAnnouncements' => (bool) $request->user()?->can('enviar-comunicados'),
                 ],
             ],
+            'notifications' => fn () => $institution !== null && $request->user() !== null ? [
+                'unreadCount' => app(UnreadNotificationCountQuery::class)((int) $request->user()->id),
+                'indexUrl' => route('notifications.index'),
+            ] : null,
             'flash' => [
                 'success' => fn () => $request->session()->get('success'),
             ],

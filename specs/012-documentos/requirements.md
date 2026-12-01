@@ -406,6 +406,12 @@ evitar emisiones indebidas.
   plantel y verificación QR, mientras que los formatos oficiales MPPE/CDCE
   (Certificación de Calificaciones y Resumen Final) quedan pendientes de
   `F0-02`.
+- **Enmienda 2026-12-01 (SPEC-019, `NOT-R03.4`, `NOT-R03.5`, ADR 0012 / ADR 0017):**
+  `IssueTermReportHandler`, `IssueFinalReportHandler` e
+  `IssueSectionBatchHandler` exponen el punto de extensión opcional
+  `ReportCardIssuedHook` para avisar a los representantes cuando se emite una
+  boleta (sin adjuntar el PDF ni exponer notas) sin que `Documents` dependa de
+  `Notifications`.
 
 ## Fuera de alcance y preguntas abiertas
 

@@ -25,10 +25,12 @@ final class MenuCatalog
         'students' => ['route' => 'students.index', 'label' => 'Estudiantes', 'description' => 'Fichas de los estudiantes y sus representantes.', 'current' => ['students.*', 'guardians.*']],
         'enrollments' => ['route' => 'enrollments.index', 'label' => 'Inscripciones', 'description' => 'Secciones, inscritos, prosecución y el año siguiente.', 'current' => ['enrollments.*', 'promotion.*', 'next-year.*']],
         'documents' => ['route' => 'documents.index', 'label' => 'Documentos', 'description' => 'Boletas, constancias e historial con verificación QR.', 'current' => ['documents.*']],
+        'summons' => ['route' => 'summons.index', 'label' => 'Citaciones', 'description' => 'Citaciones a representantes, confirmaciones y acuerdos.', 'current' => ['summons.*']],
         'transfers' => ['route' => 'transfers.index', 'label' => 'Traslados', 'description' => 'Solicitudes de traslado entre planteles.', 'current' => ['transfers.*']],
         'corrections' => ['route' => 'corrections.index', 'label' => 'Correcciones', 'description' => 'Correcciones que piden los representantes.', 'current' => ['corrections.*']],
         'my_students' => ['route' => 'my-students.index', 'label' => 'Mis representados', 'description' => 'Los datos de tus representados en el plantel.', 'current' => ['my-students.*']],
         'institution' => ['route' => 'institution.show', 'label' => 'Plantel', 'description' => 'Datos, niveles, logo y firmas del plantel.', 'current' => ['institution.*']],
+        'announcements' => ['route' => 'announcements.index', 'label' => 'Comunicados', 'description' => 'Circulares y comunicados enviados por audiencia.', 'current' => ['announcements.*']],
         'users' => ['route' => 'users.index', 'label' => 'Usuarios', 'description' => 'Personal del plantel, roles e invitaciones.', 'current' => ['users.*', 'invitations.*']],
         'audit' => ['route' => 'audit.index', 'label' => 'Bitácora', 'description' => 'Quién cambió qué y cuándo.', 'current' => ['audit.*']],
     ];

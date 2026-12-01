@@ -19,7 +19,7 @@ abstract class IsolationTestCase extends TestCase
      *
      * @var list<string>
      */
-    private const TENANT_TABLES = ['attendance_records', 'attendance_sessions', 'issued_documents', 'enrollments', 'sections', 'student_withdrawals', 'guardianships', 'students', 'guardians', 'terms', 'school_years', 'institution_memberships'];
+    private const TENANT_TABLES = ['notifications', 'notification_preferences', 'summons', 'announcements', 'attendance_records', 'attendance_sessions', 'issued_documents', 'enrollments', 'sections', 'student_withdrawals', 'guardianships', 'students', 'guardians', 'terms', 'school_years', 'institution_memberships'];
 
     private int $lastInstitutionBefore = 0;
 

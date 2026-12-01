@@ -1,6 +1,6 @@
 ---
 spec: 019-notificaciones
-estado: implementando
+estado: implementada
 fecha: 2026-12-01
 aprobada: 2026-12-01
 diseño: design.md
@@ -164,7 +164,7 @@ Reglas:
 
 ## PR C — HTTP, barra superior, menú, UI Inertia, aislamiento RLS, rendimiento y cierre
 
-- [ ] **T-11** — Controladores HTTP, FormRequests, rate limiting y menú
+- [x] **T-11** — Controladores HTTP, FormRequests, rate limiting y menú
   (`NAV-R03`): `NotificationController`, `SummonsController`,
   `AnnouncementController`, FormRequests, rate limiter `announcements-send`
   (`10/min` por plantel+usuario) en `AppServiceProvider`, rutas en
@@ -184,7 +184,7 @@ Reglas:
   - Hecho cuando: rutas HTTP, matriz de permisos, rate limits y paridad del
     menú están en verde.
 
-- [ ] **T-12** — Pantallas Inertia, indicador en barra superior y prueba de
+- [x] **T-12** — Pantallas Inertia, indicador en barra superior y prueba de
   navegador:
   - `resources/js/Pages/Notifications/Index.vue` (bandeja paginada, filtro
     «Todas / No leídas», marcar leída / todas, preferencias de correo);
@@ -201,7 +201,7 @@ Reglas:
   - Hecho cuando: `npm run build` compila limpio y los tests HTTP/browser
     cubren la UI y accesibilidad.
 
-- [ ] **T-13** — Aislamiento RLS (PostgreSQL + PgBouncer) y presupuestos de
+- [x] **T-13** — Aislamiento RLS (PostgreSQL + PgBouncer) y presupuestos de
   rendimiento:
   - añadir `'notifications'`, `'notification_preferences'`, `'summons'` y
     `'announcements'` a `TENANT_TABLES` en `tests/IsolationTestCase.php`;
@@ -218,7 +218,7 @@ Reglas:
   - Hecho cuando: aislamiento pasa en Postgres y PgBouncer y ambos
     presupuestos de rendimiento pasan holgadamente.
 
-- [ ] **T-14** — Cierre documental, trazabilidad 40/40 y `/security-review`
+- [x] **T-14** — Cierre documental, trazabilidad 40/40 y `/security-review`
   (`S-12`):
   - actualizar enmiendas cruzadas en `specs/002-identidad-acceso/requirements.md`
     (`IAM-R11.1`), `specs/013-layout-menu/requirements.md` (`NAV-R03`),
@@ -239,12 +239,12 @@ Reglas:
 
 ## Verificación final
 
-- [ ] `php artisan test --compact` en verde (incluyendo `Notifications`, `AcademicCalendar`, `Attendance`, `Documents`, `Workspace`).
-- [ ] Suite `--group=rls` en verde en PostgreSQL directo y bajo PgBouncer (`phpunit.pgbouncer.xml`).
-- [ ] Suite `--group=perf` en verde (`NotificationsPerformanceTest`).
-- [ ] `tests/Architecture/SpecsTest.php` y `tests/Architecture/LayersTest.php` en verde.
-- [ ] `vendor/bin/pint --format agent` sin cambios pendientes y `npm run build` en verde.
-- [ ] `migrate:fresh --force --seed && migrate:reset --force && migrate --force --seed` en verde.
-- [ ] Matriz de trazabilidad completa (40/40 criterios).
-- [ ] `/security-review` ejecutado y sin hallazgos críticos/altos/medios abiertos (S-12).
-- [ ] `estado: implementada` actualizado en `requirements.md`, `design.md`, `tasks.md`, `specs/README.md` y `specs/roadmap.md`.
+- [x] `php artisan test --compact` en verde (incluyendo `Notifications`, `AcademicCalendar`, `Attendance`, `Documents`, `Workspace`).
+- [x] Suite `--group=rls` en verde en PostgreSQL directo y bajo PgBouncer (`phpunit.pgbouncer.xml`).
+- [x] Suite `--group=perf` en verde (`NotificationsPerformanceTest`).
+- [x] `tests/Architecture/SpecsTest.php` y `tests/Architecture/LayersTest.php` en verde.
+- [x] `vendor/bin/pint --format agent` sin cambios pendientes y `npm run build` en verde.
+- [x] `migrate:fresh --force --seed && migrate:reset --force && migrate --force --seed` en verde.
+- [x] Matriz de trazabilidad completa (40/40 criterios).
+- [x] `/security-review` ejecutado y sin hallazgos críticos/altos/medios abiertos (S-12).
+- [x] `estado: implementada` actualizado en `requirements.md`, `design.md`, `tasks.md`, `specs/README.md` y `specs/roadmap.md`.

@@ -154,6 +154,11 @@ final class FakeNotificationWorld implements AcademicScopeFacts, AttendanceRiskF
         return $this->announcementRecipients[$key] ?? ($this->announcementRecipients['*'] ?? []);
     }
 
+    public function isGuardian(int $accountId): bool
+    {
+        return ($this->representedStudentsByAccount[$accountId] ?? []) !== [];
+    }
+
     public function representedStudentIds(int $accountId): array
     {
         return $this->representedStudentsByAccount[$accountId] ?? [];

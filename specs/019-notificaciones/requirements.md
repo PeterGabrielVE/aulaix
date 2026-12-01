@@ -1,7 +1,7 @@
 ---
 spec: 019-notificaciones
 prefijo: NOT
-estado: aprobada
+estado: implementada
 fecha: 2026-11-30
 aprobada: 2026-11-30
 backlog: F2-05, F2-06
@@ -335,43 +335,43 @@ No quedan preguntas bloqueantes abiertas tras las decisiones de producto del
 
 | Criterio | Test(s) |
 |----------|---------|
-| NOT-R01.1 | |
-| NOT-R01.2 | |
-| NOT-R01.3 | |
-| NOT-R01.4 | |
-| NOT-R01.5 | |
-| NOT-R02.1 | |
-| NOT-R02.2 | |
-| NOT-R02.3 | |
-| NOT-R02.4 | |
-| NOT-R02.5 | |
-| NOT-R03.1 | |
-| NOT-R03.2 | |
-| NOT-R03.3 | |
-| NOT-R03.4 | |
-| NOT-R03.5 | |
-| NOT-R04.1 | |
-| NOT-R04.2 | |
-| NOT-R04.3 | |
-| NOT-R04.4 | |
-| NOT-R04.5 | |
-| NOT-R05.1 | |
-| NOT-R05.2 | |
-| NOT-R05.3 | |
-| NOT-R05.4 | |
-| NOT-R05.5 | |
-| NOT-R06.1 | |
-| NOT-R06.2 | |
-| NOT-R06.3 | |
-| NOT-R06.4 | |
-| NOT-R06.5 | |
-| NOT-R07.1 | |
-| NOT-R07.2 | |
-| NOT-R07.3 | |
-| NOT-R07.4 | |
-| NOT-R07.5 | |
-| NOT-R07.6 | |
-| NOT-NF01 | |
-| NOT-NF02 | |
-| NOT-NF03 | |
-| NOT-NF04 | |
+| NOT-R01.1 | `tests/Unit/Notifications/Application/InboxAndPreferencesTest.php` › «lists user inbox, enforces ownership, deduplicates recipients and honors email preferences»; `tests/Feature/Notifications/NotificationsHttpTest.php` › «runs end-to-end inbox, preferences, summons lifecycle, immutable announcements and audit trail» |
+| NOT-R01.2 | `tests/Unit/Notifications/Application/InboxAndPreferencesTest.php` › «lists user inbox, enforces ownership, deduplicates recipients and honors email preferences»; `tests/Feature/Notifications/Infrastructure/NotificationRepositoriesTest.php` › «persists notifications, preferences, summons and announcements with bulk insert, 7-day cooldown, check constraints and RLS» |
+| NOT-R01.3 | `tests/Unit/Notifications/Application/InboxAndPreferencesTest.php` › «lists user inbox, enforces ownership, deduplicates recipients and honors email preferences»; `tests/Feature/Notifications/NotificationsHttpTest.php` › «runs end-to-end inbox, preferences, summons lifecycle, immutable announcements and audit trail» |
+| NOT-R01.4 | `tests/Unit/Notifications/Application/InboxAndPreferencesTest.php` › «lists user inbox, enforces ownership, deduplicates recipients and honors email preferences»; `tests/Feature/Notifications/NotificationsHttpTest.php` › «runs end-to-end inbox, preferences, summons lifecycle, immutable announcements and audit trail» |
+| NOT-R01.5 | `tests/Unit/Notifications/Application/InboxAndPreferencesTest.php` › «lists user inbox, enforces ownership, deduplicates recipients and honors email preferences»; `tests/Feature/Notifications/NotificationsHttpTest.php` › «runs end-to-end inbox, preferences, summons lifecycle, immutable announcements and audit trail» |
+| NOT-R02.1 | `tests/Unit/Notifications/Application/InboxAndPreferencesTest.php` › «lists user inbox, enforces ownership, deduplicates recipients and honors email preferences»; `tests/Feature/Notifications/Infrastructure/QueuedEmailDeliveryTest.php` › «queues tenant-scoped notification emails after commit, discards inactive institutions and never attaches PDFs or logs email addresses» |
+| NOT-R02.2 | `tests/Feature/Notifications/Infrastructure/QueuedEmailDeliveryTest.php` › «queues tenant-scoped notification emails after commit, discards inactive institutions and never attaches PDFs or logs email addresses»; `tests/Isolation/NotificationsIsolationTest.php` › «isolates notifications, preferences, summons, announcements and queued emails across institutions under PostgreSQL and PgBouncer» |
+| NOT-R02.3 | `tests/Unit/Notifications/Domain/AnnouncementAndPreferencesTest.php` › «validates announcement audiences and email preference rules by category»; `tests/Unit/Notifications/Application/InboxAndPreferencesTest.php` › «lists user inbox, enforces ownership, deduplicates recipients and honors email preferences»; `tests/Feature/Notifications/NotificationsHttpTest.php` › «runs end-to-end inbox, preferences, summons lifecycle, immutable announcements and audit trail» |
+| NOT-R02.4 | `tests/Feature/Notifications/Infrastructure/QueuedEmailDeliveryTest.php` › «queues tenant-scoped notification emails after commit, discards inactive institutions and never attaches PDFs or logs email addresses»; `tests/Unit/Notifications/Application/AutomaticTriggersTest.php` › «triggers notifications on term transitions, 7-day-throttled attendance risk and report card issuance»; `tests/Feature/Notifications/AutomaticTriggersIntegrationTest.php` › «dispatches notifications end-to-end when closing terms, recording risky attendance and issuing report cards» |
+| NOT-R02.5 | `tests/Feature/Notifications/Infrastructure/QueuedEmailDeliveryTest.php` › «queues tenant-scoped notification emails after commit, discards inactive institutions and never attaches PDFs or logs email addresses» |
+| NOT-R03.1 | `tests/Unit/Notifications/Application/AutomaticTriggersTest.php` › «triggers notifications on term transitions, 7-day-throttled attendance risk and report card issuance»; `tests/Feature/Notifications/AutomaticTriggersIntegrationTest.php` › «dispatches notifications end-to-end when closing terms, recording risky attendance and issuing report cards» |
+| NOT-R03.2 | `tests/Unit/Notifications/Application/AutomaticTriggersTest.php` › «triggers notifications on term transitions, 7-day-throttled attendance risk and report card issuance»; `tests/Feature/Notifications/AutomaticTriggersIntegrationTest.php` › «dispatches notifications end-to-end when closing terms, recording risky attendance and issuing report cards» |
+| NOT-R03.3 | `tests/Feature/Notifications/Infrastructure/NotificationRepositoriesTest.php` › «persists notifications, preferences, summons and announcements with bulk insert, 7-day cooldown, check constraints and RLS»; `tests/Unit/Notifications/Application/AutomaticTriggersTest.php` › «triggers notifications on term transitions, 7-day-throttled attendance risk and report card issuance»; `tests/Feature/Notifications/AutomaticTriggersIntegrationTest.php` › «dispatches notifications end-to-end when closing terms, recording risky attendance and issuing report cards» |
+| NOT-R03.4 | `tests/Unit/Notifications/Application/AutomaticTriggersTest.php` › «triggers notifications on term transitions, 7-day-throttled attendance risk and report card issuance»; `tests/Feature/Notifications/AutomaticTriggersIntegrationTest.php` › «dispatches notifications end-to-end when closing terms, recording risky attendance and issuing report cards» |
+| NOT-R03.5 | `tests/Architecture/LayersTest.php` › «the modules Notifications builds on never depend on it»; `tests/Feature/Notifications/AutomaticTriggersIntegrationTest.php` › «dispatches notifications end-to-end when closing terms, recording risky attendance and issuing report cards» |
+| NOT-R04.1 | `tests/Unit/Notifications/Domain/SummonsTest.php` › «enforces summons lifecycle transitions, future dates and immutable final states»; `tests/Unit/Notifications/Application/SummonsHandlersTest.php` › «runs full summons lifecycle across staff scope and guardian responses with audit trail»; `tests/Feature/Notifications/NotificationsHttpTest.php` › «runs end-to-end inbox, preferences, summons lifecycle, immutable announcements and audit trail» |
+| NOT-R04.2 | `tests/Unit/Notifications/Domain/SummonsTest.php` › «enforces summons lifecycle transitions, future dates and immutable final states» |
+| NOT-R04.3 | `tests/Unit/Notifications/Domain/NotificationScopePolicyTest.php` › «enforces role and grade scope for summons, guardian responses and announcements»; `tests/Unit/Notifications/Application/SummonsHandlersTest.php` › «runs full summons lifecycle across staff scope and guardian responses with audit trail»; `tests/Feature/Notifications/NotificationsPermissionsHttpTest.php` › «enforces permissions, role scope, rate limits, menu entries and inactive institution blocks» |
+| NOT-R04.4 | `tests/Feature/Notifications/Infrastructure/NotificationSourceQueriesTest.php` › «resolves active members by role and legal guardian contacts without health data»; `tests/Unit/Notifications/Application/SummonsHandlersTest.php` › «runs full summons lifecycle across staff scope and guardian responses with audit trail» |
+| NOT-R04.5 | `tests/Unit/Notifications/Domain/SummonsTest.php` › «enforces summons lifecycle transitions, future dates and immutable final states»; `tests/Unit/Notifications/Application/SummonsHandlersTest.php` › «runs full summons lifecycle across staff scope and guardian responses with audit trail»; `tests/Feature/Notifications/NotificationsHttpTest.php` › «runs end-to-end inbox, preferences, summons lifecycle, immutable announcements and audit trail» |
+| NOT-R05.1 | `tests/Unit/Notifications/Domain/SummonsTest.php` › «enforces summons lifecycle transitions, future dates and immutable final states»; `tests/Unit/Notifications/Application/SummonsHandlersTest.php` › «runs full summons lifecycle across staff scope and guardian responses with audit trail»; `tests/Feature/Notifications/NotificationsHttpTest.php` › «runs end-to-end inbox, preferences, summons lifecycle, immutable announcements and audit trail» |
+| NOT-R05.2 | `tests/Unit/Notifications/Domain/NotificationScopePolicyTest.php` › «enforces role and grade scope for summons, guardian responses and announcements»; `tests/Unit/Notifications/Application/SummonsHandlersTest.php` › «runs full summons lifecycle across staff scope and guardian responses with audit trail» |
+| NOT-R05.3 | `tests/Unit/Notifications/Domain/SummonsTest.php` › «enforces summons lifecycle transitions, future dates and immutable final states»; `tests/Unit/Notifications/Application/SummonsHandlersTest.php` › «runs full summons lifecycle across staff scope and guardian responses with audit trail»; `tests/Feature/Notifications/NotificationsHttpTest.php` › «runs end-to-end inbox, preferences, summons lifecycle, immutable announcements and audit trail» |
+| NOT-R05.4 | `tests/Unit/Notifications/Domain/SummonsTest.php` › «enforces summons lifecycle transitions, future dates and immutable final states»; `tests/Unit/Notifications/Application/SummonsHandlersTest.php` › «runs full summons lifecycle across staff scope and guardian responses with audit trail» |
+| NOT-R05.5 | `tests/Unit/Notifications/Domain/SummonsTest.php` › «enforces summons lifecycle transitions, future dates and immutable final states»; `tests/Unit/Notifications/Application/SummonsHandlersTest.php` › «runs full summons lifecycle across staff scope and guardian responses with audit trail»; `tests/Feature/Notifications/NotificationsHttpTest.php` › «runs end-to-end inbox, preferences, summons lifecycle, immutable announcements and audit trail» |
+| NOT-R06.1 | `tests/Unit/Notifications/Domain/AnnouncementAndPreferencesTest.php` › «validates announcement audiences and email preference rules by category»; `tests/Unit/Notifications/Application/SendAnnouncementTest.php` › «sends immutable announcements within role scope, deduplicates recipients and tracks read counts»; `tests/Feature/Notifications/NotificationsHttpTest.php` › «runs end-to-end inbox, preferences, summons lifecycle, immutable announcements and audit trail» |
+| NOT-R06.2 | `tests/Unit/Notifications/Domain/NotificationScopePolicyTest.php` › «enforces role and grade scope for summons, guardian responses and announcements»; `tests/Unit/Notifications/Application/SendAnnouncementTest.php` › «sends immutable announcements within role scope, deduplicates recipients and tracks read counts»; `tests/Feature/Notifications/NotificationsPermissionsHttpTest.php` › «enforces permissions, role scope, rate limits, menu entries and inactive institution blocks» |
+| NOT-R06.3 | `tests/Unit/Notifications/Application/SendAnnouncementTest.php` › «sends immutable announcements within role scope, deduplicates recipients and tracks read counts»; `tests/Feature/Notifications/NotificationsHttpTest.php` › «runs end-to-end inbox, preferences, summons lifecycle, immutable announcements and audit trail» |
+| NOT-R06.4 | `tests/Unit/Notifications/Domain/AnnouncementAndPreferencesTest.php` › «validates announcement audiences and email preference rules by category»; `tests/Feature/Notifications/NotificationsHttpTest.php` › «runs end-to-end inbox, preferences, summons lifecycle, immutable announcements and audit trail» |
+| NOT-R06.5 | `tests/Unit/Notifications/Application/InboxAndPreferencesTest.php` › «lists user inbox, enforces ownership, deduplicates recipients and honors email preferences»; `tests/Unit/Notifications/Application/SendAnnouncementTest.php` › «sends immutable announcements within role scope, deduplicates recipients and tracks read counts» |
+| NOT-R07.1 | `tests/Feature/Notifications/Infrastructure/GrantNotificationPermissionsMigrationTest.php` › «grants crear-citaciones and enviar-comunicados to existing institutions and rolls back cleanly»; `tests/Feature/Notifications/NotificationsPermissionsHttpTest.php` › «enforces permissions, role scope, rate limits, menu entries and inactive institution blocks» |
+| NOT-R07.2 | `tests/Feature/Workspace/NavigationRouteParityTest.php` › «an entry shows exactly when its screen opens»; `tests/Feature/Notifications/NotificationsHttpTest.php` › «runs end-to-end inbox, preferences, summons lifecycle, immutable announcements and audit trail» |
+| NOT-R07.3 | `tests/Unit/Notifications/Application/SummonsHandlersTest.php` › «runs full summons lifecycle across staff scope and guardian responses with audit trail»; `tests/Unit/Notifications/Application/SendAnnouncementTest.php` › «sends immutable announcements within role scope, deduplicates recipients and tracks read counts»; `tests/Feature/Notifications/NotificationsHttpTest.php` › «runs end-to-end inbox, preferences, summons lifecycle, immutable announcements and audit trail» |
+| NOT-R07.4 | `tests/Feature/Notifications/Infrastructure/NotificationRepositoriesTest.php` › «persists notifications, preferences, summons and announcements with bulk insert, 7-day cooldown, check constraints and RLS»; `tests/Isolation/NotificationsIsolationTest.php` › «isolates notifications, preferences, summons, announcements and queued emails across institutions under PostgreSQL and PgBouncer» |
+| NOT-R07.5 | `tests/Feature/Notifications/Infrastructure/QueuedEmailDeliveryTest.php` › «queues tenant-scoped notification emails after commit, discards inactive institutions and never attaches PDFs or logs email addresses»; `tests/Isolation/NotificationsIsolationTest.php` › «isolates notifications, preferences, summons, announcements and queued emails across institutions under PostgreSQL and PgBouncer» |
+| NOT-R07.6 | `tests/Feature/Notifications/NotificationsPermissionsHttpTest.php` › «enforces permissions, role scope, rate limits, menu entries and inactive institution blocks»; `tests/Isolation/NotificationsIsolationTest.php` › «isolates notifications, preferences, summons, announcements and queued emails across institutions under PostgreSQL and PgBouncer» |
+| NOT-NF01 | `tests/Feature/Notifications/NotificationsPermissionsHttpTest.php` › «enforces permissions, role scope, rate limits, menu entries and inactive institution blocks» |
+| NOT-NF02 | `tests/Feature/Notifications/NotificationsPerformanceTest.php` › «meets inbox latency and 200-recipient bulk announcement performance budgets» |
+| NOT-NF03 | `tests/Feature/Notifications/Infrastructure/NotificationSourceQueriesTest.php` › «resolves active members by role and legal guardian contacts without health data»; `tests/Feature/Notifications/Infrastructure/QueuedEmailDeliveryTest.php` › «queues tenant-scoped notification emails after commit, discards inactive institutions and never attaches PDFs or logs email addresses»; `tests/Feature/Notifications/NotificationsHttpTest.php` › «runs end-to-end inbox, preferences, summons lifecycle, immutable announcements and audit trail» |
+| NOT-NF04 | `tests/Browser/NotificationsTest.php` › «renders inbox, summons and announcements without axe accessibility violations at desktop and 360px» |

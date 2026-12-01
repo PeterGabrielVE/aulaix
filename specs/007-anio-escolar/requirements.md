@@ -266,6 +266,10 @@ no arrastrarlo en el calendario.
   permisos; tiene todos salvo `editar-notas-lapso-cerrado` (CAL-R05.4).
   Administrador y Director reciben `gestionar-calendario` (CAL-R06.5). La
   tabla de IAM-R11.1 se actualiza en el PR de implementación de esta spec.
+- Enmienda 2026-12-01 (SPEC-019, `NOT-R03.1`, `NOT-R03.5`, ADR 0012 / ADR 0017):
+  `CloseTermHandler` y `ReopenTermHandler` exponen el punto de extensión
+  opcional `TermTransitionHook` para notificar a docentes y coordinadores sin
+  que `AcademicCalendar` dependa de `Notifications`.
 
 ## Fuera de alcance y preguntas abiertas
 

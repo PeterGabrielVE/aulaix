@@ -6,6 +6,7 @@ namespace AulaX\Attendance\Application\RecordSession;
 
 use AulaX\Attendance\Application\AttendanceAccess;
 use AulaX\Attendance\Application\AttendanceAudit;
+use AulaX\Attendance\Application\AttendanceRecordedHooks;
 use AulaX\Attendance\Application\Port\AttendancePermissions;
 use AulaX\Attendance\Application\Port\CalendarFacts;
 use AulaX\Attendance\Application\Port\RosterFacts;
@@ -40,6 +41,7 @@ final readonly class RecordAttendanceSessionHandler
         private AuditTrail $audit,
         private TransactionManager $transactions,
         private Clock $clock,
+        private AttendanceRecordedHooks $recordedHooks = new AttendanceRecordedHooks([]),
     ) {
         $this->access = new AttendanceAccess($permissions, $structure);
     }
@@ -135,7 +137,7 @@ final readonly class RecordAttendanceSessionHandler
             ];
         }
 
-        return $this->transactions->run(function () use ($command, $mode, $term, $date, $parsedEntries, $actor, $now, $isClosedTerm): RecordedSessionView {
+        return $this->transactions->run(function () use ($command, $section, $mode, $term, $date, $parsedEntries, $actor, $now, $isClosedTerm): RecordedSessionView {
             $existing = $this->sessions->findByKey($command->sectionId, $command->subjectId, $date, forUpdate: true);
             $wasUpdated = $existing !== null;
 
@@ -175,6 +177,14 @@ final readonly class RecordAttendanceSessionHandler
             } else {
                 $this->audit->record(AttendanceAudit::sessionRecorded($saved, $wasUpdated));
             }
+
+            $this->recordedHooks->notify(
+                schoolYearId: $command->schoolYearId,
+                term: $saved->term(),
+                sectionId: $command->sectionId,
+                gradeCode: $section['gradeCode'],
+                studentIds: array_values(array_map(fn (array $row) => $row['studentId'], $parsedEntries)),
+            );
 
             return new RecordedSessionView(
                 sessionId: (int) $saved->id()?->value,

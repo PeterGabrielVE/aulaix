@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace AulaX\Attendance\Infrastructure;
 
+use AulaX\Attendance\Application\AttendanceRecordedHooks;
 use AulaX\Attendance\Application\Port\AttendancePermissions;
+use AulaX\Attendance\Application\Port\AttendanceRecordedHook;
 use AulaX\Attendance\Application\Port\AttendanceSummaryDirectory;
 use AulaX\Attendance\Application\Port\CalendarFacts;
 use AulaX\Attendance\Application\Port\RosterFacts;
@@ -35,4 +37,12 @@ final class AttendanceServiceProvider extends ServiceProvider
         StudentFacts::class => StudentAttendanceFacts::class,
         SubjectFacts::class => CatalogSubjectFacts::class,
     ];
+
+    public function register(): void
+    {
+        $this->app->bind(
+            AttendanceRecordedHooks::class,
+            fn ($app) => new AttendanceRecordedHooks($app->tagged(AttendanceRecordedHook::TAG)),
+        );
+    }
 }

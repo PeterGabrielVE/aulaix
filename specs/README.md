@@ -70,7 +70,7 @@ Prefijos de IDs de requisitos por spec: `FND` (000), `TEN` (001), `IAM`
 | [016 Revisión y materias pendientes](016-revision-pendientes/) | `Evaluation` | implementada | implementada | implementada |
 | [017 Cierre de la revisión de seguridad de SPEC-014](017-revision-seguridad-plataforma/) | `Platform`, `IdentityAccess`, `Students`, `Tenancy` | implementada | implementada | implementada |
 | [018 Asistencia de estudiantes](018-asistencia/) | `Attendance` (nuevo) | implementada | implementada | implementada |
-| [019 Notificaciones internas, correo y citaciones](019-notificaciones/) | `Notifications` (nuevo) | borrador | — | — |
+| [019 Notificaciones internas, correo y citaciones](019-notificaciones/) | `Notifications` (nuevo) | aprobada | aprobada | borrador |
 
 ¹ Los requisitos de 001–003 documentan el comportamiento que **ya existe**
 (Fase 1, F1-01 a F1-07), extraído del código y de los tests actuales. Los
@@ -114,3 +114,4 @@ Las specs siguientes de la Fase 1 y sus bloqueos están en [roadmap.md](roadmap.
 | [0014](adr/0014-carreras-de-plataforma-e-identidad.md) | Carreras en operadores, consolidaciones y estado de los planteles: bloqueos consultivos por transacción | aceptada |
 | [0015](adr/0015-documentos-pdf-inmutables-y-verificacion-qr.md) | Generación de PDF, almacenamiento inmutable y verificación QR de documentos del plantel | aceptada |
 | [0016](adr/0016-sesiones-de-asistencia-y-resumenes-cqrs.md) | Sesiones de asistencia como agregado, unicidad parcial por nivel y resúmenes CQRS ligeros | aceptada |
+| [0017](adr/0017-notificaciones-por-extension-y-correo-en-cola.md) | Disparadores por puntos de extensión, bandeja en bloque con enfriamiento indexado y correo asíncrono multi-tenant | aceptada |

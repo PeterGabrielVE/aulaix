@@ -11,6 +11,7 @@ use AulaX\IdentityAccess\Application\Auth\AccountInstitutions;
 use AulaX\IdentityAccess\Application\Consolidation\ConsolidationCases;
 use AulaX\IdentityAccess\Application\Consolidation\ConsolidationLock;
 use AulaX\IdentityAccess\Application\Consolidation\ConsolidationOperators;
+use AulaX\IdentityAccess\Application\Members\ActiveMembersByRoleQuery;
 use AulaX\IdentityAccess\Application\Members\MemberDirectory;
 use AulaX\IdentityAccess\Application\Port\AccountMailer;
 use AulaX\IdentityAccess\Application\Port\AccountMerger;
@@ -45,6 +46,7 @@ use AulaX\IdentityAccess\Infrastructure\Persistence\DatabaseConsolidationLock;
 use AulaX\IdentityAccess\Infrastructure\Persistence\EloquentAccountInstitutions;
 use AulaX\IdentityAccess\Infrastructure\Persistence\EloquentAccountMerger;
 use AulaX\IdentityAccess\Infrastructure\Persistence\EloquentAccountRepository;
+use AulaX\IdentityAccess\Infrastructure\Persistence\EloquentActiveMembersByRoleQuery;
 use AulaX\IdentityAccess\Infrastructure\Persistence\EloquentConsolidationCases;
 use AulaX\IdentityAccess\Infrastructure\Persistence\EloquentInstitutionScope;
 use AulaX\IdentityAccess\Infrastructure\Persistence\EloquentInvitationRepository;
@@ -70,6 +72,7 @@ final class IdentityAccessServiceProvider extends ServiceProvider
         InvitationRepository::class => EloquentInvitationRepository::class,
         RoleCatalog::class => SpatieRoleCatalog::class,
         MemberDirectory::class => EloquentMemberDirectory::class,
+        ActiveMembersByRoleQuery::class => EloquentActiveMembersByRoleQuery::class,
         PasswordHasher::class => LaravelPasswordHasher::class,
         InvitationMailer::class => NotificationInvitationMailer::class,
         Authenticator::class => LaravelAuthenticator::class,

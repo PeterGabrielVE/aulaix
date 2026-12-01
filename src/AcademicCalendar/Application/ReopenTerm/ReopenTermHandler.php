@@ -7,6 +7,7 @@ namespace AulaX\AcademicCalendar\Application\ReopenTerm;
 use AulaX\AcademicCalendar\Application\CalendarAudit;
 use AulaX\AcademicCalendar\Application\CalendarLock;
 use AulaX\AcademicCalendar\Application\SchoolYearNotFound;
+use AulaX\AcademicCalendar\Application\TermTransitionHooks;
 use AulaX\AcademicCalendar\Domain\SchoolYearId;
 use AulaX\AcademicCalendar\Domain\SchoolYearRepository;
 use AulaX\AcademicCalendar\Domain\TermNumber;
@@ -24,6 +25,7 @@ final readonly class ReopenTermHandler
         private CalendarLock $lock,
         private AuditTrail $audit,
         private TransactionManager $transactions,
+        private TermTransitionHooks $transitionHooks = new TermTransitionHooks([]),
     ) {}
 
     public function __invoke(int $schoolYearId, int $term, string $reason): void
@@ -39,6 +41,7 @@ final readonly class ReopenTermHandler
 
             $this->years->save($year);
             $this->audit->record(CalendarAudit::term('reopened', $year, $number, 'closed', 'open', trim($reason)));
+            $this->transitionHooks->notify($id->value, $year->name(), $number->value, 'reopened');
         });
     }
 }

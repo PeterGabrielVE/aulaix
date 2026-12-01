@@ -445,6 +445,31 @@ arch('the modules Attendance builds on never depend on it', function () {
     ])->not->toUse('AulaX\Attendance');
 });
 
+arch('the modules Notifications builds on never depend on it', function () {
+    // SPEC-019, ADR 0017: Notifications reacts via extension points (ADR 0012)
+    // and reads upstream modules' public Application queries only (A-06).
+    expect([
+        'AulaX\Shared',
+        'AulaX\Catalogs',
+        'AulaX\Tenancy',
+        'AulaX\Audit',
+        'AulaX\IdentityAccess',
+        'AulaX\AcademicCalendar',
+        'AulaX\Students',
+        'AulaX\AcademicStructure',
+        'AulaX\Enrollment',
+        'AulaX\Evaluation',
+        'AulaX\Attendance',
+        'AulaX\Documents',
+        'AulaX\Platform',
+    ])->not->toUse('AulaX\Notifications');
+});
+
+arch('only the provider of Notifications puts its reactions under the extension points', function () {
+    // ADR 0012, SPEC-019: only NotificationsServiceProvider tags its hooks.
+    expect('AulaX\Notifications\Application\Hooks')->toOnlyBeUsedIn('AulaX\Notifications\Infrastructure\NotificationsServiceProvider');
+});
+
 arch('only the provider of Evaluation puts its reactions under the extension points', function () {
     // ADR 0012, SPEC-011: the provider of the module that implements an
     // extension point is the only place that tags it.

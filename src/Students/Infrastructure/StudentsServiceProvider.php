@@ -9,6 +9,7 @@ use AulaX\IdentityAccess\Application\Events\MemberJoined;
 use AulaX\Students\Application\Correction\CorrectionList;
 use AulaX\Students\Application\GuardianAccount\LinkGuardianAccountHandler;
 use AulaX\Students\Application\GuardianAccount\SoleLegalGuardianBlocker;
+use AulaX\Students\Application\GuardianContacts\StudentGuardianContactsQuery;
 use AulaX\Students\Application\Port\GuardianInvitations;
 use AulaX\Students\Application\Port\StudentPermissions;
 use AulaX\Students\Application\Port\StudentVisibilityRule;
@@ -26,6 +27,7 @@ use AulaX\Students\Infrastructure\Persistence\EloquentCorrectionList;
 use AulaX\Students\Infrastructure\Persistence\EloquentCorrectionRequestRepository;
 use AulaX\Students\Infrastructure\Persistence\EloquentGuardianRepository;
 use AulaX\Students\Infrastructure\Persistence\EloquentStudentDirectory;
+use AulaX\Students\Infrastructure\Persistence\EloquentStudentGuardianContactsQuery;
 use AulaX\Students\Infrastructure\Persistence\EloquentStudentRepository;
 use AulaX\Students\Infrastructure\Persistence\EloquentTransferList;
 use AulaX\Students\Infrastructure\Persistence\EloquentTransferRequestRepository;
@@ -45,6 +47,7 @@ final class StudentsServiceProvider extends ServiceProvider
         GuardianRepository::class => EloquentGuardianRepository::class,
         StudentPermissions::class => GateStudentPermissions::class,
         StudentDirectory::class => EloquentStudentDirectory::class,
+        StudentGuardianContactsQuery::class => EloquentStudentGuardianContactsQuery::class,
         TransferCopier::class => TenantSwitchingTransferCopier::class,
         TransferRequestRepository::class => EloquentTransferRequestRepository::class,
         TransferList::class => EloquentTransferList::class,

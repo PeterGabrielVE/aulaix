@@ -13,7 +13,9 @@ use AulaX\Documents\Application\Port\EvaluationFacts;
 use AulaX\Documents\Application\Port\InstitutionFacts;
 use AulaX\Documents\Application\Port\PdfRenderer;
 use AulaX\Documents\Application\Port\QrCodeGenerator;
+use AulaX\Documents\Application\Port\ReportCardIssuedHook;
 use AulaX\Documents\Application\Port\StudentRecordFacts;
+use AulaX\Documents\Application\ReportCardIssuedHooks;
 use AulaX\Documents\Domain\IssuedDocumentRepository;
 use AulaX\Documents\Infrastructure\Facts\SchoolAcademicFacts;
 use AulaX\Documents\Infrastructure\Facts\SchoolAttendanceFacts;
@@ -54,6 +56,11 @@ final class DocumentsServiceProvider extends ServiceProvider
 
     public function register(): void
     {
+        $this->app->bind(
+            ReportCardIssuedHooks::class,
+            fn ($app) => new ReportCardIssuedHooks($app->tagged(ReportCardIssuedHook::TAG)),
+        );
+
         $this->app->bind(DocumentStorage::class, fn ($app) => new LaravelDocumentStorage(
             $app->make('filesystem')->disk((string) $app->make(Config::class)->get('tenancy.files_disk')),
             $app->make(CurrentTenant::class),

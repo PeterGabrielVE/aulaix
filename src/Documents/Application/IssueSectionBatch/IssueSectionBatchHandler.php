@@ -19,6 +19,7 @@ use AulaX\Documents\Application\Port\PdfRenderer;
 use AulaX\Documents\Application\Port\QrCodeGenerator;
 use AulaX\Documents\Application\Port\StudentRecordFacts;
 use AulaX\Documents\Application\ReportCardBuilder;
+use AulaX\Documents\Application\ReportCardIssuedHooks;
 use AulaX\Documents\Domain\DocumentKind;
 use AulaX\Documents\Domain\IssuedDocument;
 use AulaX\Documents\Domain\IssuedDocumentRepository;
@@ -54,6 +55,7 @@ final readonly class IssueSectionBatchHandler
         private TransactionManager $transactions,
         private Clock $clock,
         private ?AttendanceFacts $attendance = null,
+        private ReportCardIssuedHooks $issuedHooks = new ReportCardIssuedHooks([]),
     ) {
         $this->access = new DocumentAccess($permissions, $academic);
     }
@@ -172,6 +174,10 @@ final readonly class IssueSectionBatchHandler
                 }
 
                 $this->audit->record(DocumentAudit::batchIssued($command->sectionId, $kind, $periodLabel, count($preparedDocuments)));
+
+                foreach ($preparedDocuments as $document) {
+                    $this->issuedHooks->notify($document->studentId, $command->schoolYearId, $command->term, $periodLabel);
+                }
             });
         } catch (Throwable $failure) {
             foreach ($storedPaths as $path) {

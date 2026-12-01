@@ -8,6 +8,7 @@ use AulaX\AcademicCalendar\Application\CalendarAudit;
 use AulaX\AcademicCalendar\Application\CalendarLock;
 use AulaX\AcademicCalendar\Application\SchoolYearNotFound;
 use AulaX\AcademicCalendar\Application\TermClosingGuards;
+use AulaX\AcademicCalendar\Application\TermTransitionHooks;
 use AulaX\AcademicCalendar\Domain\CalendarRuleViolation;
 use AulaX\AcademicCalendar\Domain\SchoolYear;
 use AulaX\AcademicCalendar\Domain\SchoolYearId;
@@ -30,6 +31,7 @@ final readonly class CloseTermHandler
         private AuditTrail $audit,
         private TransactionManager $transactions,
         private TermClosingGuards $guards = new TermClosingGuards([]),
+        private TermTransitionHooks $transitionHooks = new TermTransitionHooks([]),
     ) {}
 
     /**
@@ -52,6 +54,7 @@ final readonly class CloseTermHandler
 
             $this->years->save($year);
             $this->audit->record(CalendarAudit::term('closed', $year, $closed, 'open', 'closed'));
+            $this->transitionHooks->notify($id->value, $year->name(), $closed->value, 'closed');
         });
     }
 

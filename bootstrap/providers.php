@@ -11,6 +11,7 @@ use AulaX\Documents\Infrastructure\DocumentsServiceProvider;
 use AulaX\Enrollment\Infrastructure\EnrollmentServiceProvider;
 use AulaX\Evaluation\Infrastructure\EvaluationServiceProvider;
 use AulaX\IdentityAccess\Infrastructure\IdentityAccessServiceProvider;
+use AulaX\Notifications\Infrastructure\NotificationsServiceProvider;
 use AulaX\Platform\Infrastructure\PlatformServiceProvider;
 use AulaX\Shared\Infrastructure\SharedServiceProvider;
 use AulaX\Students\Infrastructure\StudentsServiceProvider;
@@ -32,6 +33,7 @@ return [
     EvaluationServiceProvider::class,
     AttendanceServiceProvider::class,
     DocumentsServiceProvider::class,
+    NotificationsServiceProvider::class,
     WorkspaceServiceProvider::class,
     PlatformServiceProvider::class,
 ];

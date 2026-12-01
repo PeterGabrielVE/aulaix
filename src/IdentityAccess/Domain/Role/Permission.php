@@ -48,4 +48,10 @@ enum Permission: string
 
     /** SPEC-018 ASI-R08.1: justifying absences, correcting closed terms and reviewing alerts within scope. */
     case ManageAttendance = 'gestionar-asistencia';
+
+    /** SPEC-019 NOT-R07.1: creating and managing formal guardian summons within scope. */
+    case CreateSummons = 'crear-citaciones';
+
+    /** SPEC-019 NOT-R07.1: sending school-wide or scoped announcements to guardians/teachers. */
+    case SendAnnouncements = 'enviar-comunicados';
 }

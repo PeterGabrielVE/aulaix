@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace AulaX\Tenancy\Infrastructure;
 
 use AulaX\Tenancy\Application\CurrentTenant;
+use AulaX\Tenancy\Application\InstitutionJobMiddleware;
 use AulaX\Tenancy\Application\InstitutionStatusLock;
 use AulaX\Tenancy\Application\Port\InstitutionFiles;
 use AulaX\Tenancy\Application\Port\InstitutionPermissions;
@@ -20,6 +21,7 @@ use AulaX\Tenancy\Infrastructure\Persistence\EloquentInstitutionRepository;
 use AulaX\Tenancy\Infrastructure\Persistence\EloquentSignatureRepository;
 use AulaX\Tenancy\Infrastructure\Persistence\RowLevelSecurity;
 use AulaX\Tenancy\Infrastructure\Queue\EnsureNoTenantOnJobStart;
+use AulaX\Tenancy\Infrastructure\Queue\RunInInstitution;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Queue\Events\JobProcessing;
 use Illuminate\Support\Facades\DB;
@@ -40,6 +42,7 @@ final class TenancyServiceProvider extends ServiceProvider
         SignatureRepository::class => EloquentSignatureRepository::class,
         InstitutionPermissions::class => GateInstitutionPermissions::class,
         InstitutionStatusLock::class => DatabaseInstitutionStatusLock::class,
+        InstitutionJobMiddleware::class => RunInInstitution::class,
     ];
 
     public function register(): void

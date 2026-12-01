@@ -1,8 +1,9 @@
 ---
 spec: 019-notificaciones
 prefijo: NOT
-estado: borrador
+estado: aprobada
 fecha: 2026-11-30
+aprobada: 2026-11-30
 backlog: F2-05, F2-06
 módulo: Notifications (nuevo)
 depende-de: 005-auditoria, 007-anio-escolar (cierre/reapertura de lapso), 008-estructura-academica (secciones, docentes, grados coordinados), 009-estudiantes (representantes y cuentas vinculadas), 010-inscripcion (nómina por sección/grado/nivel), 012-documentos (emisión de boletas), 013-layout-menu (barra superior y menú), 015-rls-transaccion (cola multi-tenant RLT-R03), 018-asistencia (alertas < 75 %)

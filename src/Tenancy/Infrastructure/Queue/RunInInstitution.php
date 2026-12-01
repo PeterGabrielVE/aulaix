@@ -7,6 +7,7 @@ namespace AulaX\Tenancy\Infrastructure\Queue;
 use AulaX\Shared\Domain\InstitutionId;
 use AulaX\Tenancy\Application\InstitutionContexts;
 use AulaX\Tenancy\Application\InstitutionJob;
+use AulaX\Tenancy\Application\InstitutionJobMiddleware;
 use AulaX\Tenancy\Application\InstitutionUnavailable;
 use AulaX\Tenancy\Application\TenantActivator;
 use Closure;
@@ -19,7 +20,7 @@ use Psr\Log\LoggerInterface;
  * its own, taking the shared institution status lock and discarding the job
  * without retrying if the institution is inactive.
  */
-final readonly class RunInInstitution
+final readonly class RunInInstitution implements InstitutionJobMiddleware
 {
     public function __construct(
         private TenantActivator $activator,

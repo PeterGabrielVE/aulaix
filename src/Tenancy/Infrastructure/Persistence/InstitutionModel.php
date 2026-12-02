@@ -47,6 +47,8 @@ final class InstitutionModel extends Model
         'type',
         'dependency',
         'education_levels',
+        'ai_enabled',
+        'ai_monthly_quota',
     ];
 
     /**
@@ -59,6 +61,8 @@ final class InstitutionModel extends Model
         return [
             'status' => InstitutionStatus::class,
             'education_levels' => 'array',
+            'ai_enabled' => 'boolean',
+            'ai_monthly_quota' => 'integer',
         ];
     }
 

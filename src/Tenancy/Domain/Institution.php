@@ -28,6 +28,8 @@ final readonly class Institution
         public ?InstitutionType $type = null,
         public ?InstitutionLevels $levels = null,
         public ?InstitutionDependency $dependency = null,
+        public bool $aiEnabled = true,
+        public int $aiMonthlyQuota = 500,
     ) {}
 
     /**
@@ -44,8 +46,10 @@ final readonly class Institution
         ?InstitutionType $type = null,
         ?InstitutionLevels $levels = null,
         ?InstitutionDependency $dependency = null,
+        bool $aiEnabled = true,
+        int $aiMonthlyQuota = 500,
     ): self {
-        return new self($id, self::validName($name), $subdomain, $status, $profile, $type, $levels, $dependency);
+        return new self($id, self::validName($name), $subdomain, $status, $profile, $type, $levels, $dependency, $aiEnabled, $aiMonthlyQuota);
     }
 
     public function isActive(): bool
@@ -59,7 +63,21 @@ final readonly class Institution
      */
     public function withStatus(InstitutionStatus $status): self
     {
-        return new self($this->id, $this->name, $this->subdomain, $status, $this->profile, $this->type, $this->levels, $this->dependency);
+        return new self($this->id, $this->name, $this->subdomain, $status, $this->profile, $this->type, $this->levels, $this->dependency, $this->aiEnabled, $this->aiMonthlyQuota);
+    }
+
+    /**
+     * Platform-governed AI policy (SPEC-021 AIA-R02.1, R02.5; ADR 0018).
+     *
+     * @throws BusinessRuleViolation
+     */
+    public function withAiPolicy(bool $enabled, int $monthlyQuota): self
+    {
+        if ($monthlyQuota < 0 || $monthlyQuota > 100_000) {
+            throw BusinessRuleViolation::onField('ai_monthly_quota', 'La cuota mensual de IA debe estar entre 0 y 100 000.');
+        }
+
+        return new self($this->id, $this->name, $this->subdomain, $this->status, $this->profile, $this->type, $this->levels, $this->dependency, $enabled, $monthlyQuota);
     }
 
     /**
@@ -134,6 +152,8 @@ final readonly class Institution
             $type ?? $this->type,
             $levels ?? $this->levels,
             $dependency === false ? $this->dependency : $dependency,
+            $this->aiEnabled,
+            $this->aiMonthlyQuota,
         );
     }
 

@@ -54,4 +54,7 @@ enum Permission: string
 
     /** SPEC-019 NOT-R07.1: sending school-wide or scoped announcements to guardians/teachers. */
     case SendAnnouncements = 'enviar-comunicados';
+
+    /** SPEC-021 AIA-R07.1: accessing the AI assistant workspace and scoped drafting/analytics tools. */
+    case UseAiAssistant = 'usar-asistente-ia';
 }

@@ -8,6 +8,7 @@ use App\Http\Middleware\RequireSuperAdmin;
 use App\Http\Middleware\ResolveTenant;
 use App\Http\Middleware\ResolveTenantForVerification;
 use App\Http\Middleware\TrustConfiguredProxies;
+use AulaX\Ai\Domain\AiServiceUnavailable;
 use AulaX\IdentityAccess\Application\Auth\HandoffRejected;
 use AulaX\Shared\Domain\AuthorizationDenied;
 use AulaX\Shared\Domain\BusinessRuleViolation;
@@ -28,6 +29,7 @@ use Spatie\Permission\Middleware\RoleMiddleware;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Symfony\Component\HttpKernel\Exception\ServiceUnavailableHttpException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -105,4 +107,5 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->map(AuthorizationDenied::class, fn (AuthorizationDenied $e) => new AccessDeniedHttpException($e->getMessage(), $e));
         $exceptions->map(NotFound::class, fn (NotFound $e) => new NotFoundHttpException($e->getMessage(), $e));
         $exceptions->map(Conflict::class, fn (Conflict $e) => new ConflictHttpException($e->getMessage(), $e));
+        $exceptions->map(AiServiceUnavailable::class, fn (AiServiceUnavailable $e) => new ServiceUnavailableHttpException(null, $e->getMessage(), $e));
     })->create();

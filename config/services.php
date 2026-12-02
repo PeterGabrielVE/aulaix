@@ -50,6 +50,8 @@ return [
     'ai' => [
         'base_url' => env('AI_SERVICE_URL', 'http://ai-service:8000'),
         'timeout' => (int) env('AI_SERVICE_TIMEOUT', 5),
+        'generate_timeout' => (int) env('AI_SERVICE_GENERATE_TIMEOUT', 20),
+        'shared_secret' => env('AI_SERVICE_SHARED_SECRET'),
     ],
 
 ];

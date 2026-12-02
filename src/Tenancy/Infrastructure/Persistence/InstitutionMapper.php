@@ -33,6 +33,8 @@ final class InstitutionMapper
             $model->type === null ? null : InstitutionType::from($model->type),
             ($model->education_levels ?? []) === [] ? null : InstitutionLevels::of($model->education_levels),
             $model->dependency === null ? null : InstitutionDependency::from($model->dependency),
+            (bool) ($model->ai_enabled ?? true),
+            (int) ($model->ai_monthly_quota ?? 500),
         );
     }
 }

@@ -45,7 +45,7 @@ specs/
 ```
 
 Prefijos de IDs de requisitos por spec: `FND` (000), `TEN` (001), `IAM`
-(002), `CAT` (003), `IDG` (004), `AUD` (005), `INS` (006), `CAL` (007), `EAC` (008), `EST` (009), `MAT` (010), `EVA` (011), `DOC` (012), `NAV` (013), `PLT` (014), `RLT` (015), `RVP` (016), `RSP` (017), `ASI` (018), `NOT` (019), `POR` (020).
+(002), `CAT` (003), `IDG` (004), `AUD` (005), `INS` (006), `CAL` (007), `EAC` (008), `EST` (009), `MAT` (010), `EVA` (011), `DOC` (012), `NAV` (013), `PLT` (014), `RLT` (015), `RVP` (016), `RSP` (017), `ASI` (018), `NOT` (019), `POR` (020), `AIA` (021).
 
 ## Índice
 
@@ -72,6 +72,7 @@ Prefijos de IDs de requisitos por spec: `FND` (000), `TEN` (001), `IAM`
 | [018 Asistencia de estudiantes](018-asistencia/) | `Attendance` (nuevo) | implementada | implementada | implementada |
 | [019 Notificaciones internas, correo y citaciones](019-notificaciones/) | `Notifications` (nuevo) | implementada | implementada | implementada |
 | [020 Portal del Representante](020-portal-representante/) | `GuardianPortal` (nuevo, ADR 0009) | implementada | implementada | implementada |
+| [021 Plataforma de IA, seudonimización, cuotas y asistentes docentes](021-ia-asistentes/) | `Ai` | aprobada | aprobada | borrador |
 
 ¹ Los requisitos de 001–003 documentan el comportamiento que **ya existe**
 (Fase 1, F1-01 a F1-07), extraído del código y de los tests actuales. Los
@@ -116,3 +117,4 @@ Las specs siguientes de la Fase 1 y sus bloqueos están en [roadmap.md](roadmap.
 | [0015](adr/0015-documentos-pdf-inmutables-y-verificacion-qr.md) | Generación de PDF, almacenamiento inmutable y verificación QR de documentos del plantel | aceptada |
 | [0016](adr/0016-sesiones-de-asistencia-y-resumenes-cqrs.md) | Sesiones de asistencia como agregado, unicidad parcial por nivel y resúmenes CQRS ligeros | aceptada |
 | [0017](adr/0017-notificaciones-por-extension-y-correo-en-cola.md) | Disparadores por puntos de extensión, bandeja en bloque con enfriamiento indexado y correo asíncrono multi-tenant | aceptada |
+| [0018](adr/0018-seudonimizacion-ia-cuotas-y-servicio-desacoplado.md) | Seudonimización efímera tipada en el borde de `Ai`, política de cuota en `Tenancy` con consumo RLS y microservicio `ai-service` intercambiable | aceptada |

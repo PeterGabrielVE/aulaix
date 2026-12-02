@@ -155,4 +155,67 @@ final readonly class StudentAttendancePortalQuery
 
         return $flags;
     }
+
+    /**
+     * Anonymous aggregate attendance risk counts for a section (SPEC-021 F2-14,
+     * AIA-R06.1). Never returns student names or IDs.
+     *
+     * @param  list<int>  $studentIds
+     * @return array{sessions: int, atRiskCount: int}
+     */
+    public function sectionRiskStats(int $schoolYearId, array $studentIds, string $level, ?int $term = null): array
+    {
+        $ids = array_values(array_unique(array_filter($studentIds, fn (int $id) => $id > 0)));
+
+        if ($ids === []) {
+            return ['sessions' => 0, 'atRiskCount' => 0];
+        }
+
+        $byTerm = $this->directory->summariesByTermForStudents($schoolYearId, $ids);
+        $bySubject = $level === 'media_general'
+            ? $this->directory->summariesBySubjectForStudents($schoolYearId, $ids, $term)
+            : [];
+
+        $maxSessions = 0;
+        $atRiskCount = 0;
+
+        foreach ($ids as $studentId) {
+            $isRisk = false;
+
+            if ($term !== null) {
+                $summary = $byTerm[$studentId][$term] ?? AttendanceSummary::empty();
+                $maxSessions = max($maxSessions, $summary->totalSessions);
+
+                if ($summary->isAtRisk()) {
+                    $isRisk = true;
+                }
+            } else {
+                $annual = AttendanceSummary::empty();
+
+                foreach ($byTerm[$studentId] ?? [] as $summary) {
+                    if ($summary->isAtRisk()) {
+                        $isRisk = true;
+                    }
+                    $annual = $annual->add($summary);
+                }
+                $maxSessions = max($maxSessions, $annual->totalSessions);
+
+                if ($annual->isAtRisk()) {
+                    $isRisk = true;
+                }
+            }
+
+            foreach ($bySubject[$studentId] ?? [] as $subjectSummary) {
+                if ($subjectSummary->isAtRisk()) {
+                    $isRisk = true;
+                }
+            }
+
+            if ($isRisk) {
+                $atRiskCount++;
+            }
+        }
+
+        return ['sessions' => $maxSessions, 'atRiskCount' => $atRiskCount];
+    }
 }

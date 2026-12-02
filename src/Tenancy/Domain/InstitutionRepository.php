@@ -39,6 +39,11 @@ interface InstitutionRepository
     public function saveStatus(Institution $institution): void;
 
     /**
+     * The platform-governed AI enablement and monthly quota (SPEC-021 AIA-R02.5).
+     */
+    public function saveAiPolicy(Institution $institution): void;
+
+    /**
      * Whether another institution than the given one has this DEA code
      * (TEN-R01.2, INS-R01.3).
      */

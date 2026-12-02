@@ -58,6 +58,11 @@ final class InMemoryInstitutionRepository implements InstitutionRepository
         $this->institutions[$institution->id->value] = $institution;
     }
 
+    public function saveAiPolicy(Institution $institution): void
+    {
+        $this->institutions[$institution->id->value] = $institution;
+    }
+
     public function save(Institution $institution): void
     {
         if ($this->failOnSave !== null) {

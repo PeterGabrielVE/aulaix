@@ -53,5 +53,10 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('announcements-send', fn (Request $request) => Limit::perMinute(10)->by(
             'announcements-send:'.$this->app->make(CurrentTenant::class)->institutionId()?->value.'|'.$request->user()?->id,
         ));
+
+        // SPEC-020 POR-R07.5 (S-06): private PDF download rate limit per institution and guardian account.
+        RateLimiter::for('portal-downloads', fn (Request $request) => Limit::perMinute(30)->by(
+            'portal-downloads:'.$this->app->make(CurrentTenant::class)->institutionId()?->value.'|'.$request->user()?->id,
+        ));
     }
 }

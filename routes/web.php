@@ -240,10 +240,14 @@ Route::domain('{tenant}.'.config('app.domain'))->middleware('tenant')->group(fun
         // Entry point after login: forwards to the user's role home.
         Route::get('/dashboard', [HomeController::class, 'redirect'])->name('dashboard');
 
-        // SPEC-009 EST-R08: a guardian's own students, by its account's link (no permission needed).
+        // SPEC-009 EST-R08 & SPEC-020: a guardian's own students, portal views and private PDF downloads (no permission needed).
         Route::get('/mis-representados', [GuardianPortalController::class, 'index'])->name('my-students.index');
         Route::get('/mis-representados/{student}', [GuardianPortalController::class, 'show'])
             ->whereNumber('student')->name('my-students.show');
+        Route::get('/mis-representados/{student}/documentos/{document}/descargar', [GuardianPortalController::class, 'downloadDocument'])
+            ->whereNumber(['student', 'document'])
+            ->middleware('throttle:portal-downloads')
+            ->name('my-students.documents.download');
         Route::post('/mis-representados/correcciones', [CorrectionController::class, 'store'])
             ->middleware('throttle:10,1')->name('corrections.store');
 

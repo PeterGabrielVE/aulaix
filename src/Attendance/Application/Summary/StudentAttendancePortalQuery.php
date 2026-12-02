@@ -52,7 +52,7 @@ final readonly class StudentAttendancePortalQuery
         }
 
         $bySubject = [];
-        $subjectIds = [];
+        $names = [];
 
         if ($level === 'media_general') {
             $rawSubjects = $this->directory->summariesBySubjectForStudents($schoolYearId, [$studentId])[$studentId] ?? [];
@@ -80,11 +80,11 @@ final readonly class StudentAttendancePortalQuery
         ));
         $incidentRecords = array_slice($incidentRecords, 0, self::MAX_RECENT_INCIDENTS);
 
-        $incidentSubjectIds = array_values(array_unique(array_filter(
+        $missingIncidentSubjectIds = array_values(array_unique(array_filter(
             array_map(fn (array $row) => $row['subjectId'], $incidentRecords),
-            fn (?int $id) => $id !== null,
+            fn (?int $id) => $id !== null && ! isset($names[$id]),
         )));
-        $incidentSubjectNames = $incidentSubjectIds !== [] ? $this->subjects->namesByIds($incidentSubjectIds) : [];
+        $incidentSubjectNames = $names + ($missingIncidentSubjectIds !== [] ? $this->subjects->namesByIds($missingIncidentSubjectIds) : []);
 
         $recentIncidents = array_map(function (array $row) use ($incidentSubjectNames): array {
             $status = AttendanceStatus::from($row['status']);

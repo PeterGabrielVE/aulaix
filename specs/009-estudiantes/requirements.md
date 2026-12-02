@@ -297,6 +297,8 @@ y pedir que corrijan un dato, sin depender de ir al plantel.
   sistema deberá darle ese rol y registrarlo en la bitácora. *(Añadido por
   SPEC-013, 2026-10-23.)*
 
+*Enmienda 2026-12-02 (SPEC-020, `POR-R01` – `POR-R07`, ADR 0009): el portal «Mis representados» se amplía a través del módulo compuesto `GuardianPortal` con seguimiento académico por nivel, asistencia, descarga de documentos oficiales vigentes y citaciones, conservando intactas la autorización por vínculo (`EST-R08.2`), la ausencia de oráculo ante terceros (`EST-R08.3`) y la exclusión absoluta de datos de salud.*
+
 ### EST-R09 — Permisos
 
 - **EST-R09.1** — El sistema deberá permitir registrar, editar, retirar,

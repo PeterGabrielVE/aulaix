@@ -1,7 +1,7 @@
 ---
 spec: 020-portal-representante
 prefijo: POR
-estado: aprobada
+estado: implementada
 fecha: 2026-12-02
 aprobada: 2026-12-02
 backlog: F2-07
@@ -300,36 +300,36 @@ confirmadas el 2026-12-02.
 
 | Criterio | Test(s) |
 |----------|---------|
-| POR-R01.1 | |
-| POR-R01.2 | |
-| POR-R01.3 | |
-| POR-R01.4 | |
-| POR-R01.5 | |
-| POR-R02.1 | |
-| POR-R02.2 | |
-| POR-R02.3 | |
-| POR-R02.4 | |
-| POR-R02.5 | |
-| POR-R02.6 | |
-| POR-R03.1 | |
-| POR-R03.2 | |
-| POR-R03.3 | |
-| POR-R03.4 | |
-| POR-R04.1 | |
-| POR-R04.2 | |
-| POR-R04.3 | |
-| POR-R04.4 | |
-| POR-R05.1 | |
-| POR-R05.2 | |
-| POR-R06.1 | |
-| POR-R06.2 | |
-| POR-R06.3 | |
-| POR-R07.1 | |
-| POR-R07.2 | |
-| POR-R07.3 | |
-| POR-R07.4 | |
-| POR-R07.5 | |
-| POR-NF01 | |
-| POR-NF02 | |
-| POR-NF03 | |
-| POR-NF04 | |
+| POR-R01.1 | `tests/Unit/GuardianPortal/Application/GuardianPortalUseCasesTest.php` › «composes represented student cards, full multi-level portal view and ownership-checked PDF downloads»; `tests/Feature/GuardianPortal/GuardianPortalHttpTest.php` › «runs end-to-end guardian portal across all levels, school years, attendance, PDF downloads, summons and home block» |
+| POR-R01.2 | `tests/Unit/GuardianPortal/Domain/AcademicYearSelectorTest.php` › «orders enrolled years newest first, defaults to active year and handles retired or unenrolled students»; `tests/Feature/GuardianPortal/GuardianPortalHttpTest.php` › «runs end-to-end guardian portal across all levels, school years, attendance, PDF downloads, summons and home block» |
+| POR-R01.3 | `tests/Unit/GuardianPortal/Domain/AcademicYearSelectorTest.php` › «orders enrolled years newest first, defaults to active year and handles retired or unenrolled students»; `tests/Unit/GuardianPortal/Application/GuardianPortalUseCasesTest.php` › «composes represented student cards, full multi-level portal view and ownership-checked PDF downloads»; `tests/Feature/GuardianPortal/GuardianPortalHttpTest.php` › «runs end-to-end guardian portal across all levels, school years, attendance, PDF downloads, summons and home block» |
+| POR-R01.4 | `tests/Unit/GuardianPortal/Domain/AcademicYearSelectorTest.php` › «orders enrolled years newest first, defaults to active year and handles retired or unenrolled students»; `tests/Unit/GuardianPortal/Application/GuardianPortalUseCasesTest.php` › «composes represented student cards, full multi-level portal view and ownership-checked PDF downloads»; `tests/Feature/GuardianPortal/GuardianPortalHttpTest.php` › «runs end-to-end guardian portal across all levels, school years, attendance, PDF downloads, summons and home block» |
+| POR-R01.5 | `tests/Unit/GuardianPortal/Domain/AcademicYearSelectorTest.php` › «orders enrolled years newest first, defaults to active year and handles retired or unenrolled students»; `tests/Feature/Students/GuardianPortalTest.php` › «a guardian sees the basic record of its student, without health data» |
+| POR-R02.1 | `tests/Feature/GuardianPortal/Infrastructure/PortalSourceQueriesTest.php` › «reads academic progress across all levels, attendance risk, valid-only documents and student summons without N+1»; `tests/Feature/GuardianPortal/GuardianPortalHttpTest.php` › «runs end-to-end guardian portal across all levels, school years, attendance, PDF downloads, summons and home block» |
+| POR-R02.2 | `tests/Feature/GuardianPortal/Infrastructure/PortalSourceQueriesTest.php` › «reads academic progress across all levels, attendance risk, valid-only documents and student summons without N+1»; `tests/Feature/GuardianPortal/GuardianPortalHttpTest.php` › «runs end-to-end guardian portal across all levels, school years, attendance, PDF downloads, summons and home block» |
+| POR-R02.3 | `tests/Feature/GuardianPortal/Infrastructure/PortalSourceQueriesTest.php` › «reads academic progress across all levels, attendance risk, valid-only documents and student summons without N+1»; `tests/Feature/GuardianPortal/GuardianPortalHttpTest.php` › «runs end-to-end guardian portal across all levels, school years, attendance, PDF downloads, summons and home block» |
+| POR-R02.4 | `tests/Unit/GuardianPortal/Domain/AcademicProgressPolicyTest.php` › «marks open terms as in-progress, hides provisional annual finals and avoids false zeros»; `tests/Unit/GuardianPortal/Application/GuardianPortalUseCasesTest.php` › «composes represented student cards, full multi-level portal view and ownership-checked PDF downloads»; `tests/Feature/GuardianPortal/GuardianPortalHttpTest.php` › «runs end-to-end guardian portal across all levels, school years, attendance, PDF downloads, summons and home block» |
+| POR-R02.5 | `tests/Feature/GuardianPortal/Infrastructure/PortalSourceQueriesTest.php` › «reads academic progress across all levels, attendance risk, valid-only documents and student summons without N+1»; `tests/Unit/Evaluation/Application/StudentPendingsTest.php` › «shows each pending subject of the student with how it stands and its final grade after revision» |
+| POR-R02.6 | `tests/Unit/GuardianPortal/Domain/AcademicProgressPolicyTest.php` › «marks open terms as in-progress, hides provisional annual finals and avoids false zeros» |
+| POR-R03.1 | `tests/Feature/GuardianPortal/Infrastructure/PortalSourceQueriesTest.php` › «reads academic progress across all levels, attendance risk, valid-only documents and student summons without N+1»; `tests/Feature/GuardianPortal/GuardianPortalHttpTest.php` › «runs end-to-end guardian portal across all levels, school years, attendance, PDF downloads, summons and home block» |
+| POR-R03.2 | `tests/Feature/GuardianPortal/Infrastructure/PortalSourceQueriesTest.php` › «reads academic progress across all levels, attendance risk, valid-only documents and student summons without N+1»; `tests/Feature/GuardianPortal/GuardianPortalHttpTest.php` › «runs end-to-end guardian portal across all levels, school years, attendance, PDF downloads, summons and home block» |
+| POR-R03.3 | `tests/Feature/GuardianPortal/Infrastructure/PortalSourceQueriesTest.php` › «reads academic progress across all levels, attendance risk, valid-only documents and student summons without N+1»; `tests/Feature/GuardianPortal/GuardianPortalHttpTest.php` › «runs end-to-end guardian portal across all levels, school years, attendance, PDF downloads, summons and home block» |
+| POR-R03.4 | `tests/Feature/GuardianPortal/Infrastructure/PortalSourceQueriesTest.php` › «reads academic progress across all levels, attendance risk, valid-only documents and student summons without N+1»; `tests/Feature/GuardianPortal/GuardianPortalHttpTest.php` › «runs end-to-end guardian portal across all levels, school years, attendance, PDF downloads, summons and home block» |
+| POR-R04.1 | `tests/Feature/GuardianPortal/Infrastructure/PortalSourceQueriesTest.php` › «reads academic progress across all levels, attendance risk, valid-only documents and student summons without N+1»; `tests/Feature/GuardianPortal/GuardianPortalHttpTest.php` › «runs end-to-end guardian portal across all levels, school years, attendance, PDF downloads, summons and home block» |
+| POR-R04.2 | `tests/Feature/GuardianPortal/Infrastructure/PortalSourceQueriesTest.php` › «reads academic progress across all levels, attendance risk, valid-only documents and student summons without N+1»; `tests/Feature/GuardianPortal/GuardianPortalSecurityTest.php` › «blocks IDOR, voided or expired documents, medical data leaks, download abuse and inactive institutions» |
+| POR-R04.3 | `tests/Feature/GuardianPortal/GuardianPortalHttpTest.php` › «runs end-to-end guardian portal across all levels, school years, attendance, PDF downloads, summons and home block» |
+| POR-R04.4 | `tests/Unit/GuardianPortal/Application/GuardianPortalUseCasesTest.php` › «composes represented student cards, full multi-level portal view and ownership-checked PDF downloads»; `tests/Feature/GuardianPortal/GuardianPortalSecurityTest.php` › «blocks IDOR, voided or expired documents, medical data leaks, download abuse and inactive institutions» |
+| POR-R05.1 | `tests/Feature/GuardianPortal/Infrastructure/PortalSourceQueriesTest.php` › «reads academic progress across all levels, attendance risk, valid-only documents and student summons without N+1»; `tests/Feature/GuardianPortal/GuardianPortalHttpTest.php` › «runs end-to-end guardian portal across all levels, school years, attendance, PDF downloads, summons and home block» |
+| POR-R05.2 | `tests/Feature/Students/GuardianPortalTest.php` › «a guardian sees the basic record of its student, without health data»; `tests/Feature/GuardianPortal/GuardianPortalSecurityTest.php` › «blocks IDOR, voided or expired documents, medical data leaks, download abuse and inactive institutions» |
+| POR-R06.1 | `tests/Feature/Workspace/Infrastructure/HomeSourcesTest.php` › «gives a guardian its students and corrections waiting, or nothing before any link»; `tests/Feature/GuardianPortal/GuardianPortalHttpTest.php` › «runs end-to-end guardian portal across all levels, school years, attendance, PDF downloads, summons and home block» |
+| POR-R06.2 | `tests/Unit/GuardianPortal/Application/GuardianPortalUseCasesTest.php` › «composes represented student cards, full multi-level portal view and ownership-checked PDF downloads»; `tests/Feature/GuardianPortal/GuardianPortalHttpTest.php` › «runs end-to-end guardian portal across all levels, school years, attendance, PDF downloads, summons and home block» |
+| POR-R06.3 | `tests/Feature/Workspace/Infrastructure/HomeSourcesTest.php` › «gives a guardian its students and corrections waiting, or nothing before any link»; `tests/Unit/Workspace/Domain/HomePlanTest.php` › «gives the Guardian its block even before any student is linked» |
+| POR-R07.1 | `tests/Feature/GuardianPortal/GuardianPortalHttpTest.php` › «runs end-to-end guardian portal across all levels, school years, attendance, PDF downloads, summons and home block»; `tests/Feature/GuardianPortal/GuardianPortalSecurityTest.php` › «blocks IDOR, voided or expired documents, medical data leaks, download abuse and inactive institutions» |
+| POR-R07.2 | `tests/Unit/GuardianPortal/Application/GuardianPortalUseCasesTest.php` › «composes represented student cards, full multi-level portal view and ownership-checked PDF downloads»; `tests/Feature/GuardianPortal/GuardianPortalSecurityTest.php` › «blocks IDOR, voided or expired documents, medical data leaks, download abuse and inactive institutions» |
+| POR-R07.3 | `tests/Feature/Workspace/HomeVisibilityTest.php` › «a Guardian sees its students by name and link, never their health data»; `tests/Feature/GuardianPortal/GuardianPortalSecurityTest.php` › «blocks IDOR, voided or expired documents, medical data leaks, download abuse and inactive institutions» |
+| POR-R07.4 | `tests/Isolation/GuardianPortalIsolationTest.php` › «isolates guardian portal views and document downloads across institutions under PostgreSQL and PgBouncer» |
+| POR-R07.5 | `tests/Feature/GuardianPortal/GuardianPortalSecurityTest.php` › «blocks IDOR, voided or expired documents, medical data leaks, download abuse and inactive institutions» |
+| POR-NF01 | `tests/Feature/GuardianPortal/GuardianPortalSecurityTest.php` › «blocks IDOR, voided or expired documents, medical data leaks, download abuse and inactive institutions» |
+| POR-NF02 | `tests/Feature/GuardianPortal/GuardianPortalPerformanceTest.php` › «loads full 12-subject media general student portal within 300ms and bounded SQL queries» |
+| POR-NF03 | `tests/Architecture/LayersTest.php` › «GuardianPortal has no tables nor writes of its own»; `tests/Architecture/LayersTest.php` › «the modules GuardianPortal composes never depend on it» |
+| POR-NF04 | `tests/Browser/GuardianPortalTest.php` › «renders guardian home, represented list and student portal without axe accessibility violations at desktop and 360px» |

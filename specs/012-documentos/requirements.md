@@ -412,6 +412,13 @@ evitar emisiones indebidas.
   `ReportCardIssuedHook` para avisar a los representantes cuando se emite una
   boleta (sin adjuntar el PDF ni exponer notas) sin que `Documents` dependa de
   `Notifications`.
+- **Enmienda 2026-12-02 (SPEC-020, `POR-R04.1` – `POR-R04.4`, ADR 0009):**
+  `Documents\Application\Portal` expone `StudentValidDocumentsQuery` y
+  `DownloadValidStudentDocumentQuery` para que el portal del representante
+  liste y entregue únicamente documentos **vigentes** (no anulados ni vencidos)
+  ya emitidos por el plantel, sin permitir emitir ni anular documentos desde el
+  portal y devolviendo `DocumentNotFound` de forma homogénea ante documentos
+  ajenos, anulados o vencidos.
 
 ## Fuera de alcance y preguntas abiertas
 

@@ -1,6 +1,6 @@
 ---
 spec: 020-portal-representante
-estado: implementando
+estado: implementada
 fecha: 2026-12-02
 aprobada: 2026-12-02
 diseño: design.md
@@ -92,7 +92,7 @@ Reglas:
 
 ## PR B — HTTP, UI Inertia, accesibilidad, aislamiento RLS, rendimiento y cierre
 
-- [ ] **T-05** — Adaptador HTTP, ruta de descarga PDF, rate limiting y pruebas
+- [x] **T-05** — Adaptador HTTP, ruta de descarga PDF, rate limiting y pruebas
   de seguridad:
   - actualizar `GuardianPortalController` (`index`, `show`, `downloadDocument`)
     invocando únicamente casos de uso de `GuardianPortal\Application`;
@@ -110,7 +110,7 @@ Reglas:
     - `tests/Feature/GuardianPortal/GuardianPortalSecurityTest.php` › «blocks IDOR, voided or expired documents, medical data leaks, download abuse and inactive institutions»
   - Hecho cuando: flujos HTTP y controles de seguridad pasan en verde.
 
-- [ ] **T-06** — Pantallas Inertia enriquecidas y prueba de accesibilidad
+- [x] **T-06** — Pantallas Inertia enriquecidas y prueba de accesibilidad
   (`axe-core`):
   - `resources/js/Pages/MyStudents/Index.vue` (tarjetas enriquecidas con grado,
     sección, alerta de asistencia `< 75 %`, citaciones pendientes y
@@ -129,7 +129,7 @@ Reglas:
   - Hecho cuando: `npm run build` compila limpio y las pantallas pasan
     `axe-core` en escritorio y móvil 360 px sin desbordamiento horizontal.
 
-- [ ] **T-07** — Aislamiento RLS multi-plantel (PostgreSQL + PgBouncer) y
+- [x] **T-07** — Aislamiento RLS multi-plantel (PostgreSQL + PgBouncer) y
   presupuesto de rendimiento:
   - `tests/Isolation/GuardianPortalIsolationTest.php`: cuenta representante con
     representados en dos planteles distintos bajo PostgreSQL directo y
@@ -146,7 +146,7 @@ Reglas:
   - Hecho cuando: aislamiento pasa en Postgres y PgBouncer y el presupuesto de
     rendimiento pasa holgadamente.
 
-- [ ] **T-08** — Cierre documental, trazabilidad 33/33 y `/security-review`
+- [x] **T-08** — Cierre documental, trazabilidad 33/33 y `/security-review`
   (`S-12`):
   - actualizar enmiendas cruzadas en `specs/009-estudiantes/requirements.md`,
     `specs/012-documentos/requirements.md` y
@@ -167,11 +167,11 @@ Reglas:
 
 ## Verificación final
 
-- [ ] Suite de `GuardianPortal`, `Workspace`, `Students`, `Evaluation`, `Attendance`, `Documents` y `Notifications` en verde.
-- [ ] Suite `--group=rls` en verde en PostgreSQL directo y bajo PgBouncer (`phpunit.pgbouncer.xml`).
-- [ ] Suite `--group=perf` en verde (`GuardianPortalPerformanceTest`).
-- [ ] `tests/Architecture/SpecsTest.php` y `tests/Architecture/LayersTest.php` en verde.
-- [ ] `vendor/bin/pint --format agent` sin cambios pendientes y `npm run build` en verde.
-- [ ] Matriz de trazabilidad completa (33/33 criterios).
-- [ ] `/security-review` ejecutado y sin hallazgos críticos/altos/medios abiertos (S-12).
-- [ ] `estado: implementada` actualizado en `requirements.md`, `design.md`, `tasks.md`, `specs/README.md` y `specs/roadmap.md`.
+- [x] Suite de `GuardianPortal`, `Workspace`, `Students`, `Evaluation`, `Attendance`, `Documents` y `Notifications` en verde.
+- [x] Suite `--group=rls` en verde en PostgreSQL directo y bajo PgBouncer (`phpunit.pgbouncer.xml`).
+- [x] Suite `--group=perf` en verde (`GuardianPortalPerformanceTest`).
+- [x] `tests/Architecture/SpecsTest.php` y `tests/Architecture/LayersTest.php` en verde.
+- [x] `vendor/bin/pint --format agent` sin cambios pendientes y `npm run build` en verde.
+- [x] Matriz de trazabilidad completa (33/33 criterios).
+- [x] `/security-review` ejecutado y sin hallazgos críticos/altos/medios abiertos (S-12).
+- [x] `estado: implementada` actualizado en `requirements.md`, `design.md`, `tasks.md`, `specs/README.md` y `specs/roadmap.md`.

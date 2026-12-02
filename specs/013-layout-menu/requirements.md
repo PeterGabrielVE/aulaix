@@ -316,6 +316,8 @@ estado de lo que he pedido al plantel.
 - **NAV-R08.3** — Mientras el representante no tiene representados en el
   plantel, el sistema deberá indicarlo en el bloque en lugar de la lista.
 
+*Enmienda 2026-12-02 (SPEC-020, `POR-R06.1` – `POR-R06.3`, ADR 0009): el bloque «Mis representados» del inicio del Representante se enriquece de forma aditiva a través de `GuardianPortal\Application\ListRepresentedStudentsQuery` con la ubicación académica vigente, alerta de asistencia `< 75 %`, citaciones pendientes (con acceso directo a `/citaciones`) y conteo de documentos vigentes disponibles, preservando el estado vacío (`NAV-R08.3`) y la ausencia total de datos de salud (`NAV-R10.3`).*
+
 ### NAV-R09 — Inicio del Estudiante
 
 **Historia:** Como Estudiante, quiero saber qué puedo hacer en AulaX.

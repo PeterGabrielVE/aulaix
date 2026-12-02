@@ -42,8 +42,18 @@ test('gives a guardian its students and corrections waiting, or nothing before a
 
     $students = app(StudentSource::class);
 
-    expect($students->representedBy($parent->id))->toBe(['students' => [['id' => $ana, 'name' => 'Pérez, Ana']], 'pendingCorrections' => 1])
-        ->and($students->representedBy($unlinked->id))->toBe(['students' => [], 'pendingCorrections' => 0]);
+    expect($students->representedBy($parent->id))->toBe([
+        'students' => [[
+            'id' => $ana,
+            'name' => 'Pérez, Ana',
+            'sectionLabel' => null,
+            'attendanceAtRisk' => false,
+            'pendingSummonsCount' => 0,
+            'validDocumentsCount' => 0,
+        ]],
+        'pendingCorrections' => 1,
+        'pendingSummons' => 0,
+    ])->and($students->representedBy($unlinked->id))->toBe(['students' => [], 'pendingCorrections' => 0, 'pendingSummons' => 0]);
 });
 
 test('counts the active members by role and the invitations, valid or expired', function () {

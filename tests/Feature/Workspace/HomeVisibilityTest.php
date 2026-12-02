@@ -78,7 +78,16 @@ test('a Guardian sees its students by name and link, never their health data', f
 
     $home = homeProps($parent, '/guardian');
 
-    expect($home['myStudents']['students'])->toBe([['id' => $ana, 'name' => 'Pérez, Ana', 'href' => tenantUrl($this->institution, "/mis-representados/{$ana}")]])
+    expect($home['myStudents']['students'])->toBe([[
+        'id' => $ana,
+        'name' => 'Pérez, Ana',
+        'sectionLabel' => null,
+        'attendanceAtRisk' => false,
+        'pendingSummonsCount' => 0,
+        'validDocumentsCount' => 0,
+        'href' => tenantUrl($this->institution, "/mis-representados/{$ana}"),
+    ]])
+        ->and($home['myStudents']['pendingSummons'])->toBe(0)
         ->and(json_encode($home))->not->toContain('Penicilina')->not->toContain('Otro');
 });
 

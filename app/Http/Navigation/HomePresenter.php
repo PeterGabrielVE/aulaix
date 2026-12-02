@@ -37,6 +37,7 @@ final class HomePresenter
             'myStudents' => $home->myStudents === null ? null : [
                 'students' => array_map(fn (array $student) => $student + ['href' => route('my-students.show', $student['id'])], $home->myStudents['students']),
                 'pendingCorrections' => $home->myStudents['pendingCorrections'],
+                'pendingSummons' => $home->myStudents['pendingSummons'],
             ],
             'recentActivity' => $home->recentActivity === null ? null : array_map(fn (array $entry) => [
                 'occurredAt' => (new DateTimeImmutable($entry['occurredAt']))->setTimezone(new DateTimeZone(self::TIMEZONE))->format('d/m/Y H:i'),

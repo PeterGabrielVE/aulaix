@@ -24,6 +24,7 @@ siendo la fuente de prioridades; este documento, la de dependencias técnicas.
 | `Ai` | Puerto de IA, seudonimización, cuotas, casos de uso de IA | IA base / docente / analítica (F2-08 – F2-14, F3-02 – F3-08) |
 | `Billing` | Conceptos de cobro, pagos, conciliación, morosidad | Pagos (F2-15 – F2-18, F3-01 – F3-03) |
 | `Workspace` | Layout, menú e inicio por rol (vista compuesta, sin tablas: ADR 0009) | F1-11, F1-12 |
+| `GuardianPortal` | Portal del Representante: seguimiento académico, asistencia, documentos y citaciones (vista compuesta, sin tablas: ADR 0009) | F2-07 |
 | `Reporting` | Reportes y tableros (solo lectura, CQRS) | F3-09, F3-10, F8-01, F8-02 |
 | `Platform` | Operadores de plataforma, superadministración, planes y suscripciones | SaaS (F4-05, F4-06) |
 
@@ -64,6 +65,7 @@ reglas de composición viven en su dominio; no tienen tablas ni escrituras.
 |------|---------|--------|------------|--------|
 | 018 Asistencia de estudiantes | F2-03, F2-04 | `Attendance` (nuevo) | 005, 007, 008, 009, 010, 012, 013 | **implementada** (PR A, B y C; ADR 0016 aceptada): pase de lista diario (Inicial/Primaria) y por materia (Media General), 4 estados, justificaciones individuales y por rango, protección auditada de lapsos cerrados, alertas de riesgo < 75 % (LOE), historial en ficha, bloque en boletas (SPEC-012), RLS en Postgres + PgBouncer y `/security-review` cerrado |
 | 019 Notificaciones internas, correo y citaciones | F2-05, F2-06 | `Notifications` (nuevo) | 005, 007, 008, 009, 010, 012, 013, 015, 018 | **implementada** (PR A, B y C; ADR 0017 aceptada): bandeja interna con contador en barra superior, preferencias y correo asíncrono multi-tenant (`InstitutionJob` + `RunInInstitution` + `afterCommit()`), disparadores desacoplados (`TermTransitionHook`, `AttendanceRecordedHook` con enfriamiento de 7 días, `ReportCardIssuedHook` sin PDF ni notas), ciclo completo de citaciones (`F2-06`), comunicados inmutables deduplicados (`F2-05`), RLS en Postgres + PgBouncer y `/security-review` cerrado |
+| 020 Portal del Representante | F2-07 | `GuardianPortal` (nuevo, ADR 0009) | 007, 008, 009, 010, 011, 012, 013, 015, 016, 018, 019 | **borrador** (tareas; diseño aprobado) |
 
 ## 014 — Superadministración de plataforma
 

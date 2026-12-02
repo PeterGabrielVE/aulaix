@@ -17,7 +17,18 @@ interface StudentSource
     public function pendingRequests(): array;
 
     /**
-     * @return array{students: list<array{id: int, name: string}>, pendingCorrections: int}
+     * @return array{
+     *     students: list<array{
+     *         id: int,
+     *         name: string,
+     *         sectionLabel: ?string,
+     *         attendanceAtRisk: bool,
+     *         pendingSummonsCount: int,
+     *         validDocumentsCount: int
+     *     }>,
+     *     pendingCorrections: int,
+     *     pendingSummons: int
+     * }
      */
     public function representedBy(int $accountId): array;
 }

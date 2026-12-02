@@ -10,6 +10,7 @@ use AulaX\Catalogs\Infrastructure\CatalogsServiceProvider;
 use AulaX\Documents\Infrastructure\DocumentsServiceProvider;
 use AulaX\Enrollment\Infrastructure\EnrollmentServiceProvider;
 use AulaX\Evaluation\Infrastructure\EvaluationServiceProvider;
+use AulaX\GuardianPortal\Infrastructure\GuardianPortalServiceProvider;
 use AulaX\IdentityAccess\Infrastructure\IdentityAccessServiceProvider;
 use AulaX\Notifications\Infrastructure\NotificationsServiceProvider;
 use AulaX\Platform\Infrastructure\PlatformServiceProvider;
@@ -34,6 +35,7 @@ return [
     AttendanceServiceProvider::class,
     DocumentsServiceProvider::class,
     NotificationsServiceProvider::class,
+    GuardianPortalServiceProvider::class,
     WorkspaceServiceProvider::class,
     PlatformServiceProvider::class,
 ];

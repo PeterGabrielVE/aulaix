@@ -93,6 +93,32 @@ final class EloquentDocumentHistoryDirectory implements DocumentHistoryDirectory
         return array_map(fn (object $row) => $this->toView($row, $now), $rows->all());
     }
 
+    public function validCountsForStudents(array $studentIds, ?int $schoolYearId, DateTimeImmutable $now): array
+    {
+        $ids = array_values(array_unique(array_filter($studentIds, fn (int $id) => $id > 0)));
+
+        if ($ids === []) {
+            return [];
+        }
+
+        $nowSql = $now->format('Y-m-d H:i:s');
+        $query = DB::table('issued_documents')
+            ->whereIn('student_id', $ids)
+            ->whereNull('voided_at')
+            ->where(fn (Builder $sub) => $sub->whereNull('expires_at')->orWhere('expires_at', '>=', $nowSql));
+
+        if ($schoolYearId !== null) {
+            $query->where(fn (Builder $sub) => $sub->where('school_year_id', $schoolYearId)->orWhereNull('school_year_id'));
+        }
+
+        return $query
+            ->groupBy('student_id')
+            ->selectRaw('student_id, count(*) as total')
+            ->pluck('total', 'student_id')
+            ->map(fn (mixed $total) => (int) $total)
+            ->all();
+    }
+
     /**
      * @param  ?list<string>  $allowedGrades
      */

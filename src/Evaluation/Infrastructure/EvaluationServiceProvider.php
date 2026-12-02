@@ -19,6 +19,7 @@ use AulaX\Evaluation\Application\PendingGroups\PendingMembers;
 use AulaX\Evaluation\Application\Port\CalendarFacts;
 use AulaX\Evaluation\Application\Port\EnrollmentFacts;
 use AulaX\Evaluation\Application\Port\EvaluationPermissions;
+use AulaX\Evaluation\Application\Port\StudentProgressReadPort;
 use AulaX\Evaluation\Application\Port\TeachingFacts;
 use AulaX\Evaluation\Domain\ActivityGradesRepository;
 use AulaX\Evaluation\Domain\EvaluationPlanRepository;
@@ -30,6 +31,7 @@ use AulaX\Evaluation\Infrastructure\Persistence\EloquentEvaluationPlanRepository
 use AulaX\Evaluation\Infrastructure\Persistence\EloquentPendingGroupRepository;
 use AulaX\Evaluation\Infrastructure\Persistence\EloquentRevisionRepository;
 use AulaX\Evaluation\Infrastructure\Persistence\EloquentStudentMarksRepository;
+use AulaX\Evaluation\Infrastructure\Persistence\EloquentStudentProgressReadPort;
 use Illuminate\Support\ServiceProvider;
 
 /**
@@ -49,6 +51,7 @@ final class EvaluationServiceProvider extends ServiceProvider
         StudentMarksRepository::class => EloquentStudentMarksRepository::class,
         RevisionRepository::class => EloquentRevisionRepository::class,
         PendingGroupRepository::class => EloquentPendingGroupRepository::class,
+        StudentProgressReadPort::class => EloquentStudentProgressReadPort::class,
         EvaluationPermissions::class => GateEvaluationPermissions::class,
         TeachingFacts::class => AcademicStructureTeachingFacts::class,
         EnrollmentFacts::class => EnrollmentEnrollmentFacts::class,

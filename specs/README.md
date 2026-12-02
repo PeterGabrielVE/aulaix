@@ -45,7 +45,7 @@ specs/
 ```
 
 Prefijos de IDs de requisitos por spec: `FND` (000), `TEN` (001), `IAM`
-(002), `CAT` (003), `IDG` (004), `AUD` (005), `INS` (006), `CAL` (007), `EAC` (008), `EST` (009), `MAT` (010), `EVA` (011), `DOC` (012), `NAV` (013), `PLT` (014), `RLT` (015), `RVP` (016), `RSP` (017), `ASI` (018), `NOT` (019).
+(002), `CAT` (003), `IDG` (004), `AUD` (005), `INS` (006), `CAL` (007), `EAC` (008), `EST` (009), `MAT` (010), `EVA` (011), `DOC` (012), `NAV` (013), `PLT` (014), `RLT` (015), `RVP` (016), `RSP` (017), `ASI` (018), `NOT` (019), `POR` (020).
 
 ## Índice
 
@@ -71,6 +71,7 @@ Prefijos de IDs de requisitos por spec: `FND` (000), `TEN` (001), `IAM`
 | [017 Cierre de la revisión de seguridad de SPEC-014](017-revision-seguridad-plataforma/) | `Platform`, `IdentityAccess`, `Students`, `Tenancy` | implementada | implementada | implementada |
 | [018 Asistencia de estudiantes](018-asistencia/) | `Attendance` (nuevo) | implementada | implementada | implementada |
 | [019 Notificaciones internas, correo y citaciones](019-notificaciones/) | `Notifications` (nuevo) | implementada | implementada | implementada |
+| [020 Portal del Representante](020-portal-representante/) | `GuardianPortal` (nuevo, ADR 0009) | aprobada | aprobada | borrador |
 
 ¹ Los requisitos de 001–003 documentan el comportamiento que **ya existe**
 (Fase 1, F1-01 a F1-07), extraído del código y de los tests actuales. Los

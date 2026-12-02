@@ -35,7 +35,18 @@ final class FakeHomeSources implements ActivitySource, InstitutionSource, StaffS
 
     public array $requests = ['transfers' => 1, 'corrections' => 0];
 
-    public array $represented = ['students' => [['id' => 9, 'name' => 'Ana Pérez']], 'pendingCorrections' => 1];
+    public array $represented = [
+        'students' => [[
+            'id' => 9,
+            'name' => 'Ana Pérez',
+            'sectionLabel' => '1.er grado «A»',
+            'attendanceAtRisk' => false,
+            'pendingSummonsCount' => 0,
+            'validDocumentsCount' => 0,
+        ]],
+        'pendingCorrections' => 1,
+        'pendingSummons' => 0,
+    ];
 
     public array $staff = ['Administrador' => 1, 'Director' => 1, 'Coordinador' => 2, 'Docente' => 12, 'Representante' => 80, 'Estudiante' => 0];
 

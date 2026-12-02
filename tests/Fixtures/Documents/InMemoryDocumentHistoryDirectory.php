@@ -60,6 +60,30 @@ final class InMemoryDocumentHistoryDirectory implements DocumentHistoryDirectory
         return array_map(fn (IssuedDocument $doc) => $this->toView($doc, $now), $items);
     }
 
+    public function validCountsForStudents(array $studentIds, ?int $schoolYearId, DateTimeImmutable $now): array
+    {
+        $counts = [];
+        $wanted = array_flip($studentIds);
+
+        foreach ($this->repository->documents as $doc) {
+            if (! isset($wanted[$doc->studentId])) {
+                continue;
+            }
+
+            if ($doc->statusAt($now)->value !== 'valid') {
+                continue;
+            }
+
+            if ($schoolYearId !== null && $doc->schoolYearId !== null && $doc->schoolYearId !== $schoolYearId) {
+                continue;
+            }
+
+            $counts[$doc->studentId] = ($counts[$doc->studentId] ?? 0) + 1;
+        }
+
+        return $counts;
+    }
+
     private function toView(IssuedDocument $doc, DateTimeImmutable $now): IssuedDocumentView
     {
         $status = $doc->statusAt($now);

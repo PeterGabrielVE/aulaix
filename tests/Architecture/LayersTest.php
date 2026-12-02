@@ -408,6 +408,35 @@ arch('Workspace has no tables nor writes of its own', function () {
     expect('AulaX\Workspace')->not->toUse(['Illuminate\Database', 'Illuminate\Support\Facades\DB', 'Illuminate\Support\Facades\Schema']);
 });
 
+arch('GuardianPortal has no tables nor writes of its own', function () {
+    // ADR 0009, SPEC-020 POR-NF01: a composed view module owns no persistence
+    // and reads exclusively through upstream Application queries (A-06).
+    expect('AulaX\GuardianPortal')->not->toUse(['Illuminate\Database', 'Illuminate\Support\Facades\DB', 'Illuminate\Support\Facades\Schema']);
+    expect(is_dir(dirname(__DIR__, 2).'/src/GuardianPortal/Infrastructure/Persistence'))->toBeFalse();
+});
+
+arch('the modules GuardianPortal composes never depend on it', function () {
+    // ADR 0009, SPEC-020: GuardianPortal composes upstream modules through
+    // their public Application APIs; none of them may depend back on it.
+    // Workspace reads GuardianPortal\Application only (A-06).
+    expect([
+        'AulaX\Shared',
+        'AulaX\Catalogs',
+        'AulaX\Tenancy',
+        'AulaX\Audit',
+        'AulaX\IdentityAccess',
+        'AulaX\AcademicCalendar',
+        'AulaX\Students',
+        'AulaX\AcademicStructure',
+        'AulaX\Enrollment',
+        'AulaX\Evaluation',
+        'AulaX\Attendance',
+        'AulaX\Documents',
+        'AulaX\Notifications',
+        'AulaX\Platform',
+    ])->not->toUse('AulaX\GuardianPortal');
+});
+
 arch('the modules enrollments build on never depend on them', function () {
     // ADR 0012, SPEC-010: Enrollment reacts inside their writes through
     // their extension points; the dependency goes one way only.

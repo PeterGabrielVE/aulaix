@@ -102,6 +102,40 @@ final readonly class SectionEnrollmentsOnDateQuery
     }
 
     /**
+     * Current non-annulled placement in $schoolYearId for many students in a
+     * single SQL query (SPEC-020 POR-R01.1, POR-NF02).
+     *
+     * @param  list<int>  $studentIds
+     * @return array<int, array{sectionId: int, gradeCode: string, level: string}>
+     */
+    public function currentPlacementsForStudents(int $schoolYearId, array $studentIds): array
+    {
+        $ids = array_values(array_unique(array_filter($studentIds, fn (int $id) => $id > 0)));
+
+        if ($ids === []) {
+            return [];
+        }
+
+        $mapped = [];
+
+        foreach ($this->enrollments->ofStudentsInYear($schoolYearId, $ids) as $enrollment) {
+            if ($enrollment->annulment() !== null) {
+                continue;
+            }
+
+            if ($enrollment->isCurrent() || ! isset($mapped[$enrollment->studentId()])) {
+                $mapped[$enrollment->studentId()] = [
+                    'sectionId' => $enrollment->placement()->sectionId,
+                    'gradeCode' => $enrollment->placement()->grade,
+                    'level' => $enrollment->placement()->level->value,
+                ];
+            }
+        }
+
+        return $mapped;
+    }
+
+    /**
      * Distinct school year IDs where a student has at least one non-annulled
      * enrollment, newest first.
      *

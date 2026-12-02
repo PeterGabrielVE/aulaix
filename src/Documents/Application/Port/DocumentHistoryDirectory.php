@@ -24,4 +24,13 @@ interface DocumentHistoryDirectory
      * @return list<IssuedDocumentView>
      */
     public function forStudent(int $studentId, ?array $allowedGrades, DateTimeImmutable $now): array;
+
+    /**
+     * Counts valid (non-voided, non-expired) issued documents per student in a
+     * single SQL query (SPEC-020 POR-R06.1, POR-NF02).
+     *
+     * @param  list<int>  $studentIds
+     * @return array<int, int> studentId => validCount
+     */
+    public function validCountsForStudents(array $studentIds, ?int $schoolYearId, DateTimeImmutable $now): array;
 }

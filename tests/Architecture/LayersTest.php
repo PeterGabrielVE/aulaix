@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AiAssistantController;
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\AssignmentController;
 use App\Http\Controllers\AttendanceController;
@@ -145,6 +146,8 @@ const MIGRATED_CONTROLLERS = [
     NotificationController::class,
     SummonsController::class,
     AnnouncementController::class,
+    // SPEC-021
+    AiAssistantController::class,
 ];
 
 /**
@@ -362,6 +365,7 @@ arch('only the bounded reader opens a platform read, and only the aggregate quer
         'AulaX\Students\Application\ActiveStudentCountQuery',
         'AulaX\Audit\Application\ListEntries\LastActivityQuery',
         'AulaX\Tenancy\Application\InstitutionFiles\UsedStorageQuery',
+        'AulaX\Ai\Application\Usage\InstitutionAiUsageQuery',
     ]);
 });
 
@@ -374,13 +378,15 @@ arch('the aggregate queries serve the platform only', function (string $query) {
     'AulaX\Students\Application\ActiveStudentCountQuery',
     'AulaX\Audit\Application\ListEntries\LastActivityQuery',
     'AulaX\Tenancy\Application\InstitutionFiles\UsedStorageQuery',
+    'AulaX\Ai\Application\Usage\InstitutionAiUsageQuery',
 ]);
 
 arch('only the platform lists every institution and changes their status', function (string $useCase) {
-    // SPEC-014 PLT-R04, R05: an institution never sees the others nor its own status switch.
+    // SPEC-014 PLT-R04, R05; SPEC-021 AIA-R02.5: an institution never sees the others nor changes its own status or AI policy.
     expect($useCase)->toOnlyBeUsedIn('AulaX\Platform');
 })->with([
     'AulaX\Tenancy\Application\Administration\SetInstitutionStatusHandler',
+    'AulaX\Tenancy\Application\Administration\SetInstitutionAiPolicyHandler',
     'AulaX\Tenancy\Application\Administration\ListAllInstitutionsQuery',
     'AulaX\Tenancy\Application\Administration\ShowInstitutionQuery',
 ]);
@@ -435,6 +441,29 @@ arch('the modules GuardianPortal composes never depend on it', function () {
         'AulaX\Notifications',
         'AulaX\Platform',
     ])->not->toUse('AulaX\GuardianPortal');
+});
+
+arch('the modules Ai builds on never depend on it', function () {
+    // SPEC-021, ADR 0018: Ai reads upstream modules through their public
+    // Application APIs only (A-06); none of them may depend back on Ai.
+    // Platform reads Ai\Application\Usage\InstitutionAiUsageQuery only.
+    expect([
+        'AulaX\Shared',
+        'AulaX\Catalogs',
+        'AulaX\Tenancy',
+        'AulaX\Audit',
+        'AulaX\IdentityAccess',
+        'AulaX\AcademicCalendar',
+        'AulaX\Students',
+        'AulaX\AcademicStructure',
+        'AulaX\Enrollment',
+        'AulaX\Evaluation',
+        'AulaX\Attendance',
+        'AulaX\Documents',
+        'AulaX\Notifications',
+        'AulaX\GuardianPortal',
+        'AulaX\Workspace',
+    ])->not->toUse('AulaX\Ai');
 });
 
 arch('the modules enrollments build on never depend on them', function () {

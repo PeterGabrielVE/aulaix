@@ -43,8 +43,10 @@ class ResolveTenant
         $subdomain = $request->route('tenant');
         $institution = ($this->resolveTenant)(new ResolveTenantQuery($subdomain));
 
-        // A rejected request (4xx) keeps what it recorded on purpose; what its
-        // use case tried was already undone in its own savepoint.
+        // A rejected request (4xx) or controlled upstream degradation (503,
+        // e.g. AiServiceUnavailable in ADR 0018) keeps what it recorded on
+        // purpose (such as failed AI usage telemetry); unexpected server
+        // errors (500, etc.) roll back the whole transaction.
         return $this->tenantActivator->forRequest($institution, function () use ($request, $next, $subdomain) {
             // Every route in the tenant domain group requires a {tenant} URL
             // parameter (it's part of the domain pattern). Binding it as a
@@ -67,6 +69,6 @@ class ResolveTenant
             }
 
             return $response;
-        }, fn (Response $response) => $response->getStatusCode() < 500);
+        }, fn (Response $response) => $response->getStatusCode() < 500 || $response->getStatusCode() === Response::HTTP_SERVICE_UNAVAILABLE);
     }
 }

@@ -17,6 +17,7 @@ enum MenuEntry: string
     case MyAssignments = 'my_assignments';
     case Grades = 'grades';
     case Attendance = 'attendance';
+    case AiAssistant = 'ai_assistant';
     case Students = 'students';
     case Enrollments = 'enrollments';
     case Documents = 'documents';
@@ -35,7 +36,7 @@ enum MenuEntry: string
     {
         return match ($this) {
             self::Home => null,
-            self::Calendar, self::Structure, self::MyAssignments, self::Grades, self::Attendance => MenuGroup::Academic,
+            self::Calendar, self::Structure, self::MyAssignments, self::Grades, self::Attendance, self::AiAssistant => MenuGroup::Academic,
             self::Students, self::Enrollments, self::Documents, self::Summons, self::Transfers, self::Corrections, self::MyStudents => MenuGroup::Students,
             self::Institution, self::Announcements, self::Users, self::Audit => MenuGroup::Institution,
         };
@@ -51,6 +52,7 @@ enum MenuEntry: string
             // SPEC-011: whoever grades or manages students; a Representante sees grades in its portal.
             self::Grades => $capabilities->has('gestionar-calificaciones') || $capabilities->has('gestionar-estudiantes'),
             self::Attendance => $capabilities->has('registrar-asistencia') || $capabilities->has('gestionar-asistencia'),
+            self::AiAssistant => $capabilities->has('usar-asistente-ia'),
             self::Students, self::Enrollments => $capabilities->has('ver-estudiantes'),
             self::Documents => $capabilities->has('emitir-documentos'),
             self::Summons => $capabilities->has('crear-citaciones') || $capabilities->isGuardian,

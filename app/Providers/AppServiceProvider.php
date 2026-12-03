@@ -58,5 +58,10 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('portal-downloads', fn (Request $request) => Limit::perMinute(30)->by(
             'portal-downloads:'.$this->app->make(CurrentTenant::class)->institutionId()?->value.'|'.$request->user()?->id,
         ));
+
+        // SPEC-021 AIA-NF01 (S-06): AI assistant generation rate limit per institution and account.
+        RateLimiter::for('ai-generate', fn (Request $request) => Limit::perMinute(10)->by(
+            'ai-generate:'.$this->app->make(CurrentTenant::class)->institutionId()?->value.'|'.$request->user()?->id,
+        ));
     }
 }

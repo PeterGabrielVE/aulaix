@@ -22,6 +22,7 @@ final class MenuCatalog
         'my_assignments' => ['route' => 'my-assignments', 'label' => 'Mis asignaciones', 'description' => 'Las materias que dictas y las secciones que guías.', 'current' => ['my-assignments']],
         'grades' => ['route' => 'grades.index', 'label' => 'Notas', 'description' => 'Planes de evaluación y notas de cada lapso.', 'current' => ['grades.*']],
         'attendance' => ['route' => 'attendance.index', 'label' => 'Asistencia', 'description' => 'Pase de lista, justificaciones y alertas de inasistencia.', 'current' => ['attendance.*']],
+        'ai_assistant' => ['route' => 'ai.index', 'label' => 'Asistente IA', 'description' => 'Borradores pedagógicos, planes, comunicados y análisis de riesgo.', 'current' => ['ai.*']],
         'students' => ['route' => 'students.index', 'label' => 'Estudiantes', 'description' => 'Fichas de los estudiantes y sus representantes.', 'current' => ['students.*', 'guardians.*']],
         'enrollments' => ['route' => 'enrollments.index', 'label' => 'Inscripciones', 'description' => 'Secciones, inscritos, prosecución y el año siguiente.', 'current' => ['enrollments.*', 'promotion.*', 'next-year.*']],
         'documents' => ['route' => 'documents.index', 'label' => 'Documentos', 'description' => 'Boletas, constancias e historial con verificación QR.', 'current' => ['documents.*']],

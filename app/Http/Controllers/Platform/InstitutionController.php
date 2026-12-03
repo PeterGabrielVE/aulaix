@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Platform;
 use App\Http\Controllers\Controller;
 use AulaX\Platform\Application\Institutions\ListInstitutionsQuery;
 use AulaX\Platform\Application\Institutions\SetInstitutionActiveHandler;
+use AulaX\Platform\Application\Institutions\SetInstitutionAiPolicyHandler;
 use AulaX\Platform\Application\Institutions\ShowInstitutionUsageQuery;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -48,5 +49,17 @@ class InstitutionController extends Controller
         $setActive($institution, (bool) $data['active'], (string) ($data['reason'] ?? ''));
 
         return back()->with('success', $data['active'] ? 'Se reactivó el plantel y se avisó a sus Administradores.' : 'Se desactivó el plantel y se avisó a sus Administradores.');
+    }
+
+    public function aiPolicy(Request $request, int $institution, SetInstitutionAiPolicyHandler $setAiPolicy): RedirectResponse
+    {
+        $data = $request->validate([
+            'ai_enabled' => ['required', 'boolean'],
+            'ai_monthly_quota' => ['required', 'integer', 'min:0', 'max:100000'],
+        ]);
+
+        $setAiPolicy($institution, (bool) $data['ai_enabled'], (int) $data['ai_monthly_quota']);
+
+        return back()->with('success', 'Se actualizó la política de IA del plantel.');
     }
 }

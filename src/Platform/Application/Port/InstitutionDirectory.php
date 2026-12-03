@@ -23,4 +23,9 @@ interface InstitutionDirectory
      * @return bool Whether the status changed.
      */
     public function setActive(int $id, bool $active): bool;
+
+    /**
+     * @return array{previousEnabled: bool, previousQuota: int, changed: bool}
+     */
+    public function setAiPolicy(int $id, bool $enabled, int $monthlyQuota): array;
 }

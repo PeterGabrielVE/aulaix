@@ -11,7 +11,14 @@ namespace AulaX\Platform\Application\Port;
 interface InstitutionUsage
 {
     /**
-     * @return array{members: array<string, int>, activeStudents: int, lastActivity: ?string, usedBytes: int, activeYear: ?string}
+     * @return array{
+     *     members: array<string, int>,
+     *     activeStudents: int,
+     *     lastActivity: ?string,
+     *     usedBytes: int,
+     *     activeYear: ?string,
+     *     ai: array{periodMonth: string, enabled: bool, monthlyQuota: int, completed: int, remaining: int, failed: int, blocked: int}
+     * }
      */
     public function of(int $institutionId): array;
 }

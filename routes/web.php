@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AiAssistantController;
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\AssignmentController;
 use App\Http\Controllers\AttendanceController;
@@ -176,6 +177,8 @@ Route::domain('admin.'.config('app.domain'))->group(function () {
             Route::get('/planteles/{institution}', [PlatformInstitutionController::class, 'show'])->name('platform.institutions.show');
             Route::put('/planteles/{institution}/estado', [PlatformInstitutionController::class, 'active'])
                 ->middleware(['platform.super', 'platform.recent-totp'])->name('platform.institutions.active');
+            Route::put('/planteles/{institution}/ia', [PlatformInstitutionController::class, 'aiPolicy'])
+                ->middleware(['platform.super', 'platform.recent-totp'])->name('platform.institutions.ai');
         });
 
         Route::get('/bitacora', PlatformActivityController::class)->name('platform.activity');
@@ -393,6 +396,19 @@ Route::domain('{tenant}.'.config('app.domain'))->middleware('tenant')->group(fun
                 ->name('attendance.records.justify');
             Route::post('/asistencia/estudiantes/{student}/justificar-rango', [AttendanceJustificationController::class, 'justifyRange'])
                 ->name('attendance.students.justify-range');
+        });
+
+        // SPEC-021: AI assistant workspace and human-in-the-loop drafting/analytics (F2-08 – F2-14).
+        Route::middleware('permission:usar-asistente-ia')->prefix('asistente-ia')->group(function () {
+            Route::get('/', [AiAssistantController::class, 'index'])->name('ai.index');
+
+            Route::middleware('throttle:ai-generate')->group(function () {
+                Route::post('/informe-descriptivo', [AiAssistantController::class, 'descriptiveReport'])->name('ai.descriptive-report');
+                Route::post('/plan-evaluacion', [AiAssistantController::class, 'evaluationPlan'])->name('ai.evaluation-plan');
+                Route::post('/comunicado', [AiAssistantController::class, 'announcementDraft'])->name('ai.announcement-draft');
+                Route::post('/citacion', [AiAssistantController::class, 'summonsDraft'])->name('ai.summons-draft');
+                Route::post('/resumen-seccion', [AiAssistantController::class, 'sectionRiskSummary'])->name('ai.section-risk-summary');
+            });
         });
 
         // SPEC-009: the students and their guardians.

@@ -102,6 +102,23 @@ final class PlatformAudit
         );
     }
 
+    public static function institutionAiPolicyChanged(
+        int $institutionId,
+        bool $previousEnabled,
+        bool $enabled,
+        int $previousQuota,
+        int $monthlyQuota,
+    ): AuditEvent {
+        return AuditEvent::of(
+            'platform.institution.ai_policy_changed',
+            AuditSubject::of('institution', $institutionId),
+            [
+                FieldChange::of('ai_enabled', $previousEnabled ? 'true' : 'false', $enabled ? 'true' : 'false'),
+                FieldChange::of('ai_monthly_quota', (string) $previousQuota, (string) $monthlyQuota),
+            ],
+        );
+    }
+
     public static function consolidationCaseViewed(int $accountId): AuditEvent
     {
         return AuditEvent::of('platform.consolidation_case.viewed', AuditSubject::of('account', $accountId));

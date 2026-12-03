@@ -93,7 +93,7 @@ Reglas:
 
 ## PR B — Gobierno en `Platform`, menú en `Workspace`, adaptador HTTP, seguridad y arquitectura
 
-- [ ] **T-05** — Gobierno de política de IA desde `Platform` (`SPEC-014` /
+- [x] **T-05** — Gobierno de política de IA desde `Platform` (`SPEC-014` /
   `SPEC-017`, `ADR 0010`):
   - `Platform\Application\Institutions\SetInstitutionAiPolicyHandler`
     (SuperAdmin + TOTP reciente + auditoría en `platform_audit_logs`);
@@ -108,7 +108,7 @@ Reglas:
     operadores Soporte o sin TOTP reciente reciben 403/confirmación, y el
     cambio queda en la bitácora de plataforma.
 
-- [ ] **T-06** — Entrada «Asistente IA» en `Workspace`, `AiAssistantController`,
+- [x] **T-06** — Entrada «Asistente IA» en `Workspace`, `AiAssistantController`,
   FormRequests y rate limiting `ai-generate`:
   - `MenuEntry::AiAssistant` (`ai_assistant`, grupo `Academic`, condición
     `usar-asistente-ia`) + `MenuCatalog`;
@@ -123,7 +123,7 @@ Reglas:
   - Hecho cuando: paridad de menú/rutas pasa para los 6 roles base y los
     endpoints HTTP responden con contratos limpios.
 
-- [ ] **T-07** — Pruebas HTTP de extremo a extremo y suite completa de
+- [x] **T-07** — Pruebas HTTP de extremo a extremo y suite completa de
   seguridad de IA:
   - `tests/Feature/Ai/AiAssistantHttpTest.php`: flujos completos de los 5
     asistentes, panel de consumo para `Administrador`/`Director` y respuesta
@@ -143,7 +143,7 @@ Reglas:
   - Hecho cuando: todos los escenarios funcionales y de seguridad pasan en
     PostgreSQL real.
 
-- [ ] **T-08** — Blindaje arquitectónico en `tests/Architecture/LayersTest.php`:
+- [x] **T-08** — Blindaje arquitectónico en `tests/Architecture/LayersTest.php`:
   - `AiAssistantController` registrado en `MIGRATED_CONTROLLERS`;
   - `the modules Ai builds on never depend on it`;
   - `SetInstitutionAiPolicyHandler` solo usado en `AulaX\Platform`;

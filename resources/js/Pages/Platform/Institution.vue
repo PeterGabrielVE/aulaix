@@ -31,6 +31,14 @@ const submit = () => {
     form.active = !isActive.value;
     form.put(route('platform.institutions.active', props.institution.id), { preserveScroll: true, onSuccess: () => form.reset() });
 };
+
+const aiForm = useForm({
+    ai_enabled: props.usage.ai?.enabled ?? true,
+    ai_monthly_quota: props.usage.ai?.monthlyQuota ?? 500,
+});
+const submitAi = () => {
+    aiForm.put(route('platform.institutions.ai', props.institution.id), { preserveScroll: true });
+};
 </script>
 
 <template>
@@ -86,6 +94,55 @@ const submit = () => {
                     <dd class="font-medium text-gray-900">{{ count }}</dd>
                 </div>
             </dl>
+        </section>
+
+        <section v-if="usage.ai" aria-labelledby="uso-ia" class="bg-white p-4 shadow-xs sm:rounded-lg sm:p-6">
+            <h2 id="uso-ia" class="text-lg font-medium text-gray-900">Asistente IA ({{ usage.ai.periodMonth }})</h2>
+            <dl class="mt-3 grid gap-3 text-sm sm:grid-cols-4">
+                <div>
+                    <dt class="text-gray-700">Estado</dt>
+                    <dd class="font-medium" :class="usage.ai.enabled ? 'text-green-800' : 'text-red-800'">{{ usage.ai.enabled ? 'Habilitado' : 'Deshabilitado' }}</dd>
+                </div>
+                <div>
+                    <dt class="text-gray-700">Consumidas</dt>
+                    <dd class="text-xl font-semibold text-gray-900">{{ usage.ai.completed }} / {{ usage.ai.monthlyQuota }}</dd>
+                </div>
+                <div>
+                    <dt class="text-gray-700">Disponibles</dt>
+                    <dd class="font-medium text-gray-900">{{ usage.ai.remaining }}</dd>
+                </div>
+                <div>
+                    <dt class="text-gray-700">Fallos / Bloqueos</dt>
+                    <dd class="font-medium text-gray-900">{{ usage.ai.failed }} / {{ usage.ai.blocked }}</dd>
+                </div>
+            </dl>
+
+            <form v-if="isSuperAdmin" class="mt-4 flex flex-wrap items-end gap-4 border-t border-gray-100 pt-4" @submit.prevent="submitAi">
+                <label class="flex items-center gap-2 text-sm font-medium text-gray-800">
+                    <input v-model="aiForm.ai_enabled" type="checkbox" class="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500" />
+                    Habilitar asistente de IA
+                </label>
+                <div>
+                    <InputLabel for="ai_monthly_quota" value="Cuota mensual" />
+                    <input
+                        id="ai_monthly_quota"
+                        v-model.number="aiForm.ai_monthly_quota"
+                        type="number"
+                        min="0"
+                        max="100000"
+                        required
+                        class="mt-1 block w-36 rounded-md border-gray-300 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                    />
+                    <InputError :message="aiForm.errors.ai_monthly_quota" />
+                </div>
+                <button
+                    type="submit"
+                    class="rounded-md bg-indigo-700 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-600 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-600 disabled:opacity-50"
+                    :disabled="aiForm.processing"
+                >
+                    Guardar política de IA
+                </button>
+            </form>
         </section>
 
         <section v-if="isSuperAdmin" aria-labelledby="estado" class="bg-white p-4 shadow-xs sm:rounded-lg sm:p-6">

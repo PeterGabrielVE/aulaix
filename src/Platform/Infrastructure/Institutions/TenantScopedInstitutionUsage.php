@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace AulaX\Platform\Infrastructure\Institutions;
 
 use AulaX\AcademicCalendar\Application\CalendarContext\CalendarContextQuery;
+use AulaX\Ai\Application\Usage\InstitutionAiUsageQuery;
 use AulaX\Audit\Application\ListEntries\LastActivityQuery;
 use AulaX\IdentityAccess\Application\Members\MemberCountsQuery;
 use AulaX\Platform\Application\Port\InstitutionUsage;
@@ -26,16 +27,30 @@ final readonly class TenantScopedInstitutionUsage implements InstitutionUsage
         private LastActivityQuery $lastActivity,
         private UsedStorageQuery $storage,
         private CalendarContextQuery $calendar,
+        private InstitutionAiUsageQuery $aiUsage,
     ) {}
 
     public function of(int $institutionId): array
     {
-        return $this->reader->read($institutionId, fn () => [
-            'members' => ($this->members)(),
-            'activeStudents' => ($this->students)(),
-            'lastActivity' => ($this->lastActivity)()?->format(DATE_ATOM),
-            'usedBytes' => ($this->storage)(),
-            'activeYear' => ($this->calendar)()->activeYearName,
-        ]);
+        return $this->reader->read($institutionId, function (): array {
+            $ai = ($this->aiUsage)();
+
+            return [
+                'members' => ($this->members)(),
+                'activeStudents' => ($this->students)(),
+                'lastActivity' => ($this->lastActivity)()?->format(DATE_ATOM),
+                'usedBytes' => ($this->storage)(),
+                'activeYear' => ($this->calendar)()->activeYearName,
+                'ai' => [
+                    'periodMonth' => $ai->periodMonth,
+                    'enabled' => $ai->enabled,
+                    'monthlyQuota' => $ai->monthlyQuota,
+                    'completed' => $ai->completed,
+                    'remaining' => $ai->remaining,
+                    'failed' => $ai->failed,
+                    'blocked' => $ai->blocked,
+                ],
+            ];
+        });
     }
 }

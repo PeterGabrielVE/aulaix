@@ -7,6 +7,7 @@ namespace AulaX\Platform\Infrastructure\Institutions;
 use AulaX\Platform\Application\Port\InstitutionDirectory;
 use AulaX\Shared\Domain\InstitutionId;
 use AulaX\Tenancy\Application\Administration\ListAllInstitutionsQuery;
+use AulaX\Tenancy\Application\Administration\SetInstitutionAiPolicyHandler;
 use AulaX\Tenancy\Application\Administration\SetInstitutionStatusHandler;
 use AulaX\Tenancy\Application\Administration\ShowInstitutionQuery;
 
@@ -19,6 +20,7 @@ final readonly class TenancyInstitutionDirectory implements InstitutionDirectory
         private ListAllInstitutionsQuery $list,
         private ShowInstitutionQuery $show,
         private SetInstitutionStatusHandler $setStatus,
+        private SetInstitutionAiPolicyHandler $setAiPolicy,
     ) {}
 
     public function page(?string $search, ?string $status, int $page): array
@@ -36,5 +38,10 @@ final readonly class TenancyInstitutionDirectory implements InstitutionDirectory
     public function setActive(int $id, bool $active): bool
     {
         return ($this->setStatus)(InstitutionId::fromInt($id), $active);
+    }
+
+    public function setAiPolicy(int $id, bool $enabled, int $monthlyQuota): array
+    {
+        return ($this->setAiPolicy)(InstitutionId::fromInt($id), $enabled, $monthlyQuota);
     }
 }

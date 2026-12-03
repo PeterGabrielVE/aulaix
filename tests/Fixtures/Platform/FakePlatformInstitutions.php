@@ -46,11 +46,29 @@ final class FakePlatformInstitutions implements InstitutionDirectory, Institutio
         return $changed;
     }
 
+    public function setAiPolicy(int $id, bool $enabled, int $monthlyQuota): array
+    {
+        $prevEnabled = $this->institutions[$id]['aiEnabled'] ?? true;
+        $prevQuota = $this->institutions[$id]['aiMonthlyQuota'] ?? 500;
+        $changed = $prevEnabled !== $enabled || $prevQuota !== $monthlyQuota;
+        $this->institutions[$id]['aiEnabled'] = $enabled;
+        $this->institutions[$id]['aiMonthlyQuota'] = $monthlyQuota;
+
+        return ['previousEnabled' => $prevEnabled, 'previousQuota' => $prevQuota, 'changed' => $changed];
+    }
+
     public function of(int $institutionId): array
     {
         $this->read[] = $institutionId;
 
-        return ['members' => ['Administrador' => 1, 'Docente' => 12], 'activeStudents' => 340, 'lastActivity' => '2026-10-25T14:00:00+00:00', 'usedBytes' => 2048, 'activeYear' => '2026-2027'];
+        return [
+            'members' => ['Administrador' => 1, 'Docente' => 12],
+            'activeStudents' => 340,
+            'lastActivity' => '2026-10-25T14:00:00+00:00',
+            'usedBytes' => 2048,
+            'activeYear' => '2026-2027',
+            'ai' => ['periodMonth' => '2026-12', 'enabled' => true, 'monthlyQuota' => 500, 'completed' => 0, 'remaining' => 500, 'failed' => 0, 'blocked' => 0],
+        ];
     }
 
     public function statusChanged(int $institutionId, bool $active, string $reason): void

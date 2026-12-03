@@ -21,7 +21,7 @@ it('tells the permissions, roles and guardian link of a person', function () {
 
 it('knows the entries of the menu, in order and by group', function () {
     expect(array_map(fn (MenuEntry $entry) => $entry->value, MenuEntry::cases()))->toBe([
-        'home', 'calendar', 'structure', 'my_assignments', 'grades', 'attendance', 'students', 'enrollments', 'documents', 'summons', 'transfers', 'corrections', 'my_students',
+        'home', 'calendar', 'structure', 'my_assignments', 'grades', 'attendance', 'ai_assistant', 'students', 'enrollments', 'documents', 'summons', 'transfers', 'corrections', 'my_students',
         'institution', 'announcements', 'users', 'audit',
     ])
         ->and(MenuEntry::Home->group())->toBeNull()
@@ -42,6 +42,7 @@ it('shows each entry to whoever meets its condition', function (MenuEntry $entry
     'my assignments' => [MenuEntry::MyAssignments, new Capabilities([], ['Docente'], 'Docente'), new Capabilities(['ver-estructura'], ['Coordinador'], 'Coordinador')],
     'grades' => [MenuEntry::Grades, new Capabilities(['gestionar-calificaciones'], [], null), new Capabilities(['ver-estudiantes'], ['Representante'], 'Representante')],
     'grades for a manager' => [MenuEntry::Grades, new Capabilities(['gestionar-estudiantes'], [], null), new Capabilities([], [], null)],
+    'ai assistant' => [MenuEntry::AiAssistant, new Capabilities(['usar-asistente-ia'], [], null), new Capabilities([], ['Representante'], 'Representante')],
     'students' => [MenuEntry::Students, new Capabilities(['ver-estudiantes'], [], null), new Capabilities([], [], null)],
     'enrollments' => [MenuEntry::Enrollments, new Capabilities(['ver-estudiantes'], [], null), new Capabilities([], [], null)],
     'transfers' => [MenuEntry::Transfers, new Capabilities(['gestionar-estudiantes'], [], null), new Capabilities(['ver-estudiantes'], [], null)],

@@ -26,7 +26,8 @@ final readonly class NotificationPreferences
     {
         return match ($category) {
             NotificationCategory::Summons => true,
-            NotificationCategory::Announcement => $this->emailAnnouncements,
+            NotificationCategory::Announcement,
+            NotificationCategory::Billing => $this->emailAnnouncements,
             NotificationCategory::Calendar,
             NotificationCategory::Attendance,
             NotificationCategory::ReportCard => $this->emailAcademic,

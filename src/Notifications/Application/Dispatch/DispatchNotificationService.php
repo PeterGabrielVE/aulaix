@@ -128,6 +128,42 @@ final readonly class DispatchNotificationService
     }
 
     /**
+     * Public cross-module entrypoint accepting a category value string so other
+     * modules never import Notifications\Domain (A-06).
+     *
+     * @param  list<Recipient|array{accountId: ?int, email: ?string, name: string}>  $recipients
+     */
+    public function dispatchForCategory(
+        string $categoryValue,
+        string $title,
+        string $body,
+        ?string $actionUrl,
+        array $recipients,
+        ?string $sourceType = null,
+        ?int $sourceId = null,
+        ?string $dedupKey = null,
+    ): DispatchResult {
+        return $this->dispatch(
+            category: NotificationCategory::fromInput($categoryValue),
+            title: $title,
+            body: $body,
+            actionUrl: $actionUrl,
+            recipients: $recipients,
+            sourceType: $sourceType,
+            sourceId: $sourceId,
+            dedupKey: $dedupKey,
+        );
+    }
+
+    /**
+     * Checks whether a notification with $dedupKey was already created at or after $since (A-06).
+     */
+    public function hasRecentDedupKey(string $dedupKey, \DateTimeImmutable $since): bool
+    {
+        return $this->notifications->existsRecentWithDedupKey($dedupKey, $since);
+    }
+
+    /**
      * Counts deduplicated recipients without persisting (used by SendAnnouncementHandler
      * to compute exact recipient_count and account_recipient_count before saving
      * the immutable Announcement aggregate).

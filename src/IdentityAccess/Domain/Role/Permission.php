@@ -57,4 +57,10 @@ enum Permission: string
 
     /** SPEC-021 AIA-R07.1: accessing the AI assistant workspace and scoped drafting/analytics tools. */
     case UseAiAssistant = 'usar-asistente-ia';
+
+    /** SPEC-022 PAG-R01.2: managing fee concepts, scholarships, charges, payments, reconciliation and reminders. */
+    case ManageBilling = 'gestionar-pagos';
+
+    /** SPEC-022 PAG-R01.2: read-only access to billing dashboard, student accounts and receipts. */
+    case ViewBilling = 'ver-pagos';
 }

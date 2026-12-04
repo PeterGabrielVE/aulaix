@@ -6,6 +6,7 @@ use AulaX\AcademicStructure\Infrastructure\AcademicStructureServiceProvider;
 use AulaX\Ai\Infrastructure\AiServiceProvider;
 use AulaX\Attendance\Infrastructure\AttendanceServiceProvider;
 use AulaX\Audit\Infrastructure\AuditServiceProvider;
+use AulaX\Billing\Infrastructure\BillingServiceProvider;
 use AulaX\Catalogs\Infrastructure\CatalogsServiceProvider;
 use AulaX\Documents\Infrastructure\DocumentsServiceProvider;
 use AulaX\Enrollment\Infrastructure\EnrollmentServiceProvider;
@@ -36,6 +37,7 @@ return [
     DocumentsServiceProvider::class,
     NotificationsServiceProvider::class,
     GuardianPortalServiceProvider::class,
+    BillingServiceProvider::class,
     WorkspaceServiceProvider::class,
     PlatformServiceProvider::class,
 ];

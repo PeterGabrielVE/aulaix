@@ -16,6 +16,7 @@ enum NotificationCategory: string
     case ReportCard = 'report_card';
     case Summons = 'summons';
     case Announcement = 'announcement';
+    case Billing = 'billing';
 
     /**
      * @throws BusinessRuleViolation
@@ -34,6 +35,7 @@ enum NotificationCategory: string
             self::ReportCard => 'Boleta',
             self::Summons => 'Citación',
             self::Announcement => 'Comunicado',
+            self::Billing => 'Pagos',
         };
     }
 }

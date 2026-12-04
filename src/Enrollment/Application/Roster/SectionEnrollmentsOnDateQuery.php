@@ -136,6 +136,23 @@ final readonly class SectionEnrollmentsOnDateQuery
     }
 
     /**
+     * Active non-annulled student placements across $sectionIds in $schoolYearId in two bulk queries (SPEC-022 PAG-NF04).
+     *
+     * @param  list<int>  $sectionIds
+     * @return array<int, array{sectionId: int, gradeCode: string, level: string}>
+     */
+    public function activePlacementsInYear(int $schoolYearId, array $sectionIds): array
+    {
+        if ($sectionIds === []) {
+            return [];
+        }
+
+        $studentIds = $this->enrollments->currentStudentsIn($schoolYearId, $sectionIds, []);
+
+        return $this->currentPlacementsForStudents($schoolYearId, $studentIds);
+    }
+
+    /**
      * Distinct school year IDs where a student has at least one non-annulled
      * enrollment, newest first.
      *

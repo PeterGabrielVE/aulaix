@@ -6,6 +6,7 @@ namespace AulaX\Workspace\Infrastructure;
 
 use AulaX\IdentityAccess\Application\Members\MembershipContextQuery;
 use AulaX\Students\Application\GuardianPortal\IsGuardianQuery;
+use AulaX\Tenancy\Application\InstitutionSettings\InstitutionSettingsQuery;
 use AulaX\Workspace\Application\Port\ViewerCapabilities;
 use AulaX\Workspace\Application\Viewer;
 use AulaX\Workspace\Domain\Capabilities;
@@ -35,6 +36,8 @@ final class GateViewerCapabilities implements ViewerCapabilities
         'emitir-documentos',
         'crear-citaciones',
         'enviar-comunicados',
+        'ver-pagos',
+        'gestionar-pagos',
         'ver-plantel',
         'gestionar-plantel',
         'gestionar-usuarios',
@@ -48,6 +51,7 @@ final class GateViewerCapabilities implements ViewerCapabilities
         private readonly Gate $gate,
         private readonly MembershipContextQuery $memberships,
         private readonly IsGuardianQuery $isGuardian,
+        private readonly InstitutionSettingsQuery $institutionSettings,
     ) {}
 
     public function of(int $accountId): Viewer
@@ -58,6 +62,7 @@ final class GateViewerCapabilities implements ViewerCapabilities
     private function load(int $accountId): Viewer
     {
         $membership = ($this->memberships)($accountId);
+        $institutionType = ($this->institutionSettings)()->type;
 
         return new Viewer(
             new Capabilities(
@@ -65,6 +70,7 @@ final class GateViewerCapabilities implements ViewerCapabilities
                 $membership->roles,
                 $membership->primaryRole,
                 ($this->isGuardian)($accountId),
+                in_array($institutionType, ['privada', 'subvencionada'], true),
             ),
             $membership->activeInstitutions,
         );

@@ -13,6 +13,7 @@ use AulaX\AcademicStructure\Application\SectionsOfYear\SectionsOfYearQuery;
 use AulaX\Billing\Application\Port\BillingSchoolContextPort;
 use AulaX\Enrollment\Application\Roster\SectionEnrollmentsOnDateQuery;
 use AulaX\IdentityAccess\Application\Members\ActiveMembersByRoleQuery;
+use AulaX\Shared\Domain\AuthorizationDenied;
 use AulaX\Students\Application\GuardianContacts\StudentGuardianContactsQuery;
 use AulaX\Students\Application\GuardianPortal\GuardianStudentsQuery;
 use AulaX\Students\Application\StudentDirectory;
@@ -175,7 +176,13 @@ final readonly class SchoolBillingContextAdapter implements BillingSchoolContext
 
     public function isGuardianOfStudent(int $guardianAccountId, int $studentId): bool
     {
-        foreach (($this->guardianStudents)($guardianAccountId) as $item) {
+        try {
+            $represented = ($this->guardianStudents)($guardianAccountId);
+        } catch (AuthorizationDenied) {
+            return false;
+        }
+
+        foreach ($represented as $item) {
             if ($item->id === $studentId) {
                 return true;
             }
@@ -229,4 +236,3 @@ final readonly class SchoolBillingContextAdapter implements BillingSchoolContext
         return $map;
     }
 }
-

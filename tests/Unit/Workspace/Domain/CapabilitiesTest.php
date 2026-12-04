@@ -22,7 +22,7 @@ it('tells the permissions, roles and guardian link of a person', function () {
 it('knows the entries of the menu, in order and by group', function () {
     expect(array_map(fn (MenuEntry $entry) => $entry->value, MenuEntry::cases()))->toBe([
         'home', 'calendar', 'structure', 'my_assignments', 'grades', 'attendance', 'ai_assistant', 'students', 'enrollments', 'documents', 'summons', 'transfers', 'corrections', 'my_students',
-        'institution', 'announcements', 'users', 'audit',
+        'institution', 'announcements', 'billing', 'users', 'audit',
     ])
         ->and(MenuEntry::Home->group())->toBeNull()
         ->and(MenuEntry::Structure->group())->toBe(MenuGroup::Academic)
@@ -52,6 +52,7 @@ it('shows each entry to whoever meets its condition', function (MenuEntry $entry
     'summons for guardian' => [MenuEntry::Summons, new Capabilities([], [], null, isGuardian: true), new Capabilities([], ['Representante'], 'Representante')],
     'institution' => [MenuEntry::Institution, new Capabilities(['ver-plantel'], [], null), new Capabilities([], [], null)],
     'announcements' => [MenuEntry::Announcements, new Capabilities(['enviar-comunicados'], [], null), new Capabilities([], [], null)],
+    'billing' => [MenuEntry::Billing, new Capabilities(['ver-pagos'], [], null, billingEnabled: true), new Capabilities(['ver-pagos'], [], null, billingEnabled: false)],
     'users' => [MenuEntry::Users, new Capabilities(['gestionar-usuarios'], [], null), new Capabilities([], [], null)],
     'audit' => [MenuEntry::Audit, new Capabilities(['ver-bitacora'], [], null), new Capabilities([], [], null)],
 ]);

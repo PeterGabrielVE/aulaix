@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\EnsureActiveMembership;
+use App\Http\Middleware\EnsureBillingEnabled;
 use App\Http\Middleware\EnsurePlatformOperator;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\RequireRecentTotp;
@@ -60,6 +61,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'tenant' => ResolveTenant::class,
             'tenant.verify' => ResolveTenantForVerification::class,
             'active' => EnsureActiveMembership::class,
+            'billing.enabled' => EnsureBillingEnabled::class,
             'role' => RoleMiddleware::class,
             'permission' => PermissionMiddleware::class,
             'platform' => EnsurePlatformOperator::class,

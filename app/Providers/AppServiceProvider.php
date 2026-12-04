@@ -63,5 +63,13 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('ai-generate', fn (Request $request) => Limit::perMinute(10)->by(
             'ai-generate:'.$this->app->make(CurrentTenant::class)->institutionId()?->value.'|'.$request->user()?->id,
         ));
+
+        // SPEC-022 PAG-NF02 (S-06): guardian payment reports (10/min) and receipt/evidence downloads (30/min).
+        RateLimiter::for('billing-reports', fn (Request $request) => Limit::perMinute(10)->by(
+            'billing-reports:'.$this->app->make(CurrentTenant::class)->institutionId()?->value.'|'.$request->user()?->id,
+        ));
+        RateLimiter::for('billing-downloads', fn (Request $request) => Limit::perMinute(30)->by(
+            'billing-downloads:'.$this->app->make(CurrentTenant::class)->institutionId()?->value.'|'.$request->user()?->id,
+        ));
     }
 }

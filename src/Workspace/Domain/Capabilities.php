@@ -21,6 +21,7 @@ final readonly class Capabilities
         public array $roles,
         public ?string $primaryRole,
         public bool $isGuardian = false,
+        public bool $billingEnabled = false,
     ) {}
 
     public function has(string $permission): bool

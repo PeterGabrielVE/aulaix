@@ -27,6 +27,7 @@ enum MenuEntry: string
     case MyStudents = 'my_students';
     case Institution = 'institution';
     case Announcements = 'announcements';
+    case Billing = 'billing';
     case Users = 'users';
     case Audit = 'audit';
 
@@ -38,7 +39,7 @@ enum MenuEntry: string
             self::Home => null,
             self::Calendar, self::Structure, self::MyAssignments, self::Grades, self::Attendance, self::AiAssistant => MenuGroup::Academic,
             self::Students, self::Enrollments, self::Documents, self::Summons, self::Transfers, self::Corrections, self::MyStudents => MenuGroup::Students,
-            self::Institution, self::Announcements, self::Users, self::Audit => MenuGroup::Institution,
+            self::Institution, self::Announcements, self::Billing, self::Users, self::Audit => MenuGroup::Institution,
         };
     }
 
@@ -60,6 +61,7 @@ enum MenuEntry: string
             self::MyStudents => $capabilities->isGuardian,
             self::Institution => $capabilities->has('ver-plantel'),
             self::Announcements => $capabilities->has('enviar-comunicados'),
+            self::Billing => $capabilities->billingEnabled && ($capabilities->has('ver-pagos') || $capabilities->has('gestionar-pagos')),
             self::Users => $capabilities->has('gestionar-usuarios'),
             self::Audit => $capabilities->has('ver-bitacora'),
         };

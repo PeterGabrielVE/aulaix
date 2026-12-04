@@ -32,6 +32,7 @@ final class MenuCatalog
         'my_students' => ['route' => 'my-students.index', 'label' => 'Mis representados', 'description' => 'Los datos de tus representados en el plantel.', 'current' => ['my-students.*']],
         'institution' => ['route' => 'institution.show', 'label' => 'Plantel', 'description' => 'Datos, niveles, logo y firmas del plantel.', 'current' => ['institution.*']],
         'announcements' => ['route' => 'announcements.index', 'label' => 'Comunicados', 'description' => 'Circulares y comunicados enviados por audiencia.', 'current' => ['announcements.*']],
+        'billing' => ['route' => 'billing.index', 'label' => 'Pagos', 'description' => 'Aranceles, cargos, conciliación de pagos y morosidad.', 'current' => ['billing.*']],
         'users' => ['route' => 'users.index', 'label' => 'Usuarios', 'description' => 'Personal del plantel, roles e invitaciones.', 'current' => ['users.*', 'invitations.*']],
         'audit' => ['route' => 'audit.index', 'label' => 'Bitácora', 'description' => 'Quién cambió qué y cuándo.', 'current' => ['audit.*']],
     ];

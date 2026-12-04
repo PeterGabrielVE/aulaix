@@ -12,6 +12,7 @@ use App\Http\Controllers\Auth\ConfirmablePasswordController;
 use App\Http\Controllers\Auth\HandoffController;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
+use App\Http\Controllers\BillingController;
 use App\Http\Controllers\Central\AccountController;
 use App\Http\Controllers\Central\ConsolidationController;
 use App\Http\Controllers\Central\InstitutionsController;
@@ -23,6 +24,7 @@ use App\Http\Controllers\EnrollmentChangeController;
 use App\Http\Controllers\EnrollmentController;
 use App\Http\Controllers\GeographyController;
 use App\Http\Controllers\GradesController;
+use App\Http\Controllers\GuardianBillingController;
 use App\Http\Controllers\GuardianController;
 use App\Http\Controllers\GuardianPortalController;
 use App\Http\Controllers\HomeController;
@@ -51,6 +53,7 @@ use App\Http\Controllers\TermController;
 use App\Http\Controllers\TransferController;
 use App\Http\Controllers\UserController;
 use App\Http\Middleware\EnsureActiveMembership;
+use App\Http\Middleware\EnsureBillingEnabled;
 use App\Http\Middleware\EnsurePlatformOperator;
 use App\Http\Middleware\RequireRecentTotp;
 use App\Http\Middleware\RequireSuperAdmin;
@@ -148,6 +151,10 @@ const MIGRATED_CONTROLLERS = [
     AnnouncementController::class,
     // SPEC-021
     AiAssistantController::class,
+    // SPEC-022
+    BillingController::class,
+    GuardianBillingController::class,
+    EnsureBillingEnabled::class,
 ];
 
 /**
@@ -528,6 +535,30 @@ arch('the modules Notifications builds on never depend on it', function () {
         'AulaX\Documents',
         'AulaX\Platform',
     ])->not->toUse('AulaX\Notifications');
+});
+
+arch('the modules Billing builds on never depend on it', function () {
+    // SPEC-022, ADR 0019: Billing composes upstream modules strictly through
+    // their public Application APIs; none of them (nor Workspace/GuardianPortal)
+    // may ever depend back on Billing (A-06).
+    expect([
+        'AulaX\Shared',
+        'AulaX\Catalogs',
+        'AulaX\Tenancy',
+        'AulaX\Audit',
+        'AulaX\IdentityAccess',
+        'AulaX\AcademicCalendar',
+        'AulaX\Students',
+        'AulaX\AcademicStructure',
+        'AulaX\Enrollment',
+        'AulaX\Evaluation',
+        'AulaX\Attendance',
+        'AulaX\Documents',
+        'AulaX\Notifications',
+        'AulaX\Workspace',
+        'AulaX\GuardianPortal',
+        'AulaX\Platform',
+    ])->not->toUse('AulaX\Billing');
 });
 
 arch('only the provider of Notifications puts its reactions under the extension points', function () {

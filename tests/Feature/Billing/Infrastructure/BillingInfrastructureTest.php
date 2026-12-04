@@ -97,4 +97,3 @@ test('persists billing aggregates under RLS, validates evidence magic bytes and 
     expect(fn () => $storage->storeEvidence('<?php system($_GET["c"]); ?>'))
         ->toThrow(InvalidReceiptEvidence::class);
 });
-

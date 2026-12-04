@@ -93,7 +93,7 @@ Reglas:
 
 ## PR B — `Workspace`, adaptador HTTP, seguridad, rendimiento y arquitectura
 
-- [ ] **T-05** — Menú en `Workspace`, middleware `EnsureBillingEnabled`,
+- [x] **T-05** — Menú en `Workspace`, middleware `EnsureBillingEnabled`,
   rate limiters, controladores y rutas:
   - `Workspace`: `Capabilities::$billingEnabled` alimentado desde
     `InstitutionSettingsQuery` en `GateViewerCapabilities`, `MenuEntry::Billing`
@@ -111,7 +111,7 @@ Reglas:
   - Hecho cuando: paridad de menú/rutas pasa en planteles `privada`,
     `subvencionada` y `pública` para los 6 roles base.
 
-- [ ] **T-06** — Pruebas HTTP de extremo a extremo de `Billing` y no bloqueo
+- [x] **T-06** — Pruebas HTTP de extremo a extremo de `Billing` y no bloqueo
   académico LOE/MPPE:
   - `tests/Feature/Billing/BillingHttpTest.php`: configuración de tasa y datos
     bancarios, conceptos y protección de cargos emitidos, becas (incl. 100 %
@@ -127,7 +127,7 @@ Reglas:
   - Test: `tests/Feature/Billing/BillingHttpTest.php` › «runs end-to-end billing, guardian portal reporting, reconciliation, receipts, voids, reminders and never blocks academics»
   - Hecho cuando: todos los flujos funcionales y auditoría pasan en verde.
 
-- [ ] **T-07** — Suite de seguridad y prueba de rendimiento (`< 500 ms` p95):
+- [x] **T-07** — Suite de seguridad y prueba de rendimiento (`< 500 ms` p95):
   - `tests/Feature/Billing/BillingSecurityTest.php`: plantel `pública` (`404`
     en todas las rutas y menú oculto), `Director` solo lectura (`403` en
     mutaciones), `Docente`/`Representante`/`Estudiante` (`403` en rutas
@@ -145,7 +145,7 @@ Reglas:
     - `tests/Feature/Billing/BillingPerformanceTest.php` › «renders billing dashboard for 500 students with 5000 charges and generates a receipt PDF under 500ms»
   - Hecho cuando: ambos tests pasan en PostgreSQL real.
 
-- [ ] **T-08** — Blindaje arquitectónico en `tests/Architecture/LayersTest.php`:
+- [x] **T-08** — Blindaje arquitectónico en `tests/Architecture/LayersTest.php`:
   - `BillingController` y `GuardianBillingController` en `MIGRATED_CONTROLLERS`;
   - regla `the modules Billing builds on never depend on it`;
   - verificación de que `Billing\Domain` es PHP puro sin Laravel/Eloquent.

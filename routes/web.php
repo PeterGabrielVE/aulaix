@@ -12,6 +12,7 @@ use App\Http\Controllers\Auth\ConfirmablePasswordController;
 use App\Http\Controllers\Auth\HandoffController;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
+use App\Http\Controllers\BillingController;
 use App\Http\Controllers\Central\AccountController;
 use App\Http\Controllers\Central\ConsolidationController;
 use App\Http\Controllers\Central\InstitutionsController;
@@ -23,6 +24,7 @@ use App\Http\Controllers\EnrollmentChangeController;
 use App\Http\Controllers\EnrollmentController;
 use App\Http\Controllers\GeographyController;
 use App\Http\Controllers\GradesController;
+use App\Http\Controllers\GuardianBillingController;
 use App\Http\Controllers\GuardianController;
 use App\Http\Controllers\GuardianPortalController;
 use App\Http\Controllers\HomeController;
@@ -253,6 +255,16 @@ Route::domain('{tenant}.'.config('app.domain'))->middleware('tenant')->group(fun
             ->name('my-students.documents.download');
         Route::post('/mis-representados/correcciones', [CorrectionController::class, 'store'])
             ->middleware('throttle:10,1')->name('corrections.store');
+
+        // SPEC-022 PAG-R05: guardian billing account & payment reporting (private/subvencionada only).
+        Route::middleware('billing.enabled')->group(function () {
+            Route::get('/mis-representados/{student}/pagos', [GuardianBillingController::class, 'show'])
+                ->whereNumber('student')->name('guardian.billing.show');
+            Route::post('/mis-representados/{student}/pagos', [GuardianBillingController::class, 'report'])
+                ->whereNumber('student')
+                ->middleware('throttle:billing-reports')
+                ->name('guardian.billing.report');
+        });
 
         Route::get('/admin', [HomeController::class, 'admin'])
             ->middleware('role:Administrador')->name('admin.home');
@@ -493,6 +505,43 @@ Route::domain('{tenant}.'.config('app.domain'))->middleware('tenant')->group(fun
             Route::get('/', [AnnouncementController::class, 'index'])->name('announcements.index');
             Route::post('/', [AnnouncementController::class, 'store'])
                 ->middleware('throttle:announcements-send')->name('announcements.store');
+        });
+
+        // SPEC-022: Billing (private and subvencionada institutions only).
+        Route::middleware('billing.enabled')->prefix('pagos')->group(function () {
+            Route::middleware('permission:ver-pagos|gestionar-pagos')->group(function () {
+                Route::get('/', [BillingController::class, 'index'])->name('billing.index');
+                Route::get('/estudiantes/{student}', [BillingController::class, 'student'])
+                    ->whereNumber('student')->name('billing.students.show');
+            });
+
+            Route::middleware('throttle:billing-downloads')->whereNumber('payment')->group(function () {
+                Route::get('/recibos/{payment}', [BillingController::class, 'downloadReceipt'])->name('billing.receipts.download');
+                Route::get('/comprobantes/{payment}', [BillingController::class, 'downloadEvidence'])->name('billing.evidence.download');
+            });
+
+            Route::middleware(['permission:gestionar-pagos', 'throttle:30,1'])->group(function () {
+                Route::put('/configuracion', [BillingController::class, 'updateSettings'])->name('billing.settings.update');
+                Route::post('/conceptos', [BillingController::class, 'storeConcept'])->name('billing.concepts.store');
+                Route::put('/conceptos/{concept}', [BillingController::class, 'updateConcept'])
+                    ->whereNumber('concept')->name('billing.concepts.update');
+                Route::post('/conceptos/{concept}/estado', [BillingController::class, 'toggleConcept'])
+                    ->whereNumber('concept')->name('billing.concepts.toggle');
+                Route::post('/becas', [BillingController::class, 'storeDiscount'])->name('billing.discounts.store');
+                Route::delete('/becas/{discount}', [BillingController::class, 'destroyDiscount'])
+                    ->whereNumber('discount')->name('billing.discounts.destroy');
+                Route::post('/cargos/generar', [BillingController::class, 'generateCharges'])->name('billing.charges.generate');
+                Route::post('/cargos/{charge}/anular', [BillingController::class, 'voidCharge'])
+                    ->whereNumber('charge')->name('billing.charges.void');
+                Route::post('/pagos', [BillingController::class, 'storePayment'])->name('billing.payments.store');
+                Route::post('/pagos/{payment}/aprobar', [BillingController::class, 'approvePayment'])
+                    ->whereNumber('payment')->name('billing.payments.approve');
+                Route::post('/pagos/{payment}/rechazar', [BillingController::class, 'rejectPayment'])
+                    ->whereNumber('payment')->name('billing.payments.reject');
+                Route::post('/pagos/{payment}/anular', [BillingController::class, 'voidPayment'])
+                    ->whereNumber('payment')->name('billing.payments.void');
+                Route::post('/recordatorios', [BillingController::class, 'sendReminders'])->name('billing.reminders.send');
+            });
         });
 
         Route::middleware('permission:ver-bitacora')->group(function () {

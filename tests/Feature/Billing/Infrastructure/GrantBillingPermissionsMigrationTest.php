@@ -60,4 +60,3 @@ test('grants billing permissions to existing institutions, enables billing notif
     $migration->up();
     expect(Permission::query()->whereIn('name', ['gestionar-pagos', 'ver-pagos'])->count())->toBe(2);
 });
-

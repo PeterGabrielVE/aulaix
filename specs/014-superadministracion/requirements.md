@@ -178,10 +178,13 @@ cuánto se usan, sin ver datos de ninguna persona.
   - estudiantes activos;
   - fecha de su última actividad;
   - espacio que ocupan sus archivos;
-  - año escolar activo, o «sin año activo».
+  - año escolar activo, o «sin año activo»;
+  - política y consumo mensual de IA sin PII *(Enmienda 2026-12-03, SPEC-021 AIA-R02.1, AIA-R02.5)*.
 - **PLT-R04.4** — El sistema no deberá mostrar en el panel ningún nombre,
   correo, cédula ni dato académico de los miembros o estudiantes de un
   plantel.
+
+*Enmienda 2026-12-03 (SPEC-021, `AIA-R02.1`, `AIA-R02.5`, ADR 0018): desde `/planteles/{id}`, un Superadministrador con TOTP reciente puede habilitar o deshabilitar la IA y ajustar la cuota mensual del plantel (`PUT /planteles/{id}/ia`), quedando registrado en `platform_audit_entries`; los operadores Soporte reciben `403`.*
 
 ### PLT-R05 — Activar y desactivar planteles
 

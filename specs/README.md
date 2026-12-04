@@ -72,7 +72,7 @@ Prefijos de IDs de requisitos por spec: `FND` (000), `TEN` (001), `IAM`
 | [018 Asistencia de estudiantes](018-asistencia/) | `Attendance` (nuevo) | implementada | implementada | implementada |
 | [019 Notificaciones internas, correo y citaciones](019-notificaciones/) | `Notifications` (nuevo) | implementada | implementada | implementada |
 | [020 Portal del Representante](020-portal-representante/) | `GuardianPortal` (nuevo, ADR 0009) | implementada | implementada | implementada |
-| [021 Plataforma de IA, seudonimización, cuotas y asistentes docentes](021-ia-asistentes/) | `Ai` | aprobada | aprobada | borrador |
+| [021 Plataforma de IA, seudonimización, cuotas y asistentes docentes](021-ia-asistentes/) | `Ai` | implementada | implementada | implementada |
 
 ¹ Los requisitos de 001–003 documentan el comportamiento que **ya existe**
 (Fase 1, F1-01 a F1-07), extraído del código y de los tests actuales. Los

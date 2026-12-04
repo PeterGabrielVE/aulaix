@@ -66,7 +66,7 @@ reglas de composición viven en su dominio; no tienen tablas ni escrituras.
 | 018 Asistencia de estudiantes | F2-03, F2-04 | `Attendance` (nuevo) | 005, 007, 008, 009, 010, 012, 013 | **implementada** (PR A, B y C; ADR 0016 aceptada): pase de lista diario (Inicial/Primaria) y por materia (Media General), 4 estados, justificaciones individuales y por rango, protección auditada de lapsos cerrados, alertas de riesgo < 75 % (LOE), historial en ficha, bloque en boletas (SPEC-012), RLS en Postgres + PgBouncer y `/security-review` cerrado |
 | 019 Notificaciones internas, correo y citaciones | F2-05, F2-06 | `Notifications` (nuevo) | 005, 007, 008, 009, 010, 012, 013, 015, 018 | **implementada** (PR A, B y C; ADR 0017 aceptada): bandeja interna con contador en barra superior, preferencias y correo asíncrono multi-tenant (`InstitutionJob` + `RunInInstitution` + `afterCommit()`), disparadores desacoplados (`TermTransitionHook`, `AttendanceRecordedHook` con enfriamiento de 7 días, `ReportCardIssuedHook` sin PDF ni notas), ciclo completo de citaciones (`F2-06`), comunicados inmutables deduplicados (`F2-05`), RLS en Postgres + PgBouncer y `/security-review` cerrado |
 | 020 Portal del Representante | F2-07 | `GuardianPortal` (nuevo, ADR 0009) | 007, 008, 009, 010, 011, 012, 013, 015, 016, 018, 019 | **implementada** (PR A y B; ADR 0009): módulo compuesto de solo lectura sin tablas propias, selector de años escolares (incluidos cerrados y estudiantes retirados), progreso académico en Inicial/Primaria/Media General (lapsos en curso + materias pendientes), asistencia y alertas `< 75 %`, descarga segura de PDFs vigentes (`30/min`), citaciones, inicio enriquecido del Representante (`NAV-R08`), accesibilidad `axe-core` en 1280/360 px, RLS en Postgres + PgBouncer y `/security-review` cerrado |
-| 021 Plataforma de IA, seudonimización, cuotas y asistentes docentes | F2-08 – F2-14 | `Ai` | 000, 005, 007, 008, 009, 010, 011, 013, 014, 015, 018, 019 | **borrador** (tareas en revisión; diseño y ADR 0018 aprobados) |
+| 021 Plataforma de IA, seudonimización, cuotas y asistentes docentes | F2-08 – F2-14 | `Ai` | 000, 005, 007, 008, 009, 010, 011, 013, 014, 015, 018, 019 | **implementada** (PR A, B y C; ADR 0018 aceptada): seudonimización efímera obligatoria (`Pseudonymizer` + `PseudonymizedPrompt`), cero datos médicos ni PII salientes ni en `ai_usage_logs`, política de habilitación y cuota mensual (`500/mes` base) gobernada por SuperAdmin con TOTP reciente y bitácora de plataforma, 5 asistentes *human-in-the-loop* (informes Inicial/Primaria, planes de evaluación con suma exacta `100 %`, comunicados, citaciones y resumen pedagógico anónimo de sección), microservicio `docker/ai-service` con proveedor intercambiable (`GeminiProvider`), degradación controlada `503` sin descontar cuota, rate limit `10/min`, accesibilidad `axe-core` en 1280/360 px, RLS en Postgres + PgBouncer y `/security-review` cerrado |
 
 ## 014 — Superadministración de plataforma
 
@@ -199,3 +199,17 @@ archivo), rate limiting (`portal-downloads` 30/min por cuenta y plantel),
 aislamiento multi-plantel bajo PostgreSQL RLS directo y PgBouncer, bloqueo en
 planteles inactivos (`404`) y arquitectura de solo lectura sin tablas propias
 (`ADR 0009`). Resultado: **0 hallazgos críticos, altos ni medios**.
+
+**2026-12-03**: `/security-review` de cierre de SPEC-021 (S-12) sobre
+seudonimización obligatoria y tipada en el borde de `Ai` (`PseudonymizedPrompt`),
+detección/enmascaramiento de PII en texto libre, exclusión estricta de datos
+médicos (`includeHealth: false`), almacenamiento de consumo exclusivamente con
+metadatos sin prompts ni PII en `ai_usage_logs` bajo PostgreSQL RLS (directo y
+PgBouncer), permiso `usar-asistente-ia` restringido a personal docente/directivo
+(denegado con `403` a `Representante` y `Estudiante`), validación de alcance por
+sección/grado/materia, gobierno de cuota en `Platform` exclusivo para SuperAdmin
+con TOTP reciente y bitácora, rate limiting (`ai-generate` 10/min por plantel y
+cuenta), degradación controlada `503` sin descontar cuota ni filtrar secretos,
+verificación de `X-Internal-Secret` en tiempo constante (`hmac.compare_digest`),
+cero `v-html` en UI y bloqueo `404` en planteles inactivos. Resultado: **0
+hallazgos críticos, altos ni medios**.

@@ -1,7 +1,7 @@
 ---
 spec: 021-ia-asistentes
 prefijo: AIA
-estado: aprobada
+estado: implementada
 fecha: 2026-12-02
 aprobada: 2026-12-02
 backlog: F2-08, F2-09, F2-10, F2-11, F2-12, F2-13, F2-14
@@ -305,32 +305,32 @@ confirmadas el 2026-12-02.
 
 | Criterio | Test(s) |
 |----------|---------|
-| AIA-R01.1 | |
-| AIA-R01.2 | |
-| AIA-R01.3 | |
-| AIA-R01.4 | |
-| AIA-R02.1 | |
-| AIA-R02.2 | |
-| AIA-R02.3 | |
-| AIA-R02.4 | |
-| AIA-R02.5 | |
-| AIA-R03.1 | |
-| AIA-R03.2 | |
-| AIA-R03.3 | |
-| AIA-R04.1 | |
-| AIA-R04.2 | |
-| AIA-R05.1 | |
-| AIA-R05.2 | |
-| AIA-R06.1 | |
-| AIA-R06.2 | |
-| AIA-R07.1 | |
-| AIA-R07.2 | |
-| AIA-R07.3 | |
-| AIA-R07.4 | |
-| AIA-R08.1 | |
-| AIA-R08.2 | |
-| AIA-R08.3 | |
-| AIA-NF01 | |
-| AIA-NF02 | |
-| AIA-NF03 | |
-| AIA-NF04 | |
+| AIA-R01.1 | `tests/Unit/Ai/Domain/PseudonymizerTest.php` › «pseudonymizes known entities and free-text PII patterns and restores only authorized names in memory», `tests/Feature/Ai/AiSecurityTest.php` › «enforces permissions, scope, PII pseudonymization, quota, graceful degradation, rate limits and inactive institutions» |
+| AIA-R01.2 | `tests/Unit/Ai/Domain/PseudonymizerTest.php` › «pseudonymizes known entities and free-text PII patterns and restores only authorized names in memory», `tests/Feature/Ai/AiSecurityTest.php` › «enforces permissions, scope, PII pseudonymization, quota, graceful degradation, rate limits and inactive institutions» |
+| AIA-R01.3 | `tests/Unit/Ai/Application/AiAssistantsUseCasesTest.php` › «runs all five assistants with mandatory pseudonymization, quota enforcement, graceful failures and zero medical data», `tests/Feature/Ai/Infrastructure/AiInfrastructureTest.php` › «persists usage logs under RLS, reads anonymous section metrics without medical data and checks monthly quota», `tests/Feature/Ai/AiSecurityTest.php` › «enforces permissions, scope, PII pseudonymization, quota, graceful degradation, rate limits and inactive institutions» |
+| AIA-R01.4 | `tests/Unit/Ai/Domain/PseudonymizerTest.php` › «pseudonymizes known entities and free-text PII patterns and restores only authorized names in memory», `tests/Feature/Ai/AiAssistantHttpTest.php` › «runs end-to-end AI workspace and all five assistants without mutating academic records» |
+| AIA-R02.1 | `tests/Unit/Ai/Domain/AiPolicyAndScopeTest.php` › «enforces monthly quota, enablement and role/section/subject/grade scope rules», `tests/Feature/Ai/Infrastructure/AiInfrastructureTest.php` › «persists usage logs under RLS, reads anonymous section metrics without medical data and checks monthly quota», `tests/Feature/Ai/PlatformAiPolicyTest.php` › «allows SuperAdmin with recent TOTP to update institution AI policy and audits the change» |
+| AIA-R02.2 | `tests/Unit/Ai/Domain/AiPolicyAndScopeTest.php` › «enforces monthly quota, enablement and role/section/subject/grade scope rules», `tests/Unit/Ai/Application/AiAssistantsUseCasesTest.php` › «runs all five assistants with mandatory pseudonymization, quota enforcement, graceful failures and zero medical data», `tests/Feature/Ai/AiSecurityTest.php` › «enforces permissions, scope, PII pseudonymization, quota, graceful degradation, rate limits and inactive institutions» |
+| AIA-R02.3 | `tests/Unit/Ai/Application/AiAssistantsUseCasesTest.php` › «runs all five assistants with mandatory pseudonymization, quota enforcement, graceful failures and zero medical data», `tests/Feature/Ai/Infrastructure/AiInfrastructureTest.php` › «persists usage logs under RLS, reads anonymous section metrics without medical data and checks monthly quota», `tests/Feature/Ai/AiSecurityTest.php` › «enforces permissions, scope, PII pseudonymization, quota, graceful degradation, rate limits and inactive institutions» |
+| AIA-R02.4 | `tests/Unit/Ai/Application/AiAssistantsUseCasesTest.php` › «runs all five assistants with mandatory pseudonymization, quota enforcement, graceful failures and zero medical data», `tests/Feature/Ai/AiAssistantHttpTest.php` › «runs end-to-end AI workspace and all five assistants without mutating academic records» |
+| AIA-R02.5 | `tests/Feature/Ai/PlatformAiPolicyTest.php` › «allows SuperAdmin with recent TOTP to update institution AI policy and audits the change» |
+| AIA-R03.1 | `tests/Unit/Ai/Application/AiAssistantsUseCasesTest.php` › «runs all five assistants with mandatory pseudonymization, quota enforcement, graceful failures and zero medical data», `tests/Feature/Ai/AiAssistantHttpTest.php` › «runs end-to-end AI workspace and all five assistants without mutating academic records» |
+| AIA-R03.2 | `tests/Unit/Ai/Application/AiAssistantsUseCasesTest.php` › «runs all five assistants with mandatory pseudonymization, quota enforcement, graceful failures and zero medical data», `tests/Feature/Ai/AiSecurityTest.php` › «enforces permissions, scope, PII pseudonymization, quota, graceful degradation, rate limits and inactive institutions» |
+| AIA-R03.3 | `tests/Feature/Ai/AiAssistantHttpTest.php` › «runs end-to-end AI workspace and all five assistants without mutating academic records» |
+| AIA-R04.1 | `tests/Unit/Ai/Application/AiAssistantsUseCasesTest.php` › «runs all five assistants with mandatory pseudonymization, quota enforcement, graceful failures and zero medical data», `tests/Feature/Ai/AiAssistantHttpTest.php` › «runs end-to-end AI workspace and all five assistants without mutating academic records» |
+| AIA-R04.2 | `tests/Unit/Ai/Domain/EvaluationPlanSuggestionTest.php` › «validates 2 to 8 activities summing to exactly 100 percent», `tests/Feature/Ai/AiAssistantHttpTest.php` › «runs end-to-end AI workspace and all five assistants without mutating academic records» |
+| AIA-R05.1 | `tests/Unit/Ai/Application/AiAssistantsUseCasesTest.php` › «runs all five assistants with mandatory pseudonymization, quota enforcement, graceful failures and zero medical data», `tests/Feature/Ai/AiAssistantHttpTest.php` › «runs end-to-end AI workspace and all five assistants without mutating academic records» |
+| AIA-R05.2 | `tests/Unit/Ai/Application/AiAssistantsUseCasesTest.php` › «runs all five assistants with mandatory pseudonymization, quota enforcement, graceful failures and zero medical data», `tests/Feature/Ai/AiAssistantHttpTest.php` › «runs end-to-end AI workspace and all five assistants without mutating academic records» |
+| AIA-R06.1 | `tests/Feature/Ai/Infrastructure/AiInfrastructureTest.php` › «persists usage logs under RLS, reads anonymous section metrics without medical data and checks monthly quota», `tests/Feature/Ai/AiAssistantHttpTest.php` › «runs end-to-end AI workspace and all five assistants without mutating academic records» |
+| AIA-R06.2 | `tests/Unit/Ai/Application/AiAssistantsUseCasesTest.php` › «runs all five assistants with mandatory pseudonymization, quota enforcement, graceful failures and zero medical data», `tests/Feature/Ai/AiAssistantHttpTest.php` › «runs end-to-end AI workspace and all five assistants without mutating academic records» |
+| AIA-R07.1 | `tests/Feature/Ai/Infrastructure/GrantAiPermissionMigrationTest.php` › «grants usar-asistente-ia to staff roles in existing institutions and rolls back cleanly» |
+| AIA-R07.2 | `tests/Unit/Ai/Domain/AiPolicyAndScopeTest.php` › «enforces monthly quota, enablement and role/section/subject/grade scope rules», `tests/Feature/Ai/AiSecurityTest.php` › «enforces permissions, scope, PII pseudonymization, quota, graceful degradation, rate limits and inactive institutions» |
+| AIA-R07.3 | `tests/Unit/Ai/Domain/AiPolicyAndScopeTest.php` › «enforces monthly quota, enablement and role/section/subject/grade scope rules», `tests/Feature/Ai/AiSecurityTest.php` › «enforces permissions, scope, PII pseudonymization, quota, graceful degradation, rate limits and inactive institutions» |
+| AIA-R07.4 | `tests/Unit/Workspace/Domain/CapabilitiesTest.php` › «shows each entry to whoever meets its condition», `tests/Feature/Workspace/NavigationRouteParityTest.php` › «an entry shows exactly when its screen opens» |
+| AIA-R08.1 | `tests/Feature/Ai/Infrastructure/HttpAIServiceClientTest.php` › «sends pseudonymized prompts over HTTP with internal secret and degrades gracefully on failures», `tests/Feature/Ai/AiSecurityTest.php` › «enforces permissions, scope, PII pseudonymization, quota, graceful degradation, rate limits and inactive institutions» |
+| AIA-R08.2 | `tests/Feature/Ai/Infrastructure/AiInfrastructureTest.php` › «persists usage logs under RLS, reads anonymous section metrics without medical data and checks monthly quota», `tests/Isolation/AiIsolationTest.php` › «isolates AI monthly quotas and usage logs across institutions under PostgreSQL and PgBouncer» |
+| AIA-R08.3 | `tests/Feature/Ai/AiSecurityTest.php` › «enforces permissions, scope, PII pseudonymization, quota, graceful degradation, rate limits and inactive institutions» |
+| AIA-NF01 | `tests/Feature/Ai/AiSecurityTest.php` › «enforces permissions, scope, PII pseudonymization, quota, graceful degradation, rate limits and inactive institutions» |
+| AIA-NF02 | `tests/Architecture/LayersTest.php` › «the modules Ai builds on never depend on it», `tests/Feature/Ai/Infrastructure/HttpAIServiceClientTest.php` › «sends pseudonymized prompts over HTTP with internal secret and degrades gracefully on failures» |
+| AIA-NF03 | `tests/Feature/Ai/Infrastructure/AiInfrastructureTest.php` › «persists usage logs under RLS, reads anonymous section metrics without medical data and checks monthly quota», `tests/Feature/Ai/AiSecurityTest.php` › «enforces permissions, scope, PII pseudonymization, quota, graceful degradation, rate limits and inactive institutions» |
+| AIA-NF04 | `tests/Browser/AiAssistantTest.php` › «renders AI assistant workspace without axe accessibility violations at desktop and 360px» |

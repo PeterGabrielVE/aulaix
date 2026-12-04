@@ -218,10 +218,10 @@ administración ni escalar privilegios.
 
   | Rol | Permisos |
   |-----|----------|
-  | Administrador | todos salvo `editar-notas-lapso-cerrado` (`gestionar-usuarios`, `gestionar-roles`, `ver-estudiantes`, `gestionar-calificaciones`, `ver-calificaciones`, `ver-bitacora`, `gestionar-calendario`, `gestionar-plantel`, `ver-plantel`, `gestionar-estudiantes`, `gestionar-estructura`, `ver-estructura`, `gestionar-inscripciones`, `aprobar-excepciones-inscripcion`, `emitir-documentos`, `registrar-asistencia`, `gestionar-asistencia`, `crear-citaciones`, `enviar-comunicados`) |
-  | Director | `gestionar-usuarios`, `ver-estudiantes`, `ver-calificaciones`, `ver-bitacora`, `gestionar-calendario`, `ver-plantel`, `gestionar-estudiantes`, `gestionar-estructura`, `ver-estructura`, `gestionar-inscripciones`, `aprobar-excepciones-inscripcion`, `emitir-documentos`, `registrar-asistencia`, `gestionar-asistencia`, `crear-citaciones`, `enviar-comunicados` |
-  | Coordinador | `ver-estudiantes`, `gestionar-calificaciones`, `ver-calificaciones`, `ver-estructura`, `emitir-documentos`, `registrar-asistencia`, `gestionar-asistencia`, `crear-citaciones`, `enviar-comunicados` |
-  | Docente | `ver-estudiantes`, `gestionar-calificaciones`, `ver-calificaciones`, `ver-estructura`, `registrar-asistencia`, `crear-citaciones` |
+  | Administrador | todos salvo `editar-notas-lapso-cerrado` (`gestionar-usuarios`, `gestionar-roles`, `ver-estudiantes`, `gestionar-calificaciones`, `ver-calificaciones`, `ver-bitacora`, `gestionar-calendario`, `gestionar-plantel`, `ver-plantel`, `gestionar-estudiantes`, `gestionar-estructura`, `ver-estructura`, `gestionar-inscripciones`, `aprobar-excepciones-inscripcion`, `emitir-documentos`, `registrar-asistencia`, `gestionar-asistencia`, `crear-citaciones`, `enviar-comunicados`, `usar-asistente-ia`) |
+  | Director | `gestionar-usuarios`, `ver-estudiantes`, `ver-calificaciones`, `ver-bitacora`, `gestionar-calendario`, `ver-plantel`, `gestionar-estudiantes`, `gestionar-estructura`, `ver-estructura`, `gestionar-inscripciones`, `aprobar-excepciones-inscripcion`, `emitir-documentos`, `registrar-asistencia`, `gestionar-asistencia`, `crear-citaciones`, `enviar-comunicados`, `usar-asistente-ia` |
+  | Coordinador | `ver-estudiantes`, `gestionar-calificaciones`, `ver-calificaciones`, `ver-estructura`, `emitir-documentos`, `registrar-asistencia`, `gestionar-asistencia`, `crear-citaciones`, `enviar-comunicados`, `usar-asistente-ia` |
+  | Docente | `ver-estudiantes`, `gestionar-calificaciones`, `ver-calificaciones`, `ver-estructura`, `registrar-asistencia`, `crear-citaciones`, `usar-asistente-ia` |
   | Representante | `ver-calificaciones` |
   | Estudiante | `ver-calificaciones` |
 
@@ -241,6 +241,10 @@ administración ni escalar privilegios.
   `registrar-asistencia` y `gestionar-asistencia` se añadieron el 2026-11-30
   (SPEC-018, ASI-R08.1). `crear-citaciones` y `enviar-comunicados` se añadieron
   el 2026-12-01 (SPEC-019, NOT-R07.1), con alcance acotado por rol/grado/sección.
+  `usar-asistente-ia` se añadió el 2026-12-03 (SPEC-021, AIA-R07.1) para
+  `Administrador`, `Director`, `Coordinador` y `Docente` (nunca `Representante`
+  ni `Estudiante`), con alcance acotado a sus propias secciones, grados y
+  materias.
 - **IAM-R11.2** — El sistema deberá tratar un rol con el mismo nombre en dos
   instituciones como dos roles independientes.
 - **IAM-R11.3** — El sistema deberá conceder a un usuario solo los permisos de

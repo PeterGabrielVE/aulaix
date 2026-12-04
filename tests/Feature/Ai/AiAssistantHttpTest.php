@@ -109,7 +109,7 @@ test('runs end-to-end AI workspace and all five assistants without mutating acad
     $this->actingAs($director)->get(tenantUrl($institution, '/asistente-ia'))
         ->assertOk()
         ->assertInertia(fn ($page) => $page
-            ->component('Ai/Index', false)
+            ->component('Ai/Index')
             ->where('workspace.enabled', true)
             ->where('workspace.usage.monthlyQuota', 500)
             ->where('workspace.usage.completed', 0)
@@ -122,7 +122,7 @@ test('runs end-to-end AI workspace and all five assistants without mutating acad
     $this->actingAs($teacher)->get(tenantUrl($institution, '/asistente-ia'))
         ->assertOk()
         ->assertInertia(fn ($page) => $page
-            ->component('Ai/Index', false)
+            ->component('Ai/Index')
             ->where('workspace.usage', null)
             ->where('workspace.canDraftAnnouncements', false)
             ->where('workspace.canDraftSummons', true));

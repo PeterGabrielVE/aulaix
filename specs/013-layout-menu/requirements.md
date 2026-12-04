@@ -158,6 +158,7 @@ El menú tiene estas entradas, en este orden:
 | Académico | Estructura | tiene `ver-estructura` |
 | Académico | Mis asignaciones | tiene el rol Docente |
 | Académico | Asistencia | tiene `registrar-asistencia` o `gestionar-asistencia` (SPEC-018, ASI-R08.6) |
+| Académico | Asistente IA | tiene `usar-asistente-ia` *(SPEC-021 AIA-R07.4)* |
 | Estudiantes | Estudiantes | tiene `ver-estudiantes` |
 | Estudiantes | Inscripciones | tiene `ver-estudiantes` *(SPEC-010)* |
 | Estudiantes | Documentos | tiene `emitir-documentos` *(SPEC-012 DOC-R08.4)* |

@@ -1,6 +1,6 @@
 ---
 spec: 021-ia-asistentes
-estado: implementando
+estado: implementada
 fecha: 2026-12-02
 aprobada: 2026-12-02
 diseño: design.md
@@ -157,7 +157,7 @@ Reglas:
 
 ## PR C — UI Inertia «Asistente IA», accesibilidad `axe-core`, aislamiento RLS y cierre documental
 
-- [ ] **T-09** — Pantalla Inertia `resources/js/Pages/Ai/Index.vue`:
+- [x] **T-09** — Pantalla Inertia `resources/js/Pages/Ai/Index.vue`:
   - pestañas accesibles por teclado para los 4 espacios (Informes y
     observaciones, Plan de evaluación, Comunicados y citaciones, Resumen de
     sección), visibles según permisos/alcance del usuario;
@@ -170,7 +170,7 @@ Reglas:
   - Test: `tests/Browser/AiAssistantTest.php` › «renders AI assistant workspace without axe accessibility violations at desktop and 360px»
   - Hecho cuando: `npm run build` compila sin errores ni advertencias.
 
-- [ ] **T-10** — Prueba de accesibilidad en navegador real (`axe-core`):
+- [x] **T-10** — Prueba de accesibilidad en navegador real (`axe-core`):
   - `tests/Browser/AiAssistantTest.php`: recorre `/asistente-ia` en `1280 px` y
     `360 px` verificando `assertNoAccessibilityIssues(3)` y cero desbordamiento
     horizontal.
@@ -178,7 +178,7 @@ Reglas:
   - Test: `tests/Browser/AiAssistantTest.php` › «renders AI assistant workspace without axe accessibility violations at desktop and 360px»
   - Hecho cuando: Playwright + `axe-core` pasan en verde en ambos anchos.
 
-- [ ] **T-11** — Aislamiento RLS multi-plantel (PostgreSQL + PgBouncer):
+- [x] **T-11** — Aislamiento RLS multi-plantel (PostgreSQL + PgBouncer):
   - añadir `ai_usage_logs` a `IsolationTestCase::TENANT_TABLES`;
   - `tests/Isolation/AiIsolationTest.php`: dos planteles con políticas y
     consumos independientes verificando aislamiento total de cuotas y
@@ -188,7 +188,7 @@ Reglas:
   - Hecho cuando: toda la suite `--group=rls` pasa en PostgreSQL directo y
     PgBouncer.
 
-- [ ] **T-12** — Cierre documental, trazabilidad 29/29 y `/security-review`
+- [x] **T-12** — Cierre documental, trazabilidad 29/29 y `/security-review`
   (`S-12`):
   - enmiendas cruzadas en `specs/002-identidad-acceso/requirements.md`
     (`usar-asistente-ia`), `specs/013-layout-menu/requirements.md`
@@ -207,11 +207,11 @@ Reglas:
 
 ## Verificación final
 
-- [ ] Suites de `Ai`, `Platform`, `Workspace`, `IdentityAccess`, `Tenancy`, `Evaluation` y `Attendance` en verde.
-- [ ] Suite completa `--group=rls` en verde en PostgreSQL directo y bajo PgBouncer (`phpunit.pgbouncer.xml`).
-- [ ] Prueba de navegador `tests/Browser/AiAssistantTest.php` (`axe-core` 1280 px y 360 px) en verde.
-- [ ] `tests/Architecture/SpecsTest.php`, `tests/Architecture/LayersTest.php` y `tests/Feature/TenantTableTest.php` en verde.
-- [ ] `vendor/bin/pint --format agent` sin cambios pendientes y `npm run build` en verde.
-- [ ] Matriz de trazabilidad completa (29/29 criterios).
-- [ ] `/security-review` ejecutado y sin hallazgos críticos/altos/medios abiertos (S-12).
-- [ ] `estado: implementada` actualizado en `requirements.md`, `design.md`, `tasks.md`, `specs/README.md` y `specs/roadmap.md`.
+- [x] Suites de `Ai`, `Platform`, `Workspace`, `IdentityAccess`, `Tenancy`, `Evaluation` y `Attendance` en verde.
+- [x] Suite completa `--group=rls` en verde en PostgreSQL directo y bajo PgBouncer (`phpunit.pgbouncer.xml`).
+- [x] Prueba de navegador `tests/Browser/AiAssistantTest.php` (`axe-core` 1280 px y 360 px) en verde.
+- [x] `tests/Architecture/SpecsTest.php`, `tests/Architecture/LayersTest.php` y `tests/Feature/TenantTableTest.php` en verde.
+- [x] `vendor/bin/pint --format agent` sin cambios pendientes y `npm run build` en verde.
+- [x] Matriz de trazabilidad completa (29/29 criterios).
+- [x] `/security-review` ejecutado y sin hallazgos críticos/altos/medios abiertos (S-12).
+- [x] `estado: implementada` actualizado en `requirements.md`, `design.md`, `tasks.md`, `specs/README.md` y `specs/roadmap.md`.

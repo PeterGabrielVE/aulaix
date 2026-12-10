@@ -54,7 +54,9 @@ y el aislamiento entre planteles.
   - Bandeja de solicitudes de constancias (podrá especificarse aparte si se
     prioriza).
   - Estados de cuenta y registro de pagos de mensualidades (`Billing`,
-    `F2-15` – `F2-18`).
+    `F2-15` – `F2-18`; implementado aparte en `SPEC-022`, enlazado desde la
+    cabecera de `/mis-representados/{student}` cuando el plantel es `privada` o
+    `subvencionada`).
   - Ficha de salud / alergias / condiciones médicas del estudiante (permanece
     oculta para representantes según `EST-R08.3`).
   - Mensajería libre o chat directo con docentes (fuera de alcance; la

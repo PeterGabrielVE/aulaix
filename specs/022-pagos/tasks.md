@@ -1,6 +1,6 @@
 ---
 spec: 022-pagos
-estado: implementando
+estado: implementada
 fecha: 2026-12-03
 aprobada: 2026-12-03
 diseño: design.md
@@ -157,7 +157,7 @@ Reglas:
 
 ## PR C — UI Inertia, accesibilidad `axe-core`, aislamiento RLS/concurrencia y cierre documental
 
-- [ ] **T-09** — Pantallas Inertia de Pagos y enlace en el Portal del
+- [x] **T-09** — Pantallas Inertia de Pagos y enlace en el Portal del
   Representante:
   - `resources/js/Pages/Billing/Index.vue`: resumen de cobranza, pestañas
     accesibles por teclado (Morosidad y cuentas, Conciliación pendiente,
@@ -178,7 +178,7 @@ Reglas:
   - Hecho cuando: `npm run build` compila limpio y todas las pantallas cargan sin
     errores.
 
-- [ ] **T-10** — Prueba de accesibilidad en navegador real (`axe-core`):
+- [x] **T-10** — Prueba de accesibilidad en navegador real (`axe-core`):
   - `tests/Browser/BillingTest.php`: recorre `/pagos`,
     `/pagos/estudiantes/{student}` y `/mis-representados/{student}/pagos` en
     `1280 px` y `360 px` verificando `assertNoAccessibilityIssues(3)` y cero
@@ -187,7 +187,7 @@ Reglas:
   - Test: `tests/Browser/BillingTest.php` › «renders billing dashboard, student account and guardian billing portal without axe accessibility violations at desktop and 360px»
   - Hecho cuando: Playwright + `axe-core` pasan en verde en ambos anchos.
 
-- [ ] **T-11** — Aislamiento RLS multi-plantel (PostgreSQL + PgBouncer):
+- [x] **T-11** — Aislamiento RLS multi-plantel (PostgreSQL + PgBouncer):
   - añadir las 7 tablas `billing_*` (en orden hijo→padre) a
     `tests/IsolationTestCase.php::TENANT_TABLES`;
   - `tests/Isolation/BillingIsolationTest.php`: dos planteles con conceptos,
@@ -199,7 +199,7 @@ Reglas:
   - Hecho cuando: toda la suite `--group=rls` pasa en PostgreSQL directo y
     PgBouncer.
 
-- [ ] **T-12** — Concurrencia real en PostgreSQL (sobrepagos y correlativos):
+- [x] **T-12** — Concurrencia real en PostgreSQL (sobrepagos y correlativos):
   - `tests/Isolation/BillingConcurrencyTest.php`: dos conexiones reales en
     paralelo contra PostgreSQL verificando que el bloqueo `FOR UPDATE` impide
     sobrepagos simultáneos sobre un mismo cargo y asigna correlativos de recibo
@@ -208,7 +208,7 @@ Reglas:
   - Test: `tests/Isolation/BillingConcurrencyTest.php` › «prevents concurrent overpayments and assigns unique sequential receipt numbers under row locking»
   - Hecho cuando: el test pasa en PostgreSQL directo y bajo PgBouncer.
 
-- [ ] **T-13** — Cierre documental, trazabilidad 32/32 y `/security-review`
+- [x] **T-13** — Cierre documental, trazabilidad 32/32 y `/security-review`
   (`S-12`):
   - enmiendas cruzadas en `specs/002-identidad-acceso/requirements.md`
     (`gestionar-pagos`, `ver-pagos`), `specs/013-layout-menu/requirements.md`
@@ -228,12 +228,12 @@ Reglas:
 
 ## Verificación final
 
-- [ ] Suites de `Billing`, `Workspace`, `IdentityAccess`, `Notifications`, `GuardianPortal`, `Evaluation`, `Attendance` y `Documents` en verde.
-- [ ] Suite completa `--group=rls` en verde en PostgreSQL directo y bajo PgBouncer (`phpunit.pgbouncer.xml`).
-- [ ] Prueba de rendimiento `--group=perf` (`BillingPerformanceTest`) `< 500 ms` en verde.
-- [ ] Prueba de navegador `tests/Browser/BillingTest.php` (`axe-core` 1280 px y 360 px) en verde.
-- [ ] `tests/Architecture/SpecsTest.php`, `tests/Architecture/LayersTest.php` y `tests/Feature/TenantTableTest.php` en verde.
-- [ ] `vendor/bin/pint --format agent` sin cambios pendientes y `npm run build` en verde.
-- [ ] Matriz de trazabilidad completa (32/32 criterios).
-- [ ] `/security-review` ejecutado y sin hallazgos críticos/altos/medios abiertos (S-12).
-- [ ] `estado: implementada` actualizado en `requirements.md`, `design.md`, `tasks.md`, `specs/README.md` y `specs/roadmap.md`.
+- [x] Suites de `Billing`, `Workspace`, `IdentityAccess`, `Notifications`, `GuardianPortal`, `Evaluation`, `Attendance` y `Documents` en verde.
+- [x] Suite completa `--group=rls` en verde en PostgreSQL directo y bajo PgBouncer (`phpunit.pgbouncer.xml`).
+- [x] Prueba de rendimiento `--group=perf` (`BillingPerformanceTest`) `< 500 ms` en verde.
+- [x] Prueba de navegador `tests/Browser/BillingTest.php` (`axe-core` 1280 px y 360 px) en verde.
+- [x] `tests/Architecture/SpecsTest.php`, `tests/Architecture/LayersTest.php` y `tests/Feature/TenantTableTest.php` en verde.
+- [x] `vendor/bin/pint --format agent` sin cambios pendientes y `npm run build` en verde.
+- [x] Matriz de trazabilidad completa (32/32 criterios).
+- [x] `/security-review` ejecutado y sin hallazgos críticos/altos/medios abiertos (S-12).
+- [x] `estado: implementada` actualizado en `requirements.md`, `design.md`, `tasks.md`, `specs/README.md` y `specs/roadmap.md`.

@@ -16,6 +16,7 @@ const props = defineProps({
     documents: { type: Array, default: () => [] },
     summons: { type: Array, default: () => [] },
     summonsUrl: { type: String, default: null },
+    billingUrl: { type: String, default: null },
 });
 
 const changeYear = (event) => {
@@ -78,12 +79,21 @@ const formatPercent = (value) => (value === null || value === undefined ? '—' 
                         {{ placement.sectionLabel }}<span v-if="selectedYearName"> · Año escolar {{ selectedYearName }}</span>
                     </p>
                 </div>
-                <Link
-                    :href="route('my-students.index')"
-                    class="text-sm font-medium text-indigo-700 underline hover:text-indigo-900 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-600"
-                >
-                    Volver a mis representados
-                </Link>
+                <div class="flex flex-wrap items-center gap-4">
+                    <Link
+                        v-if="billingUrl"
+                        :href="billingUrl"
+                        class="rounded-md bg-indigo-700 px-3 py-1.5 text-sm font-semibold text-white hover:bg-indigo-800 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-600"
+                    >
+                        Estado de cuenta y pagos
+                    </Link>
+                    <Link
+                        :href="route('my-students.index')"
+                        class="text-sm font-medium text-indigo-700 underline hover:text-indigo-900 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-600"
+                    >
+                        Volver a mis representados
+                    </Link>
+                </div>
             </div>
         </template>
 

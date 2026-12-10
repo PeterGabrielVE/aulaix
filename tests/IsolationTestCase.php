@@ -19,7 +19,7 @@ abstract class IsolationTestCase extends TestCase
      *
      * @var list<string>
      */
-    private const TENANT_TABLES = ['ai_usage_logs', 'notifications', 'notification_preferences', 'summons', 'announcements', 'attendance_records', 'attendance_sessions', 'issued_documents', 'student_marks', 'enrollments', 'sections', 'student_withdrawals', 'guardianships', 'students', 'guardians', 'terms', 'school_years', 'institution_memberships'];
+    private const TENANT_TABLES = ['billing_receipts', 'billing_payment_allocations', 'billing_payments', 'billing_charges', 'billing_student_discounts', 'billing_fee_concepts', 'billing_settings', 'ai_usage_logs', 'notifications', 'notification_preferences', 'summons', 'announcements', 'attendance_records', 'attendance_sessions', 'issued_documents', 'student_marks', 'enrollments', 'sections', 'student_withdrawals', 'guardianships', 'students', 'guardians', 'terms', 'school_years', 'institution_memberships'];
 
     private int $lastInstitutionBefore = 0;
 

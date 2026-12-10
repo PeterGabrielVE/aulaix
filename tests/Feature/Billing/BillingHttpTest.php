@@ -138,7 +138,7 @@ test('runs end-to-end billing, guardian portal reporting, reconciliation, receip
     $this->actingAs($guardianUser)->get(tenantUrl($institution, "/mis-representados/{$s1}/pagos"))
         ->assertOk()
         ->assertInertia(fn ($page) => $page
-            ->component('Billing/GuardianAccount', false)
+            ->component('Billing/GuardianAccount')
             ->where('account.totals.balanceUsdCents', 5000));
 
     $pngFile = UploadedFile::fake()->createWithContent('comprobante.png', "\x89PNG\r\n\x1A\nfake-png-content");
@@ -192,7 +192,7 @@ test('runs end-to-end billing, guardian portal reporting, reconciliation, receip
     $this->actingAs($director)->get(tenantUrl($institution, '/pagos?status=moroso'))
         ->assertOk()
         ->assertInertia(fn ($page) => $page
-            ->component('Billing/Index', false)
+            ->component('Billing/Index')
             ->where('dashboard.canManage', false)
             ->where('dashboard.summary.overdueUsdCents', 5000)
             ->has('dashboard.students', 1));

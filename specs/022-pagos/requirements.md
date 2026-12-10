@@ -1,7 +1,7 @@
 ---
 spec: 022-pagos
 prefijo: PAG
-estado: aprobada
+estado: implementada
 fecha: 2026-12-03
 aprobada: 2026-12-03
 backlog: F2-15, F2-16, F2-17, F2-18
@@ -339,35 +339,35 @@ contabilidad avanzada.
 
 | Criterio | Test(s) |
 |----------|---------|
-| PAG-R01.1 | |
-| PAG-R01.2 | |
-| PAG-R01.3 | |
-| PAG-R01.4 | |
-| PAG-R02.1 | |
-| PAG-R02.2 | |
-| PAG-R02.3 | |
-| PAG-R03.1 | |
-| PAG-R03.2 | |
-| PAG-R03.3 | |
-| PAG-R03.4 | |
-| PAG-R04.1 | |
-| PAG-R04.2 | |
-| PAG-R04.3 | |
-| PAG-R05.1 | |
-| PAG-R05.2 | |
-| PAG-R05.3 | |
-| PAG-R05.4 | |
-| PAG-R05.5 | |
-| PAG-R06.1 | |
-| PAG-R06.2 | |
-| PAG-R06.3 | |
-| PAG-R07.1 | |
-| PAG-R07.2 | |
-| PAG-R07.3 | |
-| PAG-R08.1 | |
-| PAG-R08.2 | |
-| PAG-NF01 | |
-| PAG-NF02 | |
-| PAG-NF03 | |
-| PAG-NF04 | |
-| PAG-NF05 | |
+| PAG-R01.1 | `tests/Unit/Billing/Domain/PaymentLifecycleTest.php` › «validates allocations, currency rates, approval/rejection/void transitions and billing policy», `tests/Feature/Billing/BillingSecurityTest.php` › «enforces institution type, permissions, guardian IDOR, evidence magic bytes, rate limits and inactive institutions» |
+| PAG-R01.2 | `tests/Feature/Billing/Infrastructure/GrantBillingPermissionsMigrationTest.php` › «grants billing permissions to existing institutions, enables billing notification category and rolls back cleanly» |
+| PAG-R01.3 | `tests/Unit/Billing/Domain/PaymentLifecycleTest.php` › «validates allocations, currency rates, approval/rejection/void transitions and billing policy», `tests/Feature/Billing/BillingSecurityTest.php` › «enforces institution type, permissions, guardian IDOR, evidence magic bytes, rate limits and inactive institutions» |
+| PAG-R01.4 | `tests/Unit/Workspace/Domain/CapabilitiesTest.php` › «shows each entry to whoever meets its condition», `tests/Feature/Workspace/NavigationRouteParityTest.php` › «an entry shows exactly when its screen opens», `tests/Feature/Billing/BillingSecurityTest.php` › «enforces institution type, permissions, guardian IDOR, evidence magic bytes, rate limits and inactive institutions» |
+| PAG-R02.1 | `tests/Unit/Billing/Domain/ChargeAndDiscountTest.php` › «applies scholarships without negative balances and enforces charge payment and void invariants», `tests/Feature/Billing/BillingHttpTest.php` › «runs end-to-end billing, guardian portal reporting, reconciliation, receipts, voids, reminders and never blocks academics» |
+| PAG-R02.2 | `tests/Feature/Billing/BillingHttpTest.php` › «runs end-to-end billing, guardian portal reporting, reconciliation, receipts, voids, reminders and never blocks academics» |
+| PAG-R02.3 | `tests/Feature/Billing/Infrastructure/BillingInfrastructureTest.php` › «persists billing aggregates under RLS, validates evidence magic bytes and renders immutable non-fiscal receipt PDFs», `tests/Feature/Billing/BillingHttpTest.php` › «runs end-to-end billing, guardian portal reporting, reconciliation, receipts, voids, reminders and never blocks academics» |
+| PAG-R03.1 | `tests/Unit/Billing/Application/BillingUseCasesTest.php` › «executes full billing lifecycle, reconciliation, receipts, voids and reminders in memory», `tests/Feature/Billing/BillingHttpTest.php` › «runs end-to-end billing, guardian portal reporting, reconciliation, receipts, voids, reminders and never blocks academics» |
+| PAG-R03.2 | `tests/Unit/Billing/Domain/ChargeAndDiscountTest.php` › «applies scholarships without negative balances and enforces charge payment and void invariants», `tests/Feature/Billing/BillingHttpTest.php` › «runs end-to-end billing, guardian portal reporting, reconciliation, receipts, voids, reminders and never blocks academics» |
+| PAG-R03.3 | `tests/Unit/Billing/Domain/ChargeAndDiscountTest.php` › «applies scholarships without negative balances and enforces charge payment and void invariants», `tests/Feature/Billing/Infrastructure/BillingInfrastructureTest.php` › «persists billing aggregates under RLS, validates evidence magic bytes and renders immutable non-fiscal receipt PDFs» |
+| PAG-R03.4 | `tests/Unit/Billing/Domain/ChargeAndDiscountTest.php` › «applies scholarships without negative balances and enforces charge payment and void invariants», `tests/Unit/Billing/Application/BillingUseCasesTest.php` › «executes full billing lifecycle, reconciliation, receipts, voids and reminders in memory» |
+| PAG-R04.1 | `tests/Unit/Billing/Domain/MoneyAndExchangeRateTest.php` › «operates USD and VES in integer cents and converts with deterministic half-up rounding», `tests/Feature/Billing/BillingHttpTest.php` › «runs end-to-end billing, guardian portal reporting, reconciliation, receipts, voids, reminders and never blocks academics» |
+| PAG-R04.2 | `tests/Unit/Billing/Domain/ChargeAndDiscountTest.php` › «applies scholarships without negative balances and enforces charge payment and void invariants», `tests/Unit/Billing/Domain/PaymentLifecycleTest.php` › «validates allocations, currency rates, approval/rejection/void transitions and billing policy» |
+| PAG-R04.3 | `tests/Feature/Billing/BillingHttpTest.php` › «runs end-to-end billing, guardian portal reporting, reconciliation, receipts, voids, reminders and never blocks academics», `tests/Isolation/BillingConcurrencyTest.php` › «prevents concurrent overpayments and assigns unique sequential receipt numbers under row locking» |
+| PAG-R05.1 | `tests/Feature/Billing/BillingHttpTest.php` › «runs end-to-end billing, guardian portal reporting, reconciliation, receipts, voids, reminders and never blocks academics», `tests/Feature/Billing/BillingSecurityTest.php` › «enforces institution type, permissions, guardian IDOR, evidence magic bytes, rate limits and inactive institutions» |
+| PAG-R05.2 | `tests/Feature/Billing/BillingHttpTest.php` › «runs end-to-end billing, guardian portal reporting, reconciliation, receipts, voids, reminders and never blocks academics», `tests/Feature/Billing/BillingSecurityTest.php` › «enforces institution type, permissions, guardian IDOR, evidence magic bytes, rate limits and inactive institutions» |
+| PAG-R05.3 | `tests/Unit/Billing/Application/BillingUseCasesTest.php` › «executes full billing lifecycle, reconciliation, receipts, voids and reminders in memory», `tests/Feature/Billing/BillingHttpTest.php` › «runs end-to-end billing, guardian portal reporting, reconciliation, receipts, voids, reminders and never blocks academics» |
+| PAG-R05.4 | `tests/Unit/Billing/Domain/PaymentLifecycleTest.php` › «validates allocations, currency rates, approval/rejection/void transitions and billing policy», `tests/Unit/Billing/Application/BillingUseCasesTest.php` › «executes full billing lifecycle, reconciliation, receipts, voids and reminders in memory» |
+| PAG-R05.5 | `tests/Unit/Billing/Domain/PaymentLifecycleTest.php` › «validates allocations, currency rates, approval/rejection/void transitions and billing policy», `tests/Feature/Billing/BillingHttpTest.php` › «runs end-to-end billing, guardian portal reporting, reconciliation, receipts, voids, reminders and never blocks academics» |
+| PAG-R06.1 | `tests/Feature/Billing/Infrastructure/BillingInfrastructureTest.php` › «persists billing aggregates under RLS, validates evidence magic bytes and renders immutable non-fiscal receipt PDFs», `tests/Isolation/BillingIsolationTest.php` › «isolates billing records, files and receipt sequences across institutions under PostgreSQL and PgBouncer», `tests/Isolation/BillingConcurrencyTest.php` › «prevents concurrent overpayments and assigns unique sequential receipt numbers under row locking» |
+| PAG-R06.2 | `tests/Feature/Billing/BillingHttpTest.php` › «runs end-to-end billing, guardian portal reporting, reconciliation, receipts, voids, reminders and never blocks academics», `tests/Feature/Billing/BillingSecurityTest.php` › «enforces institution type, permissions, guardian IDOR, evidence magic bytes, rate limits and inactive institutions» |
+| PAG-R06.3 | `tests/Unit/Billing/Application/BillingUseCasesTest.php` › «executes full billing lifecycle, reconciliation, receipts, voids and reminders in memory», `tests/Feature/Billing/BillingHttpTest.php` › «runs end-to-end billing, guardian portal reporting, reconciliation, receipts, voids, reminders and never blocks academics» |
+| PAG-R07.1 | `tests/Unit/Billing/Application/BillingUseCasesTest.php` › «executes full billing lifecycle, reconciliation, receipts, voids and reminders in memory», `tests/Feature/Billing/BillingHttpTest.php` › «runs end-to-end billing, guardian portal reporting, reconciliation, receipts, voids, reminders and never blocks academics» |
+| PAG-R07.2 | `tests/Unit/Billing/Application/BillingUseCasesTest.php` › «executes full billing lifecycle, reconciliation, receipts, voids and reminders in memory», `tests/Feature/Billing/BillingHttpTest.php` › «runs end-to-end billing, guardian portal reporting, reconciliation, receipts, voids, reminders and never blocks academics» |
+| PAG-R07.3 | `tests/Feature/Billing/BillingHttpTest.php` › «runs end-to-end billing, guardian portal reporting, reconciliation, receipts, voids, reminders and never blocks academics» |
+| PAG-R08.1 | `tests/Feature/TenantTableTest.php` › «every table with an institution_id column enforces Row Level Security», `tests/Isolation/BillingIsolationTest.php` › «isolates billing records, files and receipt sequences across institutions under PostgreSQL and PgBouncer» |
+| PAG-R08.2 | `tests/Feature/Billing/BillingSecurityTest.php` › «enforces institution type, permissions, guardian IDOR, evidence magic bytes, rate limits and inactive institutions» |
+| PAG-NF01 | `tests/Unit/Billing/Domain/MoneyAndExchangeRateTest.php` › «operates USD and VES in integer cents and converts with deterministic half-up rounding», `tests/Architecture/LayersTest.php` › «the modules Billing builds on never depend on it» |
+| PAG-NF02 | `tests/Feature/Billing/Infrastructure/BillingInfrastructureTest.php` › «persists billing aggregates under RLS, validates evidence magic bytes and renders immutable non-fiscal receipt PDFs», `tests/Feature/Billing/BillingSecurityTest.php` › «enforces institution type, permissions, guardian IDOR, evidence magic bytes, rate limits and inactive institutions» |
+| PAG-NF03 | `tests/Feature/Billing/BillingHttpTest.php` › «runs end-to-end billing, guardian portal reporting, reconciliation, receipts, voids, reminders and never blocks academics» |
+| PAG-NF04 | `tests/Feature/Billing/BillingPerformanceTest.php` › «renders billing dashboard for 500 students with 5000 charges and generates a receipt PDF under 500ms» |
+| PAG-NF05 | `tests/Browser/BillingTest.php` › «renders billing dashboard, student account and guardian billing portal without axe accessibility violations at desktop and 360px» |

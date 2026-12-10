@@ -115,9 +115,10 @@ para no perder avisos importantes del plantel.
   notificación que pertenece a otro usuario o a otro plantel, entonces el
   sistema deberá rechazarlo (`403` o `404`).
 - **NOT-R01.5** — Cada notificación interna deberá mostrar categoría
-  (`calendario`, `asistencia`, `boleta`, `citacion`, `comunicado`), título,
-  cuerpo breve en texto plano, fecha de creación, estado de lectura y enlace
-  de destino cuando exista.
+  (`calendario`, `asistencia`, `boleta`, `citacion`, `comunicado`; ampliado con
+  `pagos`/`billing` por SPEC-022 PAG-R05.2 y PAG-R07.2), título, cuerpo breve
+  en texto plano, fecha de creación, estado de lectura y enlace de destino
+  cuando exista.
 
 ### NOT-R02 — Envío asíncrono de correo electrónico y preferencias
 

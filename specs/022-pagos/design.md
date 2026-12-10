@@ -1,6 +1,6 @@
 ---
 spec: 022-pagos
-estado: aprobada
+estado: implementada
 fecha: 2026-12-03
 aprobada: 2026-12-03
 requisitos: requirements.md

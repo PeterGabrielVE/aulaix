@@ -6,6 +6,7 @@ use AulaX\GuardianPortal\Application\DownloadStudentDocument\DownloadStudentDocu
 use AulaX\GuardianPortal\Application\ListRepresentedStudents\ListRepresentedStudentsQuery;
 use AulaX\GuardianPortal\Application\ListRepresentedStudents\RepresentedStudentCardView;
 use AulaX\GuardianPortal\Application\ShowStudentPortal\ShowStudentPortalQuery;
+use AulaX\Tenancy\Application\InstitutionSettings\InstitutionSettingsQuery;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response as HttpResponse;
 use Inertia\Inertia;
@@ -41,12 +42,17 @@ class GuardianPortalController extends Controller
         ]);
     }
 
-    public function show(Request $request, int $student, ShowStudentPortalQuery $showPortal): InertiaResponse
-    {
+    public function show(
+        Request $request,
+        int $student,
+        ShowStudentPortalQuery $showPortal,
+        InstitutionSettingsQuery $institutionSettings,
+    ): InertiaResponse {
         $rawYear = $request->query('school_year_id');
         $requestedYearId = is_numeric($rawYear) && (int) $rawYear > 0 ? (int) $rawYear : null;
 
         $view = $showPortal((int) $request->user()->id, $student, $requestedYearId);
+        $billingEnabled = in_array($institutionSettings()->type, ['privada', 'subvencionada'], true);
 
         return Inertia::render('MyStudents/Show', [
             'student' => $view->student,
@@ -65,6 +71,7 @@ class GuardianPortalController extends Controller
             ], $view->documents),
             'summons' => $view->summons,
             'summonsUrl' => route('summons.index'),
+            'billingUrl' => $billingEnabled ? route('guardian.billing.show', ['student' => $student]) : null,
         ]);
     }
 

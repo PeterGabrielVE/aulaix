@@ -168,6 +168,7 @@ El menú tiene estas entradas, en este orden:
 | Estudiantes | Mis representados | es representante vinculado de un estudiante del plantel (EST-R08.2) |
 | Plantel | Plantel | tiene `ver-plantel` |
 | Plantel | Comunicados | tiene `enviar-comunicados` *(SPEC-019 NOT-R07.2)* |
+| Plantel | Pagos | el plantel es `privada` o `subvencionada` y tiene `ver-pagos` o `gestionar-pagos` *(SPEC-022 PAG-R01.4)* |
 | Plantel | Usuarios | tiene `gestionar-usuarios` |
 | Plantel | Bitácora | tiene `ver-bitacora` |
 

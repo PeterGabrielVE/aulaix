@@ -67,7 +67,7 @@ reglas de composición viven en su dominio; no tienen tablas ni escrituras.
 | 019 Notificaciones internas, correo y citaciones | F2-05, F2-06 | `Notifications` (nuevo) | 005, 007, 008, 009, 010, 012, 013, 015, 018 | **implementada** (PR A, B y C; ADR 0017 aceptada): bandeja interna con contador en barra superior, preferencias y correo asíncrono multi-tenant (`InstitutionJob` + `RunInInstitution` + `afterCommit()`), disparadores desacoplados (`TermTransitionHook`, `AttendanceRecordedHook` con enfriamiento de 7 días, `ReportCardIssuedHook` sin PDF ni notas), ciclo completo de citaciones (`F2-06`), comunicados inmutables deduplicados (`F2-05`), RLS en Postgres + PgBouncer y `/security-review` cerrado |
 | 020 Portal del Representante | F2-07 | `GuardianPortal` (nuevo, ADR 0009) | 007, 008, 009, 010, 011, 012, 013, 015, 016, 018, 019 | **implementada** (PR A y B; ADR 0009): módulo compuesto de solo lectura sin tablas propias, selector de años escolares (incluidos cerrados y estudiantes retirados), progreso académico en Inicial/Primaria/Media General (lapsos en curso + materias pendientes), asistencia y alertas `< 75 %`, descarga segura de PDFs vigentes (`30/min`), citaciones, inicio enriquecido del Representante (`NAV-R08`), accesibilidad `axe-core` en 1280/360 px, RLS en Postgres + PgBouncer y `/security-review` cerrado |
 | 021 Plataforma de IA, seudonimización, cuotas y asistentes docentes | F2-08 – F2-14 | `Ai` | 000, 005, 007, 008, 009, 010, 011, 013, 014, 015, 018, 019 | **implementada** (PR A, B y C; ADR 0018 aceptada): seudonimización efímera obligatoria (`Pseudonymizer` + `PseudonymizedPrompt`), cero datos médicos ni PII salientes ni en `ai_usage_logs`, política de habilitación y cuota mensual (`500/mes` base) gobernada por SuperAdmin con TOTP reciente y bitácora de plataforma, 5 asistentes *human-in-the-loop* (informes Inicial/Primaria, planes de evaluación con suma exacta `100 %`, comunicados, citaciones y resumen pedagógico anónimo de sección), microservicio `docker/ai-service` con proveedor intercambiable (`GeminiProvider`), degradación controlada `503` sin descontar cuota, rate limit `10/min`, accesibilidad `axe-core` en 1280/360 px, RLS en Postgres + PgBouncer y `/security-review` cerrado |
-| 022 Pagos, aranceles, conciliación y morosidad | F2-15 – F2-18 | `Billing` (nuevo) | 004, 005, 006, 007, 008, 009, 010, 013, 015, 019, 020 | **implementando** (PR A completado; diseño y ADR 0019 aprobados) |
+| 022 Pagos, aranceles, conciliación y morosidad | F2-15 – F2-18 | `Billing` (nuevo) | 004, 005, 006, 007, 008, 009, 010, 013, 015, 019, 020 | **implementada** (PR A, B y C; ADR 0019 aceptada): habilitación exclusiva para instituciones `privada` y `subvencionada` (`404` en `pública`), contabilidad entera en centavos `USD` y `VES` con tasa escalada `× 10 000` (cero `float`), aranceles y generación idempotente de mensualidades, becas porcentuales (`1–100 %`) y montos fijos, abonos parciales y conciliación multi-cargo atómica con bloqueo `FOR UPDATE`, comprobantes de representante (`PNG`/`JPEG`/`WEBP`/`PDF` `<= 5 MB`, *magic bytes*) con aprobación/rechazo, recibos internos inmutables numerados (`REC-000001`, `SHA-256`, leyenda no fiscal), reporte de morosidad y recordatorios con enfriamiento `24 h` sin bloquear notas/asistencia/boletas (LOE), accesibilidad `axe-core` en 1280/360 px, RLS + concurrencia en Postgres y PgBouncer, y `/security-review` cerrado |
 
 ## 014 — Superadministración de plataforma
 
@@ -214,3 +214,19 @@ cuenta), degradación controlada `503` sin descontar cuota ni filtrar secretos,
 verificación de `X-Internal-Secret` en tiempo constante (`hmac.compare_digest`),
 cero `v-html` en UI y bloqueo `404` en planteles inactivos. Resultado: **0
 hallazgos críticos, altos ni medios**.
+
+**2026-12-10**: `/security-review` de cierre de SPEC-022 (S-12) sobre activación
+exclusiva en planteles `privada` y `subvencionada` (`EnsureBillingEnabled` +
+`404` y menú oculto en `pública`), permisos `gestionar-pagos` y `ver-pagos`
+(`Director` solo lectura `403` en mutaciones; `Docente`/`Representante`/
+`Estudiante` `403` en rutas administrativas), prevención de IDOR en el Portal
+del Representante y descargas con `404` homogéneo, aritmética monetaria entera
+en céntimos sin `float`, bloqueo `SELECT ... FOR UPDATE` en cargos, pagos y
+correlativo `billing_settings` contra sobrepagos concurrentes y colisiones de
+recibo (`409` en doble conciliación), validación de *magic bytes* en
+comprobantes (`PNG`/`JPEG`/`WEBP`/`PDF`, `<= 5 MB`) en disco privado con
+cabeceras `private, no-store` y `nosniff`, DomPDF endurecido sin remoto/PHP/JS,
+rate limiting (`billing-reports` 10/min y `billing-downloads` 30/min), RLS en
+las 7 tablas `billing_*` bajo Postgres y PgBouncer, bloqueo `404` en planteles
+inactivos, auditoría transaccional sin borrado físico y cero `v-html` en UI.
+Resultado: **0 hallazgos críticos, altos ni medios**.
